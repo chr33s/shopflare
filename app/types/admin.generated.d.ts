@@ -3,29 +3,29 @@
 /* eslint-disable */
 import type * as AdminTypes from "./admin.types.js";
 
-type MetafieldNodeFragment_P0QbxsDvoI0bGQdfOyaK9cAg67CJcsmqfjzzTcAjA_Fragment = {
+type MetafieldNodeFragment_R8djmauFMv3zIr3UqTqYzbEvtyTSn4FcGRzyxfiukhw_Fragment = {
 	metafield?: AdminTypes.Maybe<Pick<AdminTypes.Metafield, "id" | "key" | "namespace" | "value">>;
 };
 
-type MetafieldNodeFragment_MFHkAy5MopcoZ1HpzEQjuQx8dmnryuwc3YkeGoBwi_Fragment = {
+type MetafieldNodeFragment_Hlps3wfb6wE9S6ZmkeCxXbozO04iG2ZJbqrZeOphAtg_Fragment = {
 	metafield?: AdminTypes.Maybe<Pick<AdminTypes.Metafield, "id" | "key" | "namespace" | "value">>;
 };
 
 export type MetafieldNodeFragmentFragment =
-	| MetafieldNodeFragment_P0QbxsDvoI0bGQdfOyaK9cAg67CJcsmqfjzzTcAjA_Fragment
-	| MetafieldNodeFragment_MFHkAy5MopcoZ1HpzEQjuQx8dmnryuwc3YkeGoBwi_Fragment;
+	| MetafieldNodeFragment_R8djmauFMv3zIr3UqTqYzbEvtyTSn4FcGRzyxfiukhw_Fragment
+	| MetafieldNodeFragment_Hlps3wfb6wE9S6ZmkeCxXbozO04iG2ZJbqrZeOphAtg_Fragment;
 
-type MetafieldNodesFragment_P0QbxsDvoI0bGQdfOyaK9cAg67CJcsmqfjzzTcAjA_Fragment = {
+type MetafieldNodesFragment_R8djmauFMv3zIr3UqTqYzbEvtyTSn4FcGRzyxfiukhw_Fragment = {
 	metafields: { nodes: Array<Pick<AdminTypes.Metafield, "id" | "key" | "namespace" | "value">> };
 };
 
-type MetafieldNodesFragment_MFHkAy5MopcoZ1HpzEQjuQx8dmnryuwc3YkeGoBwi_Fragment = {
+type MetafieldNodesFragment_Hlps3wfb6wE9S6ZmkeCxXbozO04iG2ZJbqrZeOphAtg_Fragment = {
 	metafields: { nodes: Array<Pick<AdminTypes.Metafield, "id" | "key" | "namespace" | "value">> };
 };
 
 export type MetafieldNodesFragmentFragment =
-	| MetafieldNodesFragment_P0QbxsDvoI0bGQdfOyaK9cAg67CJcsmqfjzzTcAjA_Fragment
-	| MetafieldNodesFragment_MFHkAy5MopcoZ1HpzEQjuQx8dmnryuwc3YkeGoBwi_Fragment;
+	| MetafieldNodesFragment_R8djmauFMv3zIr3UqTqYzbEvtyTSn4FcGRzyxfiukhw_Fragment
+	| MetafieldNodesFragment_Hlps3wfb6wE9S6ZmkeCxXbozO04iG2ZJbqrZeOphAtg_Fragment;
 
 export type BulkOperationCancelMutationVariables = AdminTypes.Exact<{
 	id: AdminTypes.Scalars["ID"]["input"];

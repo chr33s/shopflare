@@ -1,5 +1,5 @@
 import { cloudflare } from "@cloudflare/vite-plugin";
-import { cloudflareTest } from "@cloudflare/vitest-pool-workers";
+import { cloudflareTest } from "@cloudflare/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 import { reactRouter } from "@react-router/dev/vite";
 import { fileURLToPath } from "node:url";
@@ -10,10 +10,12 @@ import { defineConfig } from "vitest/config";
 
 import i18nextLoaderOptions from "./i18n.config.ts";
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
 	const env = loadEnv(mode, import.meta.dirname, "");
 	const app = new URL(env.HOST || env.SHOPIFY_APP_URL);
 	const isTest = Boolean(env.VITEST);
+	// NOTE: the react-router plugin normally does this, tests serve without it
+	if (isTest) Object.assign(process.env, env);
 
 	return {
 		assetsInclude: ["**/*.gql"],
@@ -38,7 +40,8 @@ export default defineConfig(({ mode }) => {
 		plugins: [
 			i18nextLoader(i18nextLoaderOptions),
 			!isTest && cloudflare({ viteEnvironment: { name: "ssr" } }),
-			reactRouter(),
+			// NOTE: the refresh wrapper breaks component tests, only the global setup build needs the plugin
+			(!isTest || command === "build") && reactRouter(),
 			babel({
 				babelConfig: {
 					plugins: [["babel-plugin-react-compiler"]],
@@ -48,6 +51,7 @@ export default defineConfig(({ mode }) => {
 				include: /\.[jt]sx?$/,
 			}),
 		].filter(Boolean),
+		resolve: { alias: sessionStorageAlias },
 		server: {
 			allowedHosts: [app.hostname],
 			// pass cors handling to react-router
@@ -87,6 +91,7 @@ export default defineConfig(({ mode }) => {
 				{
 					resolve: {
 						alias: [
+							...sessionStorageAlias,
 							{
 								find: "virtual:i18next-loader",
 								replacement: fileURLToPath(new URL("./app/i18n/resources.ts", import.meta.url)),
@@ -108,6 +113,21 @@ export default defineConfig(({ mode }) => {
 		},
 	};
 });
+
+// NOTE: installed from the repository tarball, which ships `src` only (no built `dist`)
+const sessionStorageSrc = fileURLToPath(
+	new URL("./node_modules/@optizio/shopify-session-storage-do/src", import.meta.url),
+);
+const sessionStorageAlias = [
+	{
+		find: /^@optizio\/shopify-session-storage-do$/,
+		replacement: `${sessionStorageSrc}/index.ts`,
+	},
+	{
+		find: /^@optizio\/shopify-session-storage-do\/(.+)$/,
+		replacement: `${sessionStorageSrc}/$1.ts`,
+	},
+];
 
 function cloudflareWorkersPlugin() {
 	const virtualModuleId = "cloudflare:workers";

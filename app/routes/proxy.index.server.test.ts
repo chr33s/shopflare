@@ -120,7 +120,10 @@ describe("loader", () => {
 		const shop = "test.myshopify.com";
 		await shopify.session().set(shop, {
 			accessToken: "123",
+			expires: new Date(Date.now() + 60 * 60_000).toJSON(),
 			id: shop,
+			refreshToken: "refresh-123",
+			refreshTokenExpires: new Date(Date.now() + 90 * 24 * 60 * 60_000).toJSON(),
 			scope: "read_products",
 			shop,
 		});
@@ -143,7 +146,10 @@ describe("loader", () => {
 		const shop = "test.myshopify.com";
 		await shopify.session().set(shop, {
 			accessToken: "123",
+			expires: new Date(Date.now() + 60 * 60_000).toJSON(),
 			id: shop,
+			refreshToken: "refresh-123",
+			refreshTokenExpires: new Date(Date.now() + 90 * 24 * 60 * 60_000).toJSON(),
 			scope: "read_products",
 			shop,
 		});

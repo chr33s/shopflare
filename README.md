@@ -5,7 +5,7 @@
 
 # ShopFlare
 
-Minimalist Shopify app using React Router (v7) running on cloudflare (worker, kv, queues). Only essential features, no future changes other than core upgrades & platform alignment.
+Minimalist Shopify app using React Router (v7) running on cloudflare (worker, durable objects, kv, queues). Only essential features, no future changes other than core upgrades & platform alignment.
 
 ## Rationale
 
@@ -44,6 +44,8 @@ npm install
 cp .env.example .env                                    # update vars to match your env values from partners.shopify.com (Apps > All Apps > Create App)
 # vi [wrangler.json, shopify.app.toml]                  # update vars[SHOPIFY_API_KEY, SHOPIFY_APP_URL], SHOPIFY_APP_URL is the cloudflare tunnel url (e.g. https://shopflare.trycloudflare.com) in development and the cloudflare worker url (e.g. https://shopflare.workers.dev) in other environments.
 npx wrangler secret put SHOPIFY_API_SECRET_KEY
+openssl rand -base64 32                                 # escrow in a password manager first, cloudflare secrets are write-only
+npx wrangler secret put SHOPIFY_SESSION_ENCRYPTION_KEYS # comma-separated base64 keys (32 bytes), current first; also set in .env
 npx wrangler kv namespace create shopflare              # update wranglers.json#kv_namespaces[0].id
 gh secret set --app=actions CLOUDFLARE_API_TOKEN        # value from dash.cloudflare.com (Manage Account > Account API Tokens > Create Token)
 gh secret set --app=actions SHOPIFY_CLI_PARTNERS_TOKEN  # value from partners.shopify.com (Settings > CLI Token > Manage Tokens > Generate Token)
@@ -98,7 +100,7 @@ export async function loader({ request }) {
     shopify.config();
     await shopify.client({ accessToken, shop }).admin(); // [admin | storefront](headers?)
     await shopify.redirect(request, { shop, url });
-    await shopify.session("admin").get(sessionId); // set(id, value | null);
+    await shopify.session("admin").get(shop); // set(shop, value | null); scope(shop, scope); storage
     shopify.utils.addCorsHeaders(request, responseHeaders);
 
     await shopify.bulkOperation(client).query(); // .mutation(mutation, variables);
@@ -127,7 +129,7 @@ export async function loader({ request }) {
 
   shopify.config;
   await shopify.redirect(request, { shop, url });
-  await shopify.session.get(sessionId); // set(id, value | null);
+  await shopify.session.get(shop); // set(shop, value | null);
   shopify.utils.addCorsHeaders(request, responseHeaders);
 
   const adminClient = createShopifyClient({
@@ -142,6 +144,10 @@ export async function loader({ request }) {
   });
 }
 ```
+
+#### Sessions
+
+Admin (offline) sessions are stored by [shopify-session-storage-do](https://github.com/chr33s/shopify-session-storage-do): one `ShopSessions` Durable Object per shop encrypts the expiring access token, is the only holder of its refresh token and refreshes it (also for idle shops, by alarm). `shopify.session().get(shop)` returns a currently valid access token, load it at the moment of use and never persist it. `shopify.session().storage` exposes the adapter (`loadOfflineSession`, `reportUnauthorized`, `describe`, `rollover`, ...). The `SESSION_KV` namespace keeps the registry of installed shops and operator rollover requests, which the cron trigger picks up; see the package README for key rotation and rollovers.
 
 #### Experimental > DurableObject
 

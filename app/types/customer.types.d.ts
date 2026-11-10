@@ -72,21 +72,6 @@ export type AdjustmentSale = Node &
 		totalTaxAmount: MoneyV2;
 	};
 
-/** The details about the gift card used on the checkout. */
-export type AppliedGiftCard = Node & {
-	__typename?: "AppliedGiftCard";
-	/** The amount deducted from the gift card. */
-	amountUsed: MoneyV2;
-	/** The remaining amount on the gift card. */
-	balance: MoneyV2;
-	/** A globally-unique ID. */
-	id: Scalars["ID"]["output"];
-	/** The last characters of the gift card. */
-	lastCharacters: Scalars["String"]["output"];
-	/** The amount applied to the checkout in its currency. */
-	presentmentAmountUsed: MoneyV2;
-};
-
 /**
  * A custom property. Attributes are used to store additional information about a Shopify resource, such as
  * products, customers, or orders. Attributes are stored as key-value pairs.
@@ -119,19 +104,6 @@ export type AutomaticDiscountApplication = DiscountApplication & {
 	value: PricingValue;
 };
 
-/** A collection of available shipping rates for a checkout. */
-export type AvailableShippingRates = {
-	__typename?: "AvailableShippingRates";
-	/**
-	 * Whether the shipping rates are ready.
-	 * The `shippingRates` field is `null` when this value is `false`.
-	 * This field should be polled until its value becomes `true`.
-	 */
-	ready: Scalars["Boolean"]["output"];
-	/** The fetched shipping rates. `null` until the `ready` field is `true`. */
-	shippingRates?: Maybe<Array<ShippingRate>>;
-};
-
 /** Possible error codes that can be returned by `BusinessCustomerUserError`. */
 export enum BusinessCustomerErrorCode {
 	/** The input value is blank. */
@@ -148,6 +120,8 @@ export enum BusinessCustomerErrorCode {
 	InvalidInput = "INVALID_INPUT",
 	/** The number of resources exceeded the limit. */
 	LimitReached = "LIMIT_REACHED",
+	/** This company location is managed by an app and can only be edited by that app. */
+	ManagedByApp = "MANAGED_BY_APP",
 	/** The input is empty. */
 	NoInput = "NO_INPUT",
 	/** Permission denied. */
@@ -187,6 +161,28 @@ export type BuyerExperienceConfiguration = {
 	payNowOnly: Scalars["Boolean"]["output"];
 };
 
+/** The input fields to calculate the financial outcome of a requested order edit. */
+export type CalculateRequestedOrderEditInput = {
+	/** The line item changes from the order to include in the edit calculation, grouped by the type of change. */
+	lineItems: CalculateRequestedOrderEditLineItemsInput;
+	/** The ID of the order to calculate the requested order edit for. */
+	orderId: Scalars["ID"]["input"];
+};
+
+/** The input fields for a line item removal on a calculated requested order edit. */
+export type CalculateRequestedOrderEditLineItemRemovalInput = {
+	/** The ID of the line item to be removed. */
+	lineItemId: Scalars["ID"]["input"];
+	/** The quantity of the item to be removed. Quantity can't exceed the line item's unfulfilled quantity. */
+	quantity: Scalars["Int"]["input"];
+};
+
+/** The input fields for the line item changes in an edit calculation, grouped by the type of change. */
+export type CalculateRequestedOrderEditLineItemsInput = {
+	/** The line items to be removed in the edit calculation. */
+	removals: Array<CalculateRequestedOrderEditLineItemRemovalInput>;
+};
+
 /** The input fields to calculate return amounts associated with an order. */
 export type CalculateReturnInput = {
 	/** The ID of the order that will be returned. */
@@ -201,6 +197,64 @@ export type CalculateReturnLineItemInput = {
 	lineItemId: Scalars["ID"]["input"];
 	/** The quantity of the item to be returned.Quantity can't exceed the line item's fulfilled quantity. */
 	quantity: Scalars["Int"]["input"];
+};
+
+/** The calculated financial outcome of a requested order edit based on the line items requested for editing. */
+export type CalculatedRequestedOrderEdit = {
+	__typename?: "CalculatedRequestedOrderEdit";
+	/** A breakdown of the monetary values for the calculated edit. */
+	financialSummary: RequestedOrderEditFinancialSummary;
+	/** The line item changes being processed for a requested order edit, grouped by the type of change. */
+	lineItems: CalculatedRequestedOrderEditLineItems;
+};
+
+/** The line item being processed for a requested order edit and its calculated monetary values. */
+export type CalculatedRequestedOrderEditLineItem = {
+	__typename?: "CalculatedRequestedOrderEditLineItem";
+	/** The line item being processed for a requested order edit. */
+	lineItem: LineItem;
+	/** The quantity being edited. */
+	quantity: Scalars["Int"]["output"];
+	/** The subtotal of the edit line item. */
+	subtotalSet: MoneyBag;
+	/** The total tax of the edit line item. */
+	totalTaxSet: MoneyBag;
+};
+
+/** An auto-generated type for paginating through multiple CalculatedRequestedOrderEditLineItems. */
+export type CalculatedRequestedOrderEditLineItemConnection = {
+	__typename?: "CalculatedRequestedOrderEditLineItemConnection";
+	/** The connection between the node and its parent. Each edge contains a minimum of the edge's cursor and the node. */
+	edges: Array<CalculatedRequestedOrderEditLineItemEdge>;
+	/** A list of nodes that are contained in CalculatedRequestedOrderEditLineItemEdge. You can fetch data about an individual node, or you can follow the edges to fetch data about a collection of related nodes. At each node, you specify the fields that you want to retrieve. */
+	nodes: Array<CalculatedRequestedOrderEditLineItem>;
+	/** An object that’s used to retrieve [cursor information](https://shopify.dev/api/usage/pagination-graphql) about the current page. */
+	pageInfo: PageInfo;
+};
+
+/** An auto-generated type which holds one CalculatedRequestedOrderEditLineItem and a cursor during pagination. */
+export type CalculatedRequestedOrderEditLineItemEdge = {
+	__typename?: "CalculatedRequestedOrderEditLineItemEdge";
+	/** The position of each node in an array, used in [pagination](https://shopify.dev/api/usage/pagination-graphql). */
+	cursor: Scalars["String"]["output"];
+	/** The item at the end of CalculatedRequestedOrderEditLineItemEdge. */
+	node: CalculatedRequestedOrderEditLineItem;
+};
+
+/** The line item changes on a calculated requested order edit, grouped by the type of change. */
+export type CalculatedRequestedOrderEditLineItems = {
+	__typename?: "CalculatedRequestedOrderEditLineItems";
+	/** The line items being removed in the calculated edit. */
+	removals: CalculatedRequestedOrderEditLineItemConnection;
+};
+
+/** The line item changes on a calculated requested order edit, grouped by the type of change. */
+export type CalculatedRequestedOrderEditLineItemsRemovalsArgs = {
+	after?: InputMaybe<Scalars["String"]["input"]>;
+	before?: InputMaybe<Scalars["String"]["input"]>;
+	first?: InputMaybe<Scalars["Int"]["input"]>;
+	last?: InputMaybe<Scalars["Int"]["input"]>;
+	reverse?: InputMaybe<Scalars["Boolean"]["input"]>;
 };
 
 /** The calculated financial outcome of a return based on the line items requested for return.Includes the monetary values of the line items, along with applicable taxes, discounts, and otherfees on the order. Financial summary may include return fees depending onthe [return rules](https://help.shopify.com/manual/fulfillment/managing-orders/returns/return-rules)at the time the order was placed. */
@@ -263,129 +317,6 @@ export type CardPaymentDetails = {
 	last4?: Maybe<Scalars["String"]["output"]>;
 };
 
-/** A container for information required to checkout items and pay. Apps using the Customer Account API must meet the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data). */
-export type Checkout = Node & {
-	__typename?: "Checkout";
-	/** The gift cards used on the checkout. */
-	appliedGiftCards: Array<AppliedGiftCard>;
-	/**
-	 * The available shipping rates for this Checkout.
-	 * Should only be used when checkout `requiresShipping` is `true` and
-	 * the shipping address is valid.
-	 */
-	availableShippingRates?: Maybe<AvailableShippingRates>;
-	/** The date and time when the checkout was created. */
-	createdAt: Scalars["DateTime"]["output"];
-	/** The currency code for the checkout. */
-	currencyCode: CurrencyCode;
-	/** The extra information added to the checkout. */
-	customAttributes: Array<Attribute>;
-	/** The discounts applied on the checkout. */
-	discountApplications: DiscountApplicationConnection;
-	/** The email associated with this checkout. */
-	email?: Maybe<Scalars["String"]["output"]>;
-	/** A globally-unique ID. */
-	id: Scalars["ID"]["output"];
-	/** A list of line item objects, each containing information about an item in the checkout. */
-	lineItems: CheckoutLineItemConnection;
-	/**
-	 * The sum of all the prices of all the items in the checkout,
-	 * excluding duties, taxes, shipping, and discounts.
-	 */
-	lineItemsSubtotalPrice: MoneyV2;
-	/** The note associated with the checkout. */
-	note?: Maybe<Scalars["String"]["output"]>;
-	/** The amount left to be paid. This is equal to the cost of the line items, duties, taxes, and shipping, minus discounts and gift cards. */
-	paymentDue: MoneyV2;
-	/**
-	 * Whether the Checkout is ready and can be completed. Checkouts may
-	 * have asynchronous operations that can take time to finish. If you want
-	 * to complete a checkout or ensure all the fields are populated and up to
-	 * date, polling is required until the value is true.
-	 */
-	ready: Scalars["Boolean"]["output"];
-	/** Whether the fulfillment requires shipping. */
-	requiresShipping: Scalars["Boolean"]["output"];
-	/** The discounts allocated to the shipping line by discount applications. */
-	shippingDiscountAllocations: Array<DiscountAllocation>;
-	/** The selected shipping rate, transitioned to a `shipping_line` object. */
-	shippingLine?: Maybe<ShippingRate>;
-	/** The price at checkout before duties, shipping, and taxes. */
-	subtotalPrice: MoneyV2;
-	/** Whether the checkout is tax exempt. */
-	taxExempt: Scalars["Boolean"]["output"];
-	/** Whether taxes are included in the line item and shipping line prices. */
-	taxesIncluded: Scalars["Boolean"]["output"];
-	/** The sum of all the duties applied to the line items in the checkout. */
-	totalDuties?: Maybe<MoneyV2>;
-	/**
-	 * The sum of all the prices of all the items in the checkout,
-	 * duties, taxes, and discounts included.
-	 */
-	totalPrice: MoneyV2;
-	/** The sum of all the taxes applied to the line items and shipping lines in the checkout. */
-	totalTax: MoneyV2;
-	/** The URL for the checkout, accessible from the web. */
-	webUrl: Scalars["URL"]["output"];
-};
-
-/** A container for information required to checkout items and pay. Apps using the Customer Account API must meet the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data). */
-export type CheckoutDiscountApplicationsArgs = {
-	after?: InputMaybe<Scalars["String"]["input"]>;
-	before?: InputMaybe<Scalars["String"]["input"]>;
-	first?: InputMaybe<Scalars["Int"]["input"]>;
-	last?: InputMaybe<Scalars["Int"]["input"]>;
-	reverse?: InputMaybe<Scalars["Boolean"]["input"]>;
-};
-
-/** A container for information required to checkout items and pay. Apps using the Customer Account API must meet the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data). */
-export type CheckoutLineItemsArgs = {
-	after?: InputMaybe<Scalars["String"]["input"]>;
-	before?: InputMaybe<Scalars["String"]["input"]>;
-	first?: InputMaybe<Scalars["Int"]["input"]>;
-	last?: InputMaybe<Scalars["Int"]["input"]>;
-	reverse?: InputMaybe<Scalars["Boolean"]["input"]>;
-};
-
-/** A line item in the checkout, grouped by variant and attributes. */
-export type CheckoutLineItem = Node & {
-	__typename?: "CheckoutLineItem";
-	/** An array of Key-Value pairs providing extra information about the line item. */
-	customAttributes: Array<Attribute>;
-	/** A globally-unique ID. */
-	id: Scalars["ID"]["output"];
-	/** The price of the line item. */
-	price?: Maybe<MoneyV2>;
-	/** The quantity of the line item. */
-	quantity: Scalars["Int"]["output"];
-	/** The title of the line item. Defaults to the product's title. */
-	title: Scalars["String"]["output"];
-	/** The unit price of the line item. */
-	unitPrice?: Maybe<MoneyV2>;
-	/** The name of the variant. */
-	variantTitle?: Maybe<Scalars["String"]["output"]>;
-};
-
-/** An auto-generated type for paginating through multiple CheckoutLineItems. */
-export type CheckoutLineItemConnection = {
-	__typename?: "CheckoutLineItemConnection";
-	/** The connection between the node and its parent. Each edge contains a minimum of the edge's cursor and the node. */
-	edges: Array<CheckoutLineItemEdge>;
-	/** A list of nodes that are contained in CheckoutLineItemEdge. You can fetch data about an individual node, or you can follow the edges to fetch data about a collection of related nodes. At each node, you specify the fields that you want to retrieve. */
-	nodes: Array<CheckoutLineItem>;
-	/** An object that’s used to retrieve [cursor information](https://shopify.dev/api/usage/pagination-graphql) about the current page. */
-	pageInfo: PageInfo;
-};
-
-/** An auto-generated type which holds one CheckoutLineItem and a cursor during pagination. */
-export type CheckoutLineItemEdge = {
-	__typename?: "CheckoutLineItemEdge";
-	/** The position of each node in an array, used in [pagination](https://shopify.dev/api/usage/pagination-graphql). */
-	cursor: Scalars["String"]["output"];
-	/** The item at the end of CheckoutLineItemEdge. */
-	node: CheckoutLineItem;
-};
-
 /** Represents a company's information. */
 export type Company = HasMetafields &
 	Node & {
@@ -400,10 +331,7 @@ export type Company = HasMetafields &
 		locations: CompanyLocationConnection;
 		/** A metafield found by namespace and key. */
 		metafield?: Maybe<Metafield>;
-		/**
-		 * The metafields associated with the resource matching the
-		 * supplied list of namespaces and keys.
-		 */
+		/** The metafields associated with the resource matching the supplied list of namespaces and keys. */
 		metafields: Array<Maybe<Metafield>>;
 		/** The name of the company. */
 		name: Scalars["String"]["output"];
@@ -716,16 +644,15 @@ export type CompanyLocation = HasMetafields &
 		/** A globally-unique ID. */
 		id: Scalars["ID"]["output"];
 		/**
-		 * The market that includes the location's shipping address. If the shipping address is empty, the shop's primary market is returned.
+		 * The market that applies to the location's shipping address country. In cases where multiple markets match, this returns the most-specific country region market. If the shipping address is empty, the shop's backup region market is returned.
 		 * @deprecated This `market` field will be removed in a future version of the API.
 		 */
 		market: Market;
+		/** The currency for the company location's market, derived from the location's shipping address. When the location has no shipping address, or no market currency matches the address, this falls back to the shop's currency. Use it to choose which store credit balance to present as the primary one. */
+		marketCurrencyCode: CurrencyCode;
 		/** A metafield found by namespace and key. */
 		metafield?: Maybe<Metafield>;
-		/**
-		 * The metafields associated with the resource matching the
-		 * supplied list of namespaces and keys.
-		 */
+		/** The metafields associated with the resource matching the supplied list of namespaces and keys. */
 		metafields: Array<Maybe<Metafield>>;
 		/** The name of the company location. */
 		name: Scalars["String"]["output"];
@@ -1399,7 +1326,10 @@ export enum CurrencyCode {
 	All = "ALL",
 	/** Armenian Dram (AMD). */
 	Amd = "AMD",
-	/** Netherlands Antillean Guilder. */
+	/**
+	 * Netherlands Antillean Guilder.
+	 * @deprecated Use `XCG` instead.
+	 */
 	Ang = "ANG",
 	/** Angolan Kwanza (AOA). */
 	Aoa = "AOA",
@@ -1712,6 +1642,8 @@ export enum CurrencyCode {
 	Xaf = "XAF",
 	/** East Caribbean Dollar (XCD). */
 	Xcd = "XCD",
+	/** Caribbean Guilder (XCG). */
+	Xcg = "XCG",
 	/** West African CFA franc (XOF). */
 	Xof = "XOF",
 	/** CFP Franc (XPF). */
@@ -1751,16 +1683,13 @@ export type Customer = HasMetafields &
 		id: Scalars["ID"]["output"];
 		/** The URL to the avatar image of the customer. */
 		imageUrl: Scalars["URL"]["output"];
-		/** The customer's most recently updated, incomplete checkout. */
-		lastIncompleteCheckout?: Maybe<Checkout>;
 		/** The last name of the customer. */
 		lastName?: Maybe<Scalars["String"]["output"]>;
+		/** The currency for the customer's selected country market, derived from the buyer context (set via the `@inContext` directive). When no buyer context is present (no `@inContext` directive) or no market currency matches the context, this falls back to the shop's currency. Use it to choose which store credit balance to present as the primary one. */
+		marketCurrencyCode: CurrencyCode;
 		/** A metafield found by namespace and key. */
 		metafield?: Maybe<Metafield>;
-		/**
-		 * The metafields associated with the resource matching the
-		 * supplied list of namespaces and keys.
-		 */
+		/** The metafields associated with the resource matching the supplied list of namespaces and keys. */
 		metafields: Array<Maybe<Metafield>>;
 		/** The orders associated with the customer. */
 		orders: OrderConnection;
@@ -1871,6 +1800,8 @@ export type CustomerAddress = Node & {
 	company?: Maybe<Scalars["String"]["output"]>;
 	/** The name of the country. */
 	country?: Maybe<Scalars["String"]["output"]>;
+	/** The two-letter code for the country of the address. */
+	countryCode?: Maybe<CountryCode>;
 	/** The first name of the customer. */
 	firstName?: Maybe<Scalars["String"]["output"]>;
 	/** A formatted version of the address, customized by the provided arguments. */
@@ -1895,6 +1826,7 @@ export type CustomerAddress = Node & {
 	 * The two-letter code for the country of the address.
 	 *
 	 * For example, US.
+	 * @deprecated Use countryCode instead.
 	 */
 	territoryCode?: Maybe<CountryCode>;
 	/** The zip or postal code of the address. */
@@ -1966,18 +1898,14 @@ export type CustomerAddressInput = {
 	city?: InputMaybe<Scalars["String"]["input"]>;
 	/** The name of the customer's company or organization. */
 	company?: InputMaybe<Scalars["String"]["input"]>;
+	/** The two-letter code for the country of the address. */
+	countryCode?: InputMaybe<CountryCode>;
 	/** The first name of the customer. */
 	firstName?: InputMaybe<Scalars["String"]["input"]>;
 	/** The last name of the customer. */
 	lastName?: InputMaybe<Scalars["String"]["input"]>;
 	/** The customer's unique phone number, formatted using E.164 standard. For example, _+16135551111_. */
 	phoneNumber?: InputMaybe<Scalars["String"]["input"]>;
-	/**
-	 * The country code, in ISO 3166-1 format. Accepts either a two-letter [alpha-2 code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2),
-	 * a three-letter [alpha-3 code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3), or a three-digit [numeric code](https://en.wikipedia.org/wiki/ISO_3166-1_numeric).
-	 * For example, `US`,  `USA`, or `840` represents the United States.
-	 */
-	territoryCode?: InputMaybe<Scalars["String"]["input"]>;
 	/** The zip or postal code of the address. */
 	zip?: InputMaybe<Scalars["String"]["input"]>;
 	/**
@@ -2023,13 +1951,52 @@ export type CustomerEmailMarketingUnsubscribePayload = {
 	userErrors: Array<UserErrorsCustomerEmailMarketingUserErrors>;
 };
 
+/**
+ * The marketing consent information for a customer on a specific marketing channel. Channel-specific types like
+ * [`CustomerWhatsAppMarketingConsent`](https://shopify.dev/docs/api/customer/latest/objects/CustomerWhatsAppMarketingConsent) implement this interface.
+ */
+export type CustomerMarketingConsent = {
+	/** The customer's current [marketing consent state](https://shopify.dev/docs/api/customer/latest/enums/MarketingConsentState) for this channel. */
+	state: MarketingConsentState;
+};
+
+/**
+ * The input fields for setting marketing consent on a customer's marketing channel. Channel-specific consent
+ * mutations like [`customerWhatsAppMarketingConsentUpdate`](https://shopify.dev/docs/api/customer/latest/mutations/customerWhatsAppMarketingConsentUpdate) use this input.
+ */
+export type CustomerMarketingConsentInput = {
+	/** The [marketing consent state](https://shopify.dev/docs/api/customer/latest/enums/MarketingConsentState) to set for the customer on this channel. */
+	state: MarketingConsentState;
+};
+
 /** Defines the phone number of the customer. Apps using the Customer Account API must meet the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data). */
 export type CustomerPhoneNumber = {
 	__typename?: "CustomerPhoneNumber";
-	/** Indicates whether the customer has subscribed to SMS marketing material. */
+	/**
+	 * Indicates whether the customer has subscribed to SMS marketing material.
+	 * @deprecated Use `smsMarketingConsent.state` instead.
+	 */
 	marketingState: SmsMarketingState;
 	/** The customer's phone number. */
 	phoneNumber: Scalars["String"]["output"];
+	/** The [SMS marketing consent](https://shopify.dev/docs/api/customer/latest/objects/CustomerSmsMarketingConsent) information for the customer's phone number. */
+	smsMarketingConsent: CustomerSmsMarketingConsent;
+	/**
+	 * The [WhatsApp marketing consent](https://shopify.dev/docs/api/customer/latest/objects/CustomerWhatsAppMarketingConsent) information for the customer's phone number.
+	 * Update it with the [`customerWhatsAppMarketingConsentUpdate`](https://shopify.dev/docs/api/customer/latest/mutations/customerWhatsAppMarketingConsentUpdate) mutation.
+	 */
+	whatsAppMarketingConsent: CustomerWhatsAppMarketingConsent;
+};
+
+/**
+ * The SMS marketing consent information for a
+ * [customer phone number](https://shopify.dev/docs/api/customer/latest/objects/CustomerPhoneNumber).
+ * Implements the [`CustomerMarketingConsent`](https://shopify.dev/docs/api/customer/latest/interfaces/CustomerMarketingConsent) interface.
+ */
+export type CustomerSmsMarketingConsent = CustomerMarketingConsent & {
+	__typename?: "CustomerSmsMarketingConsent";
+	/** The customer's current [marketing consent state](https://shopify.dev/docs/api/customer/latest/enums/MarketingConsentState) for this channel. */
+	state: MarketingConsentState;
 };
 
 /** The input fields to update a customer's personal information. */
@@ -2047,6 +2014,33 @@ export type CustomerUpdatePayload = {
 	customer?: Maybe<Customer>;
 	/** The list of errors that occurred from executing the mutation. */
 	userErrors: Array<UserErrorsCustomerUserErrors>;
+};
+
+/**
+ * The WhatsApp marketing consent information for a
+ * [customer phone number](https://shopify.dev/docs/api/customer/latest/objects/CustomerPhoneNumber).
+ * Implements the [`CustomerMarketingConsent`](https://shopify.dev/docs/api/customer/latest/interfaces/CustomerMarketingConsent) interface.
+ * Use the [`customerWhatsAppMarketingConsentUpdate`](https://shopify.dev/docs/api/customer/latest/mutations/customerWhatsAppMarketingConsentUpdate) mutation to update it.
+ */
+export type CustomerWhatsAppMarketingConsent = CustomerMarketingConsent & {
+	__typename?: "CustomerWhatsAppMarketingConsent";
+	/** The customer's current [marketing consent state](https://shopify.dev/docs/api/customer/latest/enums/MarketingConsentState) for this channel. */
+	state: MarketingConsentState;
+};
+
+/** The input fields to update the current customer's WhatsApp marketing consent information. */
+export type CustomerWhatsAppMarketingConsentUpdateInput = {
+	/** The WhatsApp marketing consent state to set for the current customer. */
+	whatsAppMarketingConsent: CustomerMarketingConsentInput;
+};
+
+/** Return type for `customerWhatsAppMarketingConsentUpdate` mutation. */
+export type CustomerWhatsAppMarketingConsentUpdatePayload = {
+	__typename?: "CustomerWhatsAppMarketingConsentUpdatePayload";
+	/** The [customer phone number](https://shopify.dev/docs/api/customer/latest/objects/CustomerPhoneNumber) with the updated WhatsApp marketing consent information. */
+	customerPhoneNumber?: Maybe<CustomerPhoneNumber>;
+	/** The list of errors that occurred from executing the mutation. */
+	userErrors: Array<UserErrorsCustomerMarketingConsentError>;
 };
 
 /** Configuration of the deposit. */
@@ -2193,6 +2187,18 @@ export type Domain = Node & {
 /** A draft order for the customer. Any fields related to money are in the presentment currency. Apps using the Customer Account API must meet the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data). */
 export type DraftOrder = Node & {
 	__typename?: "DraftOrder";
+	/**
+	 * The amount due later.
+	 * When there are payment terms, this is the total price minus the deposit amount (if any).
+	 * When there are no payment terms, this is 0.
+	 */
+	amountDueLater: MoneyV2;
+	/**
+	 * The amount due now.
+	 * When there are payment terms this is the value of the deposit (0 by default).
+	 * When there are no payment terms, this is the total price.
+	 */
+	amountDueNow: MoneyV2;
 	/** The billing address of the customer. */
 	billingAddress?: Maybe<CustomerAddress>;
 	/** The date and time when the draft order was created in Shopify. */
@@ -2201,6 +2207,10 @@ export type DraftOrder = Node & {
 	currencyCode: CurrencyCode;
 	/** The customer who placed the order. */
 	customer?: Maybe<Customer>;
+	/** The portion required to be paid at checkout. */
+	deposit?: Maybe<DepositConfiguration>;
+	/** List of discounts applied to the draft order. */
+	discountApplications: DiscountApplicationConnection;
 	/** The discount information for the draft order. */
 	discountInformation: DraftOrderDiscountInformation;
 	/** The email address of the customer, which is used to send notifications to. */
@@ -2253,10 +2263,20 @@ export type DraftOrder = Node & {
 };
 
 /** A draft order for the customer. Any fields related to money are in the presentment currency. Apps using the Customer Account API must meet the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data). */
+export type DraftOrderDiscountApplicationsArgs = {
+	after?: InputMaybe<Scalars["String"]["input"]>;
+	before?: InputMaybe<Scalars["String"]["input"]>;
+	first?: InputMaybe<Scalars["Int"]["input"]>;
+	last?: InputMaybe<Scalars["Int"]["input"]>;
+	reverse?: InputMaybe<Scalars["Boolean"]["input"]>;
+};
+
+/** A draft order for the customer. Any fields related to money are in the presentment currency. Apps using the Customer Account API must meet the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data). */
 export type DraftOrderLineItemsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
 	before?: InputMaybe<Scalars["String"]["input"]>;
 	first?: InputMaybe<Scalars["Int"]["input"]>;
+	flattenComponents?: InputMaybe<Scalars["Boolean"]["input"]>;
 	last?: InputMaybe<Scalars["Int"]["input"]>;
 	reverse?: InputMaybe<Scalars["Boolean"]["input"]>;
 };
@@ -2272,6 +2292,8 @@ export type DraftOrderAppliedDiscount = {
 
 /** The set of valid sort keys for the DraftOrderByCompany query. */
 export enum DraftOrderByCompanySortKeys {
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `customer_name` value. */
 	CustomerName = "CUSTOMER_NAME",
 	/** Sort by the `id` value. */
@@ -2293,6 +2315,8 @@ export enum DraftOrderByCompanySortKeys {
 
 /** The set of valid sort keys for the DraftOrderByLocation query. */
 export enum DraftOrderByLocationSortKeys {
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `customer_name` value. */
 	CustomerName = "CUSTOMER_NAME",
 	/** Sort by the `id` value. */
@@ -2344,11 +2368,20 @@ export type DraftOrderEdge = {
 /** A line item included in a draft order. */
 export type DraftOrderLineItem = Node & {
 	__typename?: "DraftOrderLineItem";
+	/** The discounted total divided by the quantity, resulting in an average per-unit price reduction. */
+	approximateDiscountedUnitPrice: MoneyV2;
+	/** The list of components for this draft order line item. */
+	components: Array<DraftOrderLineItem>;
+	/** List of discounts allocated to the draft order line item. */
+	discountAllocations: Array<DiscountAllocation>;
 	/** The discount information for the draft order line item. */
 	discountInformation: DraftOrderLineItemDiscountInformation;
 	/** The total price of the line item after discounts have been applied. */
 	discountedTotal: MoneyV2;
-	/** The discounted total divided by the quantity, resulting in the value of the discount per unit. */
+	/**
+	 * The discounted total divided by the quantity, resulting in the value of the discount per unit.
+	 * @deprecated Please use `approximateDiscountedUnitPrice` instead.
+	 */
 	discountedUnitPrice: MoneyV2;
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
@@ -2418,6 +2451,8 @@ export type DraftOrderLineItemsSummary = {
 
 /** The set of valid sort keys for the DraftOrder query. */
 export enum DraftOrderSortKeys {
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `customer_name` value. */
 	CustomerName = "CUSTOMER_NAME",
 	/** Sort by the `id` value. */
@@ -2470,6 +2505,35 @@ export type DutySale = Node &
 		/** The total tax amount for the sale. */
 		totalTaxAmount: MoneyV2;
 	};
+
+/** A line item with at least one unit that is eligible for editing (e.g. cancellation of unfulfilled items). */
+export type EditableLineItem = {
+	__typename?: "EditableLineItem";
+	/** The related line item. */
+	lineItem: LineItem;
+	/** The quantity of units that can be edited. */
+	quantity: Scalars["Int"]["output"];
+};
+
+/** An auto-generated type for paginating through multiple EditableLineItems. */
+export type EditableLineItemConnection = {
+	__typename?: "EditableLineItemConnection";
+	/** The connection between the node and its parent. Each edge contains a minimum of the edge's cursor and the node. */
+	edges: Array<EditableLineItemEdge>;
+	/** A list of nodes that are contained in EditableLineItemEdge. You can fetch data about an individual node, or you can follow the edges to fetch data about a collection of related nodes. At each node, you specify the fields that you want to retrieve. */
+	nodes: Array<EditableLineItem>;
+	/** An object that’s used to retrieve [cursor information](https://shopify.dev/api/usage/pagination-graphql) about the current page. */
+	pageInfo: PageInfo;
+};
+
+/** An auto-generated type which holds one EditableLineItem and a cursor during pagination. */
+export type EditableLineItemEdge = {
+	__typename?: "EditableLineItemEdge";
+	/** The position of each node in an array, used in [pagination](https://shopify.dev/api/usage/pagination-graphql). */
+	cursor: Scalars["String"]["output"];
+	/** The item at the end of EditableLineItemEdge. */
+	node: EditableLineItem;
+};
 
 /** Represents the possible email marketing states for a customer. */
 export enum EmailMarketingState {
@@ -2654,6 +2718,8 @@ export type FulfillmentEventEdge = {
 
 /** The set of valid sort keys for the FulfillmentEvent query. */
 export enum FulfillmentEventSortKeys {
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `happened_at` value. */
 	HappenedAt = "HAPPENED_AT",
 	/** Sort by the `id` value. */
@@ -2817,10 +2883,7 @@ export type HasCompareDigest = {
 export type HasMetafields = {
 	/** A metafield found by namespace and key. */
 	metafield?: Maybe<Metafield>;
-	/**
-	 * The metafields associated with the resource matching the
-	 * supplied list of namespaces and keys.
-	 */
+	/** The metafields associated with the resource matching the supplied list of namespaces and keys. */
 	metafields: Array<Maybe<Metafield>>;
 };
 
@@ -2957,6 +3020,67 @@ export type ImageTransformInput = {
 	/** Image size multiplier for high-resolution retina displays. Must be within 1..3. */
 	scale?: InputMaybe<Scalars["Int"]["input"]>;
 };
+
+/** A line item with at least one unit that is not eligible for return or editing. */
+export type IneligibleLineItem = {
+	__typename?: "IneligibleLineItem";
+	/** The line item associated with the ineligible units. */
+	lineItem: LineItem;
+	/** The number of units that aren't eligible for return or editing. */
+	quantity: Scalars["Int"]["output"];
+	/** Details about ineligible quantities, including the number of units that can't be returned or edited and the reasons for ineligibility, grouped by reason. */
+	quantityDetails: Array<IneligibleQuantityDetail>;
+};
+
+/** An auto-generated type for paginating through multiple IneligibleLineItems. */
+export type IneligibleLineItemConnection = {
+	__typename?: "IneligibleLineItemConnection";
+	/** The connection between the node and its parent. Each edge contains a minimum of the edge's cursor and the node. */
+	edges: Array<IneligibleLineItemEdge>;
+	/** A list of nodes that are contained in IneligibleLineItemEdge. You can fetch data about an individual node, or you can follow the edges to fetch data about a collection of related nodes. At each node, you specify the fields that you want to retrieve. */
+	nodes: Array<IneligibleLineItem>;
+	/** An object that’s used to retrieve [cursor information](https://shopify.dev/api/usage/pagination-graphql) about the current page. */
+	pageInfo: PageInfo;
+};
+
+/** An auto-generated type which holds one IneligibleLineItem and a cursor during pagination. */
+export type IneligibleLineItemEdge = {
+	__typename?: "IneligibleLineItemEdge";
+	/** The position of each node in an array, used in [pagination](https://shopify.dev/api/usage/pagination-graphql). */
+	cursor: Scalars["String"]["output"];
+	/** The item at the end of IneligibleLineItemEdge. */
+	node: IneligibleLineItem;
+};
+
+/**
+ * Details about ineligible quantities, including the number of units that can't be returned
+ * or edited and the reasons for ineligibility.
+ */
+export type IneligibleQuantityDetail = {
+	__typename?: "IneligibleQuantityDetail";
+	/** The number of units that aren't eligible for return or editing. */
+	quantity: Scalars["Int"]["output"];
+	/** The reason why this quantity isn't eligible for return or editing. */
+	reasonCode: IneligibleReason;
+};
+
+/** The reason why a line item quantity is not eligible for return or editing. */
+export enum IneligibleReason {
+	/** The edit window for this line item quantity has expired. */
+	EditWindowExpired = "EDIT_WINDOW_EXPIRED",
+	/** The line item quantity is final sale. */
+	FinalSale = "FINAL_SALE",
+	/** The line item quantity is not eligible for editing. */
+	NotEditable = "NOT_EDITABLE",
+	/** The line item quantity is ineligible for a reason that has not been predefined. */
+	Other = "OTHER",
+	/** The line item quantity is part of a pending edit request. */
+	PendingEditRequest = "PENDING_EDIT_REQUEST",
+	/** The line item quantity has already been returned. */
+	Returned = "RETURNED",
+	/** The return window for this line item quantity has expired. */
+	ReturnWindowExpired = "RETURN_WINDOW_EXPIRED",
+}
 
 /** Language codes supported by Shopify. */
 export enum LanguageCode {
@@ -3438,6 +3562,29 @@ export type MarketWebPresenceRootUrl = {
 	url: Scalars["URL"]["output"];
 };
 
+/**
+ * The valid marketing consent states for a customer on a specific marketing channel. The
+ * [`CustomerMarketingConsent`](https://shopify.dev/docs/api/customer/latest/interfaces/CustomerMarketingConsent) interface and channel-specific consent mutations use these values.
+ */
+export enum MarketingConsentState {
+	/**
+	 * The customer has never subscribed to marketing on this channel. This is the default state for any channel the
+	 * customer hasn't interacted with. Read-only: can't be set as an input.
+	 */
+	NeverSubscribed = "NEVER_SUBSCRIBED",
+	/**
+	 * The customer is in the process of subscribing to marketing on this channel, for example, pending an opt-in
+	 * confirmation.
+	 */
+	Pending = "PENDING",
+	/** The customer's personal data is erased. This value is internally-set and read-only. */
+	Redacted = "REDACTED",
+	/** The customer is subscribed to marketing on this channel. */
+	Subscribed = "SUBSCRIBED",
+	/** The customer isn't currently subscribed to marketing on this channel but was previously subscribed. */
+	Unsubscribed = "UNSUBSCRIBED",
+}
+
 /** Represents a media interface. */
 export type Media = {
 	/** A word or phrase to share the nature or contents of a media. */
@@ -3627,9 +3774,9 @@ export type MetafieldsSetInput = {
 	/** The unique ID of the resource that the metafield is attached to. */
 	ownerId: Scalars["ID"]["input"];
 	/**
-	 * The type of data that is stored in the metafield.
+	 * The type of data that's stored in the metafield.
 	 * The type must be one of the [supported types](https://shopify.dev/apps/metafields/types).
-	 * Required when there is no corresponding definition for the given `namespace`, `key`, and
+	 * Required when there's no corresponding definition for the given `namespace`, `key`, and
 	 * owner resource type (derived from `ownerId`).
 	 */
 	type?: InputMaybe<Scalars["String"]["input"]>;
@@ -3802,6 +3949,13 @@ export type Mutation = {
 	customerEmailMarketingUnsubscribe?: Maybe<CustomerEmailMarketingUnsubscribePayload>;
 	/** Updates the customer's personal information. */
 	customerUpdate?: Maybe<CustomerUpdatePayload>;
+	/**
+	 * Updates the current customer's WhatsApp marketing consent information. Shopify identifies the
+	 * customer's WhatsApp account by their [phone number](https://shopify.dev/docs/api/customer/latest/objects/CustomerPhoneNumber).
+	 *
+	 * You can subscribe or unsubscribe the customer from WhatsApp marketing.
+	 */
+	customerWhatsAppMarketingConsentUpdate?: Maybe<CustomerWhatsAppMarketingConsentUpdatePayload>;
 	/** Deletes multiple metafields in bulk. */
 	metafieldsDelete?: Maybe<MetafieldsDeletePayload>;
 	/**
@@ -3819,6 +3973,15 @@ export type Mutation = {
 	 * You can opt out of write guarantees by not sending `compareDigest` in the request.
 	 */
 	metafieldsSet?: Maybe<MetafieldsSetPayload>;
+	/**
+	 * Request an edit to an order's unfulfilled line items on behalf of a customer.
+	 *
+	 * > Note:
+	 * > This mutation supports an optional idempotency key via the `@idempotent` directive.
+	 * > Supplying the same key for a retried request returns the originally created
+	 * > edit instead of creating a duplicate.
+	 */
+	orderRequestEdit?: Maybe<OrderRequestEditPayload>;
 	/** Request a new return on behalf of a customer. */
 	orderRequestReturn?: Maybe<OrderRequestReturnPayload>;
 	/**
@@ -3874,6 +4037,11 @@ export type MutationCustomerUpdateArgs = {
 };
 
 /** This is the schema's entry point for all mutation operations. */
+export type MutationCustomerWhatsAppMarketingConsentUpdateArgs = {
+	input: CustomerWhatsAppMarketingConsentUpdateInput;
+};
+
+/** This is the schema's entry point for all mutation operations. */
 export type MutationMetafieldsDeleteArgs = {
 	metafields: Array<MetafieldIdentifierInput>;
 };
@@ -3881,6 +4049,13 @@ export type MutationMetafieldsDeleteArgs = {
 /** This is the schema's entry point for all mutation operations. */
 export type MutationMetafieldsSetArgs = {
 	metafields: Array<MetafieldsSetInput>;
+};
+
+/** This is the schema's entry point for all mutation operations. */
+export type MutationOrderRequestEditArgs = {
+	email?: InputMaybe<Scalars["String"]["input"]>;
+	lineItems: RequestedOrderEditLineItemsInput;
+	orderId: Scalars["ID"]["input"];
 };
 
 /** This is the schema's entry point for all mutation operations. */
@@ -4046,10 +4221,7 @@ export type Order = HasMetafields &
 		locationName?: Maybe<Scalars["String"]["output"]>;
 		/** A metafield found by namespace and key. */
 		metafield?: Maybe<Metafield>;
-		/**
-		 * The metafields associated with the resource matching the
-		 * supplied list of namespaces and keys.
-		 */
+		/** The metafields associated with the resource matching the supplied list of namespaces and keys. */
 		metafields: Array<Maybe<Metafield>>;
 		/**
 		 * The identifier for the order that appears on the order.
@@ -4076,6 +4248,10 @@ export type Order = HasMetafields &
 		purchasingEntity?: Maybe<PurchasingEntity>;
 		/** A list of refunds associated with the order. */
 		refunds: Array<Refund>;
+		/** The requested edit information for the order, including editable line items. */
+		requestedEditInformation: OrderRequestedEditInformation;
+		/** The buyer's requests to edit the order's line items. */
+		requestedOrderEdits: RequestedOrderEditConnection;
 		/** Whether the order requires shipping. */
 		requiresShipping: Scalars["Boolean"]["output"];
 		/** The return information for the order. */
@@ -4159,6 +4335,14 @@ export type OrderMetafieldArgs = {
 /** A customer’s completed request to purchase one or more products from a shop. Apps using the Customer Account API must meet the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data). */
 export type OrderMetafieldsArgs = {
 	identifiers: Array<HasMetafieldsIdentifier>;
+};
+
+/** A customer’s completed request to purchase one or more products from a shop. Apps using the Customer Account API must meet the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data). */
+export type OrderRequestedOrderEditsArgs = {
+	after?: InputMaybe<Scalars["String"]["input"]>;
+	before?: InputMaybe<Scalars["String"]["input"]>;
+	first?: InputMaybe<Scalars["Int"]["input"]>;
+	last?: InputMaybe<Scalars["Int"]["input"]>;
 };
 
 /** A customer’s completed request to purchase one or more products from a shop. Apps using the Customer Account API must meet the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data). */
@@ -4417,6 +4601,15 @@ export enum OrderPaymentStatus {
 	Voided = "VOIDED",
 }
 
+/** Return type for `orderRequestEdit` mutation. */
+export type OrderRequestEditPayload = {
+	__typename?: "OrderRequestEditPayload";
+	/** The created requested order edit. */
+	requestedOrderEdit?: Maybe<RequestedOrderEdit>;
+	/** The list of errors that occurred from executing the mutation. */
+	userErrors: Array<RequestedOrderEditUserError>;
+};
+
 /** Return type for `orderRequestReturn` mutation. */
 export type OrderRequestReturnPayload = {
 	__typename?: "OrderRequestReturnPayload";
@@ -4424,6 +4617,35 @@ export type OrderRequestReturnPayload = {
 	return?: Maybe<Return>;
 	/** The list of errors that occurred from executing the mutation. */
 	userErrors: Array<ReturnUserError>;
+};
+
+/** The requested edit information for a specific order, including editable line items. */
+export type OrderRequestedEditInformation = {
+	__typename?: "OrderRequestedEditInformation";
+	/** The line items that are eligible for editing (e.g. cancellation of unfulfilled items). */
+	editableLineItems: EditableLineItemConnection;
+	/** Whether the order has any line items eligible for editing. */
+	hasEditableLineItems: Scalars["Boolean"]["output"];
+	/** The line items that are not eligible for editing. */
+	ineligibleLineItems: IneligibleLineItemConnection;
+};
+
+/** The requested edit information for a specific order, including editable line items. */
+export type OrderRequestedEditInformationEditableLineItemsArgs = {
+	after?: InputMaybe<Scalars["String"]["input"]>;
+	before?: InputMaybe<Scalars["String"]["input"]>;
+	first?: InputMaybe<Scalars["Int"]["input"]>;
+	last?: InputMaybe<Scalars["Int"]["input"]>;
+	reverse?: InputMaybe<Scalars["Boolean"]["input"]>;
+};
+
+/** The requested edit information for a specific order, including editable line items. */
+export type OrderRequestedEditInformationIneligibleLineItemsArgs = {
+	after?: InputMaybe<Scalars["String"]["input"]>;
+	before?: InputMaybe<Scalars["String"]["input"]>;
+	first?: InputMaybe<Scalars["Int"]["input"]>;
+	last?: InputMaybe<Scalars["Int"]["input"]>;
+	reverse?: InputMaybe<Scalars["Boolean"]["input"]>;
 };
 
 /** The return information for a specific order. */
@@ -4829,6 +5051,8 @@ export type QueryRoot = {
 	draftOrder?: Maybe<DraftOrder>;
 	/** Returns an Order resource by ID. Apps using the Customer Account API must meet the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data). */
 	order?: Maybe<Order>;
+	/** The calculated financial outcome of a requested order edit. */
+	requestedOrderEditCalculate?: Maybe<CalculatedRequestedOrderEdit>;
 	/** Returns a Return resource by ID. Apps using the Customer Account API must meet the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data). */
 	return?: Maybe<Return>;
 	/** The calculated monetary value of the return. */
@@ -4855,6 +5079,11 @@ export type QueryRootDraftOrderArgs = {
 /** This acts as the public, top-level API from which all queries start. */
 export type QueryRootOrderArgs = {
 	id: Scalars["ID"]["input"];
+};
+
+/** This acts as the public, top-level API from which all queries start. */
+export type QueryRootRequestedOrderEditCalculateArgs = {
+	input: CalculateRequestedOrderEditInput;
 };
 
 /** This acts as the public, top-level API from which all queries start. */
@@ -4921,6 +5150,147 @@ export type RequestedLineItemInput = {
 	quantity: Scalars["Int"]["input"];
 	/** The ID of a [`ReturnReasonDefinition`](https://shopify.dev/docs/api/customer/latest/objects/ReturnReasonDefinition). Use [`LineItem.suggestedReturnReasonDefinitions`](https://shopify.dev/docs/api/customer/latest/objects/LineItem#field-LineItem.fields.suggestedReturnReasonDefinitions) to get reasons tailored to the product's category. */
 	returnReasonDefinitionId?: InputMaybe<Scalars["ID"]["input"]>;
+};
+
+/** A requested order edit on an order. */
+export type RequestedOrderEdit = Node & {
+	__typename?: "RequestedOrderEdit";
+	/** A globally-unique ID. */
+	id: Scalars["ID"]["output"];
+	/** The line item changes included in the requested order edit, grouped by the type of change. */
+	lineItems: RequestedOrderEditLineItems;
+	/** The status of this requested order edit. */
+	status: RequestedOrderEditStatus;
+};
+
+/** An auto-generated type for paginating through multiple RequestedOrderEdits. */
+export type RequestedOrderEditConnection = {
+	__typename?: "RequestedOrderEditConnection";
+	/** The connection between the node and its parent. Each edge contains a minimum of the edge's cursor and the node. */
+	edges: Array<RequestedOrderEditEdge>;
+	/** A list of nodes that are contained in RequestedOrderEditEdge. You can fetch data about an individual node, or you can follow the edges to fetch data about a collection of related nodes. At each node, you specify the fields that you want to retrieve. */
+	nodes: Array<RequestedOrderEdit>;
+	/** An object that’s used to retrieve [cursor information](https://shopify.dev/api/usage/pagination-graphql) about the current page. */
+	pageInfo: PageInfo;
+};
+
+/** An auto-generated type which holds one RequestedOrderEdit and a cursor during pagination. */
+export type RequestedOrderEditEdge = {
+	__typename?: "RequestedOrderEditEdge";
+	/** The position of each node in an array, used in [pagination](https://shopify.dev/api/usage/pagination-graphql). */
+	cursor: Scalars["String"]["output"];
+	/** The item at the end of RequestedOrderEditEdge. */
+	node: RequestedOrderEdit;
+};
+
+/** Possible error codes that can be returned by `RequestedOrderEditUserError`. */
+export enum RequestedOrderEditErrorCode {
+	/** The input value is blank. */
+	Blank = "BLANK",
+	/** Unexpected internal error happened. */
+	InternalError = "INTERNAL_ERROR",
+	/** The input value is invalid. */
+	Invalid = "INVALID",
+	/** The record with the ID used as the input value couldn't be found. */
+	NotFound = "NOT_FOUND",
+}
+
+/** The financial breakdown of the requested order edit. */
+export type RequestedOrderEditFinancialSummary = {
+	__typename?: "RequestedOrderEditFinancialSummary";
+	/** The sum of all order level discounts that are target_all. */
+	editOrderLevelDiscountSubtotalSet: MoneyBag;
+	/** The subtotal of all edit line items excluding target_all discounts. */
+	editSubtotalBeforeTargetAllDiscountsSet: MoneyBag;
+	/** The subtotal of all edit line items. */
+	editSubtotalSet: MoneyBag;
+	/** The subtotal of all edit line items with order level discounts applied. */
+	editSubtotalWithCartDiscountSet: MoneyBag;
+	/** The total sum of all edit line items, including subtotals and taxes. */
+	editTotalSet: MoneyBag;
+	/** The total tax sum of all edit line items. */
+	editTotalTaxSet: MoneyBag;
+};
+
+/** A line item included in a buyer-initiated requested order edit. */
+export type RequestedOrderEditLineItem = Node & {
+	__typename?: "RequestedOrderEditLineItem";
+	/** A globally-unique ID. */
+	id: Scalars["ID"]["output"];
+	/** The order line item associated with this requested order edit line item. */
+	lineItem: LineItem;
+	/** The quantity requested for this line item in the requested order edit. */
+	quantity: Scalars["Int"]["output"];
+};
+
+/** An auto-generated type for paginating through multiple RequestedOrderEditLineItems. */
+export type RequestedOrderEditLineItemConnection = {
+	__typename?: "RequestedOrderEditLineItemConnection";
+	/** The connection between the node and its parent. Each edge contains a minimum of the edge's cursor and the node. */
+	edges: Array<RequestedOrderEditLineItemEdge>;
+	/** A list of nodes that are contained in RequestedOrderEditLineItemEdge. You can fetch data about an individual node, or you can follow the edges to fetch data about a collection of related nodes. At each node, you specify the fields that you want to retrieve. */
+	nodes: Array<RequestedOrderEditLineItem>;
+	/** An object that’s used to retrieve [cursor information](https://shopify.dev/api/usage/pagination-graphql) about the current page. */
+	pageInfo: PageInfo;
+};
+
+/** An auto-generated type which holds one RequestedOrderEditLineItem and a cursor during pagination. */
+export type RequestedOrderEditLineItemEdge = {
+	__typename?: "RequestedOrderEditLineItemEdge";
+	/** The position of each node in an array, used in [pagination](https://shopify.dev/api/usage/pagination-graphql). */
+	cursor: Scalars["String"]["output"];
+	/** The item at the end of RequestedOrderEditLineItemEdge. */
+	node: RequestedOrderEditLineItem;
+};
+
+/** The input fields for a line item requested for removal in a requested order edit. */
+export type RequestedOrderEditLineItemRemovalInput = {
+	/** The ID of the line item that the customer wants removed. */
+	lineItemId: Scalars["ID"]["input"];
+	/** The quantity of the line item that the customer wants removed. */
+	quantity: Scalars["Int"]["input"];
+};
+
+/** The line item changes on a requested order edit, grouped by the type of change. */
+export type RequestedOrderEditLineItems = {
+	__typename?: "RequestedOrderEditLineItems";
+	/** The line items requested for removal from the order. */
+	removals?: Maybe<RequestedOrderEditLineItemConnection>;
+};
+
+/** The line item changes on a requested order edit, grouped by the type of change. */
+export type RequestedOrderEditLineItemsRemovalsArgs = {
+	after?: InputMaybe<Scalars["String"]["input"]>;
+	before?: InputMaybe<Scalars["String"]["input"]>;
+	first?: InputMaybe<Scalars["Int"]["input"]>;
+	last?: InputMaybe<Scalars["Int"]["input"]>;
+};
+
+/** The input fields for the line item changes in a requested order edit, grouped by the type of change. */
+export type RequestedOrderEditLineItemsInput = {
+	/** The line items requested for removal. */
+	removals: Array<RequestedOrderEditLineItemRemovalInput>;
+};
+
+/** The status of a buyer-initiated requested order edit. */
+export enum RequestedOrderEditStatus {
+	/** The requested order edit was declined by the merchant. */
+	Declined = "DECLINED",
+	/** The requested order edit is pending merchant action. */
+	Requested = "REQUESTED",
+	/** The requested order edit has been resolved by the merchant. */
+	Resolved = "RESOLVED",
+}
+
+/** The errors that occur while requesting an edit to an order. */
+export type RequestedOrderEditUserError = DisplayableError & {
+	__typename?: "RequestedOrderEditUserError";
+	/** The error code. */
+	code?: Maybe<RequestedOrderEditErrorCode>;
+	/** The path to the input field that caused the error. */
+	field?: Maybe<Array<Scalars["String"]["output"]>>;
+	/** The error message. */
+	message: Scalars["String"]["output"];
 };
 
 /** Represents permissions on resources. */
@@ -5123,7 +5493,7 @@ export type ReturnFinancialSummary = {
 	__typename?: "ReturnFinancialSummary";
 	/** The subtotal of all return line items restocking fees. */
 	restockingFeeSubtotalSet: MoneyBag;
-	/** The subtotal of all return line items shipping fees. */
+	/** The subtotal of all return shipping fees. */
 	returnShippingFeeSubtotalSet: MoneyBag;
 	/** The subtotal of all return line items. */
 	returnSubtotalSet: MoneyBag;
@@ -5131,7 +5501,7 @@ export type ReturnFinancialSummary = {
 	returnSubtotalWithCartDiscountSet: MoneyBag;
 	/** The total sum of all return line items, including return line item subtotals, fees and taxes. */
 	returnTotalSet: MoneyBag;
-	/** The total tax sum of all return line items. */
+	/** The total tax sum of all return line items and return shipping fees. */
 	returnTotalTaxSet: MoneyBag;
 };
 
@@ -5619,17 +5989,6 @@ export type ShippingLineSale = Node &
 		totalTaxAmount: MoneyV2;
 	};
 
-/** A shipping rate to be applied to a checkout. */
-export type ShippingRate = {
-	__typename?: "ShippingRate";
-	/** The human-readable unique identifier for this shipping rate. */
-	handle: Scalars["String"]["output"];
-	/** The price of this shipping rate. */
-	price: MoneyV2;
-	/** The title of this shipping rate. */
-	title: Scalars["String"]["output"];
-};
-
 /** A collection of the general information about the shop. */
 export type Shop = HasMetafields &
 	Node & {
@@ -5640,10 +5999,7 @@ export type Shop = HasMetafields &
 		id: Scalars["ID"]["output"];
 		/** A metafield found by namespace and key. */
 		metafield?: Maybe<Metafield>;
-		/**
-		 * The metafields associated with the resource matching the
-		 * supplied list of namespaces and keys.
-		 */
+		/** The metafields associated with the resource matching the supplied list of namespaces and keys. */
 		metafields: Array<Maybe<Metafield>>;
 		/** The shop's .myshopify.com domain name. */
 		myshopifyDomain: Scalars["String"]["output"];
@@ -5903,6 +6259,8 @@ export enum StoreCreditSystemEvent {
 	PaymentFailure = "PAYMENT_FAILURE",
 	/** A smaller amount of store credit was captured than was originally authorized. */
 	PaymentReturned = "PAYMENT_RETURNED",
+	/** Store credit was used as payment for a recurring order. */
+	RecurringPayment = "RECURRING_PAYMENT",
 	/** Tax finalization affected the store credit payment. */
 	TaxFinalization = "TAX_FINALIZATION",
 }
@@ -6981,6 +7339,8 @@ export enum UserErrorsCustomerAddressUserErrorsCode {
 	AddressIdDoesNotExist = "ADDRESS_ID_DOES_NOT_EXIST",
 	/** Input contains HTML tags. */
 	ContainsHtmlTags = "CONTAINS_HTML_TAGS",
+	/** The Country Code field is missing. */
+	CountryCodeMissing = "COUNTRY_CODE_MISSING",
 	/** The provided country doesn't exist. */
 	CountryNotExist = "COUNTRY_NOT_EXIST",
 	/** The provided customer address already exists. */
@@ -7030,6 +7390,28 @@ export enum UserErrorsCustomerEmailMarketingUserErrorsCode {
 	FailedToSubscribe = "FAILED_TO_SUBSCRIBE",
 	/** Unsubscription failed. */
 	FailedToUnsubscribe = "FAILED_TO_UNSUBSCRIBE",
+}
+
+/**
+ * An error from a customer marketing consent mutation, such as
+ * [`customerWhatsAppMarketingConsentUpdate`](https://shopify.dev/docs/api/customer/latest/mutations/customerWhatsAppMarketingConsentUpdate).
+ */
+export type UserErrorsCustomerMarketingConsentError = DisplayableError & {
+	__typename?: "UserErrorsCustomerMarketingConsentError";
+	/** The error code. */
+	code?: Maybe<UserErrorsCustomerMarketingConsentErrorCode>;
+	/** The path to the input field that caused the error. */
+	field?: Maybe<Array<Scalars["String"]["output"]>>;
+	/** The error message. */
+	message: Scalars["String"]["output"];
+};
+
+/** Possible error codes that can be returned by `UserErrorsCustomerMarketingConsentError`. */
+export enum UserErrorsCustomerMarketingConsentErrorCode {
+	/** There was an error. */
+	Failed = "FAILED",
+	/** A phone number is required. */
+	PhoneNumberRequired = "PHONE_NUMBER_REQUIRED",
 }
 
 /** Provides error codes for failed personal information mutations. */

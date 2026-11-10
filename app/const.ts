@@ -1,5 +1,5 @@
 export const API_KEY = import.meta.env.SHOPIFY_API_KEY;
-export const API_VERSION = "2026-01";
+export const API_VERSION = "2026-10";
 export const SHOPIFY_CDN = "https://cdn.shopify.com";
 export const APP_BRIDGE_URL = `${SHOPIFY_CDN}/shopifycloud/app-bridge.js`;
 export const APP_HANDLE = import.meta.env.SHOPIFY_APP_HANDLE;

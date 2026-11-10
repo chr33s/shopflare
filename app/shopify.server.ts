@@ -1,4 +1,6 @@
+import { canonicalShop, DurableObjectSessionStorage } from "@optizio/shopify-session-storage-do";
 import { createGraphQLClient, type GraphQLClient } from "@shopify/graphql-client";
+import { Session as ShopifySession } from "@shopify/shopify-api";
 import { env, waitUntil } from "cloudflare:workers";
 import { type JWTPayload, jwtVerify } from "jose";
 import { data, redirect as routerRedirect } from "react-router";
@@ -127,7 +129,7 @@ export async function admin(request: Request) {
 			});
 		}
 
-		// NOTE: offline tokens do not expire, the app/uninstalled webhook clears the session
+		// NOTE: the shop's durable object refreshes the token, none here means exchange (again)
 		const existing = await session().get(shop);
 		if (existing?.accessToken) {
 			return {
@@ -139,6 +141,7 @@ export async function admin(request: Request) {
 		const body = {
 			client_id: SHOPIFY_API_KEY,
 			client_secret: SHOPIFY_API_SECRET_KEY,
+			expiring: "1",
 			grant_type: "urn:ietf:params:oauth:grant-type:token-exchange",
 			requested_token_type: "urn:shopify:params:oauth:token-type:offline-access-token",
 			subject_token: encodedSessionToken,
@@ -205,19 +208,25 @@ export async function admin(request: Request) {
 		const accessTokenResponse = await response.json<{
 			access_token: string;
 			expires_in?: number;
+			refresh_token?: string;
+			refresh_token_expires_in?: number;
 			scope: string;
 		}>();
-		// NOTE: kv is eventually consistent, use the session we just wrote rather than reading it back
+		const expiresAt = (seconds?: number) =>
+			seconds ? new Date(Date.now() + seconds * 1000).toJSON() : undefined;
 		const current: Session = {
 			accessToken: accessTokenResponse.access_token,
-			expires: accessTokenResponse.expires_in
-				? new Date(Date.now() + accessTokenResponse.expires_in * 1000).toJSON()
-				: undefined,
+			expires: expiresAt(accessTokenResponse.expires_in),
 			id: shop,
 			scope: accessTokenResponse.scope,
 			shop,
 		};
-		await session().set(shop, current);
+		// NOTE: the refresh token goes to the shop's durable object only, it is never handed back
+		await session().set(shop, {
+			...current,
+			refreshToken: accessTokenResponse.refresh_token,
+			refreshTokenExpires: expiresAt(accessTokenResponse.refresh_token_expires_in),
+		});
 
 		const installKey = `install:${shop}`;
 		const installed = await env.SESSION_KV.get(installKey);
@@ -239,7 +248,7 @@ export async function admin(request: Request) {
 						webhookId: crypto.randomUUID(),
 					};
 					try {
-						await env.WEBHOOK_QUEUE.send({ session: current, webhook }, { contentType: "json" });
+						await env.WEBHOOK_QUEUE.send({ webhook }, { contentType: "json" });
 					} catch (error) {
 						await env.SESSION_KV.delete(installKey);
 						throw error;
@@ -1289,28 +1298,105 @@ export function redirect(request: Request, { shop, url, target, ...init }: Redir
 	}
 }
 
+const SESSION_SHOP_OPTIONS = { allowMyshopifyIo: true };
+
+// NOTE: admin (offline) sessions live in the shop's durable object, which encrypts,
+// refreshes and rotates the token. customer and storefront sessions remain in kv
 export function session(type: Sessiontype = "admin") {
 	const kv = env.SESSION_KV;
+	const storage = new DurableObjectSessionStorage({
+		...SESSION_SHOP_OPTIONS,
+		namespace: env.SHOP_SESSIONS,
+	});
 
-	async function get(id: string) {
+	async function get(id: string): Promise<Session | null | undefined> {
 		if (!id) return;
 
-		const session = await kv.get<Session>(key(id), "json");
-		// NOTE: an expired session is no session, callers re-authenticate
-		if (!session || utils.expired(session)) return null;
+		if (type !== "admin") {
+			const session = await kv.get<Session>(key(id), "json");
+			// NOTE: an expired session is no session, callers re-authenticate
+			if (!session || utils.expired(session)) return null;
 
-		return session;
+			return session;
+		}
+
+		const shop = canonicalShop(id, SESSION_SHOP_OPTIONS);
+		if (!shop) return null;
+
+		// NOTE: anything but ok (not installed, needs reauth, unavailable) is no session
+		const result = await storage.loadOfflineSession(shop);
+		if (result.status !== "ok" || !result.session.accessToken) return null;
+
+		return {
+			accessToken: result.session.accessToken,
+			expires: result.session.expires?.toJSON(),
+			id: shop,
+			scope: result.session.scope ?? "",
+			shop,
+		};
 	}
 
-	async function set(id: string, data: Session | null) {
-		if (data === null) return kv.delete(key(id));
-		return kv.put(key(id), JSON.stringify(data));
+	async function set(
+		id: string,
+		data: SessionInput | null,
+		options: { uninstalledAt?: Date } = {},
+	) {
+		if (type !== "admin") {
+			if (data === null) return kv.delete(key(id));
+			return kv.put(key(id), JSON.stringify(data));
+		}
+
+		const shop = canonicalShop(id, SESSION_SHOP_OPTIONS);
+		if (data === null) {
+			if (shop) await storage.deleteShop(shop, options);
+			return;
+		}
+		if (!shop) {
+			throw new Exception(`Shop ${id} is not a valid session shop`, {
+				status: 400,
+				type: "SESSION",
+			});
+		}
+
+		await storage.storeSession(
+			new ShopifySession({
+				accessToken: data.accessToken,
+				expires: date(data.expires),
+				id: `offline_${shop}`,
+				isOnline: false,
+				refreshToken: data.refreshToken,
+				refreshTokenExpires: date(data.refreshTokenExpires),
+				scope: data.scope,
+				shop,
+				state: "",
+			}),
+		);
+	}
+
+	// NOTE: writes back the session the storage issued, a copy would read as a new token exchange
+	async function scope(id: string, scope: string) {
+		const shop = canonicalShop(id, SESSION_SHOP_OPTIONS);
+		if (type !== "admin" || !shop) return;
+
+		const result = await storage.loadOfflineSession(shop);
+		if (result.status !== "ok" || result.source === "app_token") return;
+
+		result.session.scope = scope;
+		await storage.storeSession(result.session);
 	}
 
 	return {
 		get,
+		scope,
 		set,
+		storage,
 	};
+
+	function date(value?: string) {
+		if (!value) return undefined;
+		const date = new Date(value);
+		return Number.isNaN(date.getTime()) ? undefined : date;
+	}
 
 	function key(id: string) {
 		return `${type}:${id}`;
@@ -1321,9 +1407,15 @@ export interface Session {
 	id: string;
 	shop: string;
 	scope: string;
-	// NOTE: an iso string, sessions round trip through kv as json
+	// NOTE: an iso string
 	expires?: string;
 	accessToken: string;
+}
+
+// NOTE: refresh tokens are write-only, the storage never returns them
+export interface SessionInput extends Session {
+	refreshToken?: string;
+	refreshTokenExpires?: string;
 }
 
 export type Sessiontype = "admin" | "customer" | "storefront";
@@ -1617,7 +1709,10 @@ export async function webhook(request: Request) {
 				type: "REQUEST",
 			});
 		}
-		const optionalHeaders = { subTopic: "X-Shopify-Sub-Topic" };
+		const optionalHeaders = {
+			subTopic: "X-Shopify-Sub-Topic",
+			triggeredAt: "X-Shopify-Triggered-At",
+		};
 		const headers = { ...requiredHeaders, ...optionalHeaders };
 		const webhook = Object.entries(headers).reduce(
 			(headers, [key, value]) => ({

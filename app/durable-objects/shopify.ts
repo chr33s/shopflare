@@ -6,7 +6,6 @@ import * as shopify from "#app/shopify.server";
 type ClientType = shopify.Sessiontype;
 
 export class ShopifyDurableObject extends DurableObject<Env> {
-	#client: shopify.Client;
 	readonly #shop: string;
 
 	constructor(ctx: DurableObjectState, env: Env) {
@@ -20,14 +19,11 @@ export class ShopifyDurableObject extends DurableObject<Env> {
 			});
 		}
 		this.#shop = shop;
-
-		void ctx.blockConcurrencyWhile(async () => {
-			this.#client = await this.client("admin");
-		});
 	}
 
-	bulkOperation() {
-		return shopify.bulkOperation(this.#client);
+	// NOTE: access tokens expire, the client is built per call rather than cached on the object
+	async bulkOperation() {
+		return shopify.bulkOperation(await this.client("admin"));
 	}
 
 	async client(type: ClientType, headers?: Record<string, string | string[]>) {
@@ -96,12 +92,12 @@ export class ShopifyDurableObject extends DurableObject<Env> {
 		}
 	}
 
-	metafield() {
-		return shopify.metafield(this.#client);
+	async metafield() {
+		return shopify.metafield(await this.client("admin"));
 	}
 
-	metaobject() {
-		return shopify.metaobject(this.#client);
+	async metaobject() {
+		return shopify.metaobject(await this.client("admin"));
 	}
 
 	async uninstall() {
@@ -116,8 +112,8 @@ export class ShopifyDurableObject extends DurableObject<Env> {
 		}).then((res) => res.ok);
 	}
 
-	upload() {
-		return shopify.upload(this.#client);
+	async upload() {
+		return shopify.upload(await this.client("admin"));
 	}
 
 	async #session(type: ClientType) {

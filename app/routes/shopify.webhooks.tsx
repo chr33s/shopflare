@@ -7,10 +7,10 @@ import type { Route } from "./+types/shopify.webhooks";
 
 export async function action({ request }: Route.ActionArgs) {
 	try {
-		const { session, webhook } = await shopify.webhook(request);
+		const { webhook } = await shopify.webhook(request);
 		log.debug("routes/shopify.webhooks#action", webhook.webhookId);
 
-		await env.WEBHOOK_QUEUE.send({ session, webhook }, { contentType: "json" });
+		await env.WEBHOOK_QUEUE.send({ webhook }, { contentType: "json" });
 
 		return new Response(undefined, { status: 204 });
 	} catch (error: any) {

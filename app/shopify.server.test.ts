@@ -14,7 +14,7 @@ test("admin", async () => {
 test("admin reuses the stored session", async () => {
 	const shop = "test.myshopify.com";
 	const session = { accessToken: "123", id: shop, scope: "read_products", shop };
-	await shopify.session().set(shop, session);
+	await shopify.session().set(shop, { ...session, ...expiring() });
 
 	// a token exchange would be attempted against the shop domain, there is no session to exchange for
 	const authenticated = await shopify.admin(
@@ -22,10 +22,18 @@ test("admin reuses the stored session", async () => {
 			headers: { Authorization: `Bearer ${await sessionToken(shop)}` },
 		}),
 	);
-	expect(authenticated.session).toStrictEqual(session);
+	expect(authenticated.session).toMatchObject(session);
 
 	await shopify.session().set(shop, null);
 });
+
+function expiring() {
+	return {
+		expires: new Date(Date.now() + 60 * 60_000).toJSON(),
+		refreshToken: "refresh-123",
+		refreshTokenExpires: new Date(Date.now() + 90 * 24 * 60 * 60_000).toJSON(),
+	};
+}
 
 async function sessionToken(shop: string) {
 	return new SignJWT({ dest: `https://${shop}` })
@@ -116,23 +124,31 @@ test("session", () => {
 	expect(shopify.session().set).toBeDefined();
 });
 
-test("session get expired", async () => {
-	const shop = "expired.myshopify.com";
+test("session get, set and delete", async () => {
+	const shop = "session.myshopify.com";
 	const session = { accessToken: "123", id: shop, scope: "read_products", shop };
 
-	await shopify.session().set(shop, {
-		...session,
-		expires: new Date(Date.now() + 60_000).toJSON(),
-	});
-	expect(await shopify.session().get(shop)).toBeTruthy();
-
-	await shopify.session().set(shop, {
-		...session,
-		expires: new Date(Date.now() - 60_000).toJSON(),
-	});
 	expect(await shopify.session().get(shop)).toBe(null);
+	expect(await shopify.session().get("not-a-shop")).toBe(null);
+
+	await shopify.session().set(shop, { ...session, ...expiring() });
+	const stored = await shopify.session().get(shop);
+	expect(stored).toMatchObject(session);
+	// the refresh token never leaves the shop's durable object
+	expect(stored).not.toHaveProperty("refreshToken");
+
+	await shopify.session().scope(shop, "read_products,write_products");
+	expect((await shopify.session().get(shop))?.scope).toBe("read_products,write_products");
 
 	await shopify.session().set(shop, null);
+	expect(await shopify.session().get(shop)).toBe(null);
+});
+
+test("session set rejects an invalid shop", async () => {
+	const shop = "not-a-shop";
+	await expect(
+		shopify.session().set(shop, { accessToken: "123", id: shop, scope: "", shop }),
+	).rejects.toBeDefined();
 });
 
 describe("upload", () => {
