@@ -147,7 +147,7 @@ export async function loader({ request }) {
 
 #### Sessions
 
-Admin (offline) sessions are stored by [shopify-session-storage-do](https://github.com/chr33s/shopify-session-storage-do): one `ShopSessions` Durable Object per shop encrypts the expiring access token, is the only holder of its refresh token and refreshes it (also for idle shops, by alarm). `shopify.session().get(shop)` returns a currently valid access token, load it at the moment of use and never persist it. `shopify.session().storage` exposes the adapter (`loadOfflineSession`, `reportUnauthorized`, `describe`, `rollover`, ...). The `SESSION_KV` namespace keeps the registry of installed shops and operator rollover requests, which the cron trigger picks up; see the package README for key rotation and rollovers.
+Admin (offline) sessions are stored by [shopify-session-storage-do](https://github.com/optizio/shopify-session-storage-do): one `ShopSessions` Durable Object per shop encrypts the expiring access token, is the only holder of its refresh token and refreshes it (also for idle shops, by alarm). `shopify.session().get(shop)` returns a currently valid access token, load it at the moment of use and never persist it. `shopify.session().storage` exposes the adapter (`loadOfflineSession`, `reportUnauthorized`, `describe`, `rollover`, ...). The `SESSION_KV` namespace keeps the registry of installed shops and operator rollover requests, which the cron trigger picks up; see the package README for key rotation and rollovers.
 
 #### Experimental > DurableObject
 
