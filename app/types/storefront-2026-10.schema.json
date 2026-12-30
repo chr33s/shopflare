@@ -569,7 +569,7 @@
 					},
 					{
 						"name": "tags",
-						"description": "A categorization that a article can be tagged with.\n",
+						"description": "A categorization that an article can be tagged with.\n",
 						"args": [],
 						"type": {
 							"kind": "NON_NULL",
@@ -804,6 +804,12 @@
 					{
 						"name": "BLOG_TITLE",
 						"description": "Sort by the `blog_title` value.",
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "CREATED_AT",
+						"description": "Sort by the `created_at` value.",
 						"isDeprecated": false,
 						"deprecationReason": null
 					},
@@ -1454,6 +1460,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the blog was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "handle",
 						"description": "A human-friendly unique string for the Blog automatically generated from its title.\n",
 						"args": [],
@@ -1565,7 +1583,7 @@
 					},
 					{
 						"name": "title",
-						"description": "The blogs’s title.",
+						"description": "The blog’s title.",
 						"args": [],
 						"type": {
 							"kind": "NON_NULL",
@@ -2085,7 +2103,7 @@
 					},
 					{
 						"name": "deliveryGroups",
-						"description": "The delivery groups available for the cart, based on the buyer identity default\ndelivery address preference or the default address of the logged-in customer.\n",
+						"description": "The delivery groups available for the cart, including its local pickup groups.\nA shipping group's address is based on the buyer identity default delivery address preference or the default address of the logged-in customer.\n",
 						"args": [
 							{
 								"name": "after",
@@ -4347,7 +4365,7 @@
 			{
 				"kind": "OBJECT",
 				"name": "CartDeliveryGroup",
-				"description": "Groups cart line items that share the same delivery destination. Each group provides the available [`CartDeliveryOption`](https://shopify.dev/docs/api/storefront/current/objects/CartDeliveryOption) choices for that address, along with the customer's selected option.\n\nAccess through the [`Cart`](https://shopify.dev/docs/api/storefront/current/objects/Cart) object's `deliveryGroups` field. Items are grouped by merchandise type (one-time purchase vs subscription), allowing different delivery methods for each.\n",
+				"description": "Groups cart line items that share a delivery method and destination: the items of a shipping group ship to the same address, and the items of a pickup group are picked up at the same store. Each group provides the available [`CartDeliveryOption`](https://shopify.dev/docs/api/storefront/current/objects/CartDeliveryOption) choices, along with the customer's selected option.\n\nAccess through the [`Cart`](https://shopify.dev/docs/api/storefront/current/objects/Cart) object's `deliveryGroups` field. Items are also grouped by merchandise type (one-time purchase vs subscription), allowing different delivery methods for each.\n",
 				"isOneOf": null,
 				"fields": [
 					{
@@ -4405,7 +4423,7 @@
 					},
 					{
 						"name": "deliveryAddress",
-						"description": "The destination address for the delivery group.",
+						"description": "The destination address for the delivery group. For a pickup group, only `id` has a value. It names the location of the selected store, for example `gid://shopify/MailingAddress/3?model_name=Location`.",
 						"args": [],
 						"type": {
 							"kind": "NON_NULL",
@@ -5892,7 +5910,7 @@
 			{
 				"kind": "INPUT_OBJECT",
 				"name": "CartInputMetafieldInput",
-				"description": "The input fields for a cart metafield value to set.\n\nCart metafields will be copied to order metafields at order creation time if there is a matching order metafield definition with the [`cart to order copyable`](https://shopify.dev/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability enabled.\n",
+				"description": "The input fields for a metafield value to set.\n\nCart metafields will be copied to order metafields at order creation time if there is a matching order metafield definition with the [`cart to order copyable`](https://shopify.dev/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability enabled.\n",
 				"isOneOf": false,
 				"fields": null,
 				"inputFields": [
@@ -5910,7 +5928,7 @@
 					},
 					{
 						"name": "type",
-						"description": "The type of data that the cart metafield stores.\nThe type of data must be a [supported type](https://shopify.dev/apps/metafields/types).\n",
+						"description": "The type of data that the metafield stores.\nThe type of data must be a [supported type](https://shopify.dev/apps/metafields/types).\n\nCart metafields have no metafield definitions, so they don't support the types whose values must belong to a metaobject definition: `metaobject_reference`, `mixed_reference`, `disclosure_reference`, and their list types. To keep a metaobject reference on the cart and copy it to the order, store the metaobject's ID in a `single_line_text_field` cart metafield, and create an order metafield definition of type `metaobject_reference`, with the same namespace and key and the [cart to order copyable](https://shopify.dev/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability (`cartToOrderCopyable`), which the Admin API has from version 2026-04. When an order is placed through Shopify checkout from that cart, the order metafield takes its type from that definition and copies the cart value without validating it, so store only the ID of a metaobject that the definition accepts.\n",
 						"type": {
 							"kind": "NON_NULL",
 							"name": null,
@@ -5922,7 +5940,7 @@
 					},
 					{
 						"name": "value",
-						"description": "The data to store in the cart metafield. The data is always stored as a string, regardless of the metafield's type.\n",
+						"description": "The data to store in the metafield. The data is always stored as a string, regardless of the metafield's type.\n",
 						"type": {
 							"kind": "NON_NULL",
 							"name": null,
@@ -6743,7 +6761,7 @@
 					},
 					{
 						"name": "type",
-						"description": "The type of data that the cart metafield stores.\nThe type of data must be a [supported type](https://shopify.dev/apps/metafields/types).\n",
+						"description": "The type of data that the cart metafield stores.\nThe type of data must be a [supported type](https://shopify.dev/apps/metafields/types).\n\nCart metafields have no metafield definitions, so they don't support the types whose values must belong to a metaobject definition: `metaobject_reference`, `mixed_reference`, `disclosure_reference`, and their list types. To keep a metaobject reference on the cart and copy it to the order, store the metaobject's ID in a `single_line_text_field` cart metafield, and create an order metafield definition of type `metaobject_reference`, with the same namespace and key and the [cart to order copyable](https://shopify.dev/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability (`cartToOrderCopyable`), which the Admin API has from version 2026-04. When an order is placed through Shopify checkout from that cart, the order metafield takes its type from that definition and copies the cart value without validating it, so store only the ID of a metaobject that the definition accepts.\n",
 						"type": {
 							"kind": "NON_NULL",
 							"name": null,
@@ -7916,6 +7934,18 @@
 				"isOneOf": null,
 				"fields": [
 					{
+						"name": "createdAt",
+						"description": "The date and time when the collection was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "description",
 						"description": "Stripped description of the collection, single line with HTML tags removed.",
 						"args": [
@@ -8311,6 +8341,12 @@
 				"inputFields": null,
 				"interfaces": null,
 				"enumValues": [
+					{
+						"name": "CREATED_AT",
+						"description": "Sort by the `created_at` value.",
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
 					{
 						"name": "ID",
 						"description": "Sort by the `id` value.",
@@ -12218,7 +12254,7 @@
 							},
 							{
 								"name": "query",
-								"description": "Apply one or multiple filters to the query.\n| name | description | acceptable_values | default_value | example_use |\n| ---- | ---- | ---- | ---- | ---- |\n| processed_at |\nRefer to the detailed [search syntax](https://shopify.dev/api/usage/search-syntax) for more information about using filters.\n",
+								"description": "Apply one or multiple filters to the query.\n| name | description | acceptable_values | default_value | example_use |\n| ---- | ---- | ---- | ---- | ---- |\n| created_at |\n| processed_at |\nRefer to the detailed [search syntax](https://shopify.dev/api/usage/search-syntax) for more information about using filters.\n",
 								"type": { "kind": "SCALAR", "name": "String", "ofType": null },
 								"defaultValue": null,
 								"isDeprecated": false,
@@ -14269,6 +14305,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the media was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "embedUrl",
 						"description": "The embed URL of the video for the respective host.",
 						"args": [],
@@ -15132,6 +15180,14 @@
 						"description": "A word or phrase to share the nature or contents of an image.",
 						"args": [],
 						"type": { "kind": "SCALAR", "name": "String", "ofType": null },
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "createdAt",
+						"description": "The date and time when the image was created.\nReturns `null` for an image that Shopify doesn't store, such as an image that comes only from a URL.\n",
+						"args": [],
+						"type": { "kind": "SCALAR", "name": "DateTime", "ofType": null },
 						"isDeprecated": false,
 						"deprecationReason": null
 					},
@@ -16563,6 +16619,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the location was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "id",
 						"description": "A globally-unique ID.",
 						"args": [],
@@ -16901,6 +16969,12 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "CREATED_AT",
+						"description": "Sort by the `created_at` value.",
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "DISTANCE",
 						"description": "Sort by the `distance` value.",
 						"isDeprecated": false,
@@ -16980,6 +17054,14 @@
 						"description": "The two-letter code for the country of the address.\n\nFor example, US.\n",
 						"args": [],
 						"type": { "kind": "ENUM", "name": "CountryCode", "ofType": null },
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "createdAt",
+						"description": "The date and time when the customer address was created. Returns null for an address that isn't a saved customer address, such as an order's or a cart's address.",
+						"args": [],
+						"type": { "kind": "SCALAR", "name": "DateTime", "ofType": null },
 						"isDeprecated": false,
 						"deprecationReason": null
 					},
@@ -17522,6 +17604,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the media was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "id",
 						"description": "A globally-unique ID.",
 						"args": [],
@@ -17743,6 +17837,18 @@
 						"description": "A word or phrase to share the nature or contents of a media.",
 						"args": [],
 						"type": { "kind": "SCALAR", "name": "String", "ofType": null },
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "createdAt",
+						"description": "The date and time when the media was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
 						"isDeprecated": false,
 						"deprecationReason": null
 					},
@@ -18771,6 +18877,18 @@
 				"isOneOf": null,
 				"fields": [
 					{
+						"name": "createdAt",
+						"description": "The date and time when the metaobject was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "field",
 						"description": "Accesses a field of the object by key.",
 						"args": [
@@ -19152,6 +19270,18 @@
 						"description": "A word or phrase to share the nature or contents of a media.",
 						"args": [],
 						"type": { "kind": "SCALAR", "name": "String", "ofType": null },
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "createdAt",
+						"description": "The date and time when the media was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
 						"isDeprecated": false,
 						"deprecationReason": null
 					},
@@ -20166,7 +20296,7 @@
 					},
 					{
 						"name": "cartSelectedDeliveryOptionsUpdate",
-						"description": "Updates the selected delivery option for one or more [`CartDeliveryGroup`](https://shopify.dev/docs/api/storefront/current/objects/CartDeliveryGroup) objects in a cart. Each delivery group represents items shipping to a specific address and offers multiple delivery options with different costs and methods.\n\nUse this mutation when a customer chooses their preferred shipping method during checkout. The [`deliveryOptionHandle`](https://shopify.dev/docs/api/storefront/current/input-objects/CartSelectedDeliveryOptionInput#field-CartSelectedDeliveryOptionInput.fields.deliveryOptionHandle) identifies which [`CartDeliveryOption`](https://shopify.dev/docs/api/storefront/current/objects/CartDeliveryOption) to select for each delivery group.\n",
+						"description": "Updates the selected delivery option for one or more [`CartDeliveryGroup`](https://shopify.dev/docs/api/storefront/current/objects/CartDeliveryGroup) objects in a cart. Each delivery group represents items that ship to an address or that the buyer picks up at a store, and offers delivery options with different costs and methods.\n\nUse this mutation when a customer chooses their preferred shipping method during checkout. The [`deliveryOptionHandle`](https://shopify.dev/docs/api/storefront/current/input-objects/CartSelectedDeliveryOptionInput#field-CartSelectedDeliveryOptionInput.fields.deliveryOptionHandle) identifies which [`CartDeliveryOption`](https://shopify.dev/docs/api/storefront/current/objects/CartDeliveryOption) to select for each delivery group.\n",
 						"args": [
 							{
 								"name": "cartId",
@@ -20599,7 +20729,7 @@
 					},
 					{
 						"name": "customerRecover",
-						"description": "Sends a reset password email to the customer. The email contains a reset password URL and token that you can pass to the [`customerResetByUrl`](https://shopify.dev/docs/api/storefront/current/mutations/customerResetByUrl) or [`customerReset`](https://shopify.dev/docs/api/storefront/current/mutations/customerReset) mutation to reset the customer's password.\n\nThis mutation is throttled by IP. With private access, you can provide a [`Shopify-Storefront-Buyer-IP` header](https://shopify.dev/docs/api/usage/authentication#optional-ip-header) instead of the request IP. The header is case-sensitive.\n\n> Caution:\n> Ensure the value provided to `Shopify-Storefront-Buyer-IP` is trusted. Unthrottled access to this mutation presents a security risk.\n",
+						"description": "Sends a reset password email to the customer. The email contains a reset password URL and token that you can pass to the [`customerResetByUrl`](https://shopify.dev/docs/api/storefront/current/mutations/customerResetByUrl) or [`customerReset`](https://shopify.dev/docs/api/storefront/current/mutations/customerReset) mutation to reset the customer's password.\n",
 						"args": [
 							{
 								"name": "email",
@@ -20929,6 +21059,18 @@
 						"description": "The date and time when the order was canceled. Returns null if the order wasn't canceled.",
 						"args": [],
 						"type": { "kind": "SCALAR", "name": "DateTime", "ofType": null },
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "createdAt",
+						"description": "The date and time when the order was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
 						"isDeprecated": false,
 						"deprecationReason": null
 					},
@@ -22020,6 +22162,12 @@
 				"interfaces": null,
 				"enumValues": [
 					{
+						"name": "CREATED_AT",
+						"description": "Sort by the `created_at` value.",
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "ID",
 						"description": "Sort by the `id` value.",
 						"isDeprecated": false,
@@ -22402,6 +22550,12 @@
 				"inputFields": null,
 				"interfaces": null,
 				"enumValues": [
+					{
+						"name": "CREATED_AT",
+						"description": "Sort by the `created_at` value.",
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
 					{
 						"name": "ID",
 						"description": "Sort by the `id` value.",
@@ -22804,7 +22958,7 @@
 			{
 				"kind": "INPUT_OBJECT",
 				"name": "PriceRangeFilter",
-				"description": "A price range for filtering products in a collection. Used by the [`ProductFilter`](https://shopify.dev/docs/api/storefront/current/input-objects/ProductFilter) input's [`price`](https://shopify.dev/docs/api/storefront/current/input-objects/ProductFilter#fields-price) field.\n\n> Note: Omitting the [maximum](https://shopify.dev/docs/api/storefront/currents/input-objects/PriceRangeFilter#fields-max) returns all products above the [minimum](https://shopify.dev/docs/api/storefront/current/input-objects/PriceRangeFilter#fields-min).\n",
+				"description": "A price range for filtering products in a collection. Used by the [`ProductFilter`](https://shopify.dev/docs/api/storefront/current/input-objects/ProductFilter) input's [`price`](https://shopify.dev/docs/api/storefront/current/input-objects/ProductFilter#fields-price) field.\n\n> Note: Omitting the [maximum](https://shopify.dev/docs/api/storefront/current/input-objects/PriceRangeFilter#fields-max) returns all products above the [minimum](https://shopify.dev/docs/api/storefront/current/input-objects/PriceRangeFilter#fields-min).\n",
 				"isOneOf": false,
 				"fields": null,
 				"inputFields": [
@@ -23062,7 +23216,7 @@
 					},
 					{
 						"name": "encodedVariantAvailability",
-						"description": "An encoded string containing all option value combinations\nwith a corresponding variant that is currently available for sale.\n\nIntegers represent option and values:\n[0,1] represents option_value at array index 0 for the option at array index 0\n\n`:`, `,`, ` ` and `-` are control characters.\n`:` indicates a new option. ex: 0:1 indicates value 0 for the option in position 1, value 1 for the option in position 2.\n`,` indicates the end of a repeated prefix, mulitple consecutive commas indicate the end of multiple repeated prefixes.\n` ` indicates a gap in the sequence of option values. ex: 0 4 indicates option values in position 0 and 4 are present.\n`-` indicates a continuous range of option values. ex: 0 1-3 4\n\nDecoding process:\n\nExample options: [Size, Color, Material]\nExample values: [[Small, Medium, Large], [Red, Blue], [Cotton, Wool]]\nExample encoded string: \"0:0:0,1:0-1,,1:0:0-1,1:1,,2:0:1,1:0,,\"\n\nStep 1: Expand ranges into the numbers they represent: \"0:0:0,1:0 1,,1:0:0 1,1:1,,2:0:1,1:0,,\"\nStep 2: Expand repeated prefixes: \"0:0:0,0:1:0 1,1:0:0 1,1:1:1,2:0:1,2:1:0,\"\nStep 3: Expand shared prefixes so data is encoded as a string: \"0:0:0,0:1:0,0:1:1,1:0:0,1:0:1,1:1:1,2:0:1,2:1:0,\"\nStep 4: Map to options + option values to determine existing variants:\n\n[Small, Red, Cotton] (0:0:0), [Small, Blue, Cotton] (0:1:0), [Small, Blue, Wool] (0:1:1),\n[Medium, Red, Cotton] (1:0:0), [Medium, Red, Wool] (1:0:1), [Medium, Blue, Wool] (1:1:1),\n[Large, Red, Wool] (2:0:1), [Large, Blue, Cotton] (2:1:0).\n\n",
+						"description": "An encoded string containing all option value combinations\nwith a corresponding variant that is currently available for sale.\n\nIntegers represent option and values:\n[0,1] represents option_value at array index 0 for the option at array index 0\n\n`:`, `,`, ` ` and `-` are control characters.\n`:` indicates a new option. ex: 0:1 indicates value 0 for the option in position 1, value 1 for the option in position 2.\n`,` indicates the end of a repeated prefix, multiple consecutive commas indicate the end of multiple repeated prefixes.\n` ` indicates a gap in the sequence of option values. ex: 0 4 indicates option values in position 0 and 4 are present.\n`-` indicates a continuous range of option values. ex: 0 1-3 4\n\nDecoding process:\n\nExample options: [Size, Color, Material]\nExample values: [[Small, Medium, Large], [Red, Blue], [Cotton, Wool]]\nExample encoded string: \"0:0:0,1:0-1,,1:0:0-1,1:1,,2:0:1,1:0,,\"\n\nStep 1: Expand ranges into the numbers they represent: \"0:0:0,1:0 1,,1:0:0 1,1:1,,2:0:1,1:0,,\"\nStep 2: Expand repeated prefixes: \"0:0:0,0:1:0 1,1:0:0 1,1:1:1,2:0:1,2:1:0,\"\nStep 3: Expand shared prefixes so data is encoded as a string: \"0:0:0,0:1:0,0:1:1,1:0:0,1:0:1,1:1:1,2:0:1,2:1:0,\"\nStep 4: Map to options + option values to determine existing variants:\n\n[Small, Red, Cotton] (0:0:0), [Small, Blue, Cotton] (0:1:0), [Small, Blue, Wool] (0:1:1),\n[Medium, Red, Cotton] (1:0:0), [Medium, Red, Wool] (1:0:1), [Medium, Blue, Wool] (1:1:1),\n[Large, Red, Wool] (2:0:1), [Large, Blue, Cotton] (2:1:0).\n\n",
 						"args": [],
 						"type": { "kind": "SCALAR", "name": "String", "ofType": null },
 						"isDeprecated": false,
@@ -23070,7 +23224,7 @@
 					},
 					{
 						"name": "encodedVariantExistence",
-						"description": "An encoded string containing all option value combinations with a corresponding variant.\n\nIntegers represent option and values:\n[0,1] represents option_value at array index 0 for the option at array index 0\n\n`:`, `,`, ` ` and `-` are control characters.\n`:` indicates a new option. ex: 0:1 indicates value 0 for the option in position 1, value 1 for the option in position 2.\n`,` indicates the end of a repeated prefix, mulitple consecutive commas indicate the end of multiple repeated prefixes.\n` ` indicates a gap in the sequence of option values. ex: 0 4 indicates option values in position 0 and 4 are present.\n`-` indicates a continuous range of option values. ex: 0 1-3 4\n\nDecoding process:\n\nExample options: [Size, Color, Material]\nExample values: [[Small, Medium, Large], [Red, Blue], [Cotton, Wool]]\nExample encoded string: \"0:0:0,1:0-1,,1:0:0-1,1:1,,2:0:1,1:0,,\"\n\nStep 1: Expand ranges into the numbers they represent: \"0:0:0,1:0 1,,1:0:0 1,1:1,,2:0:1,1:0,,\"\nStep 2: Expand repeated prefixes: \"0:0:0,0:1:0 1,1:0:0 1,1:1:1,2:0:1,2:1:0,\"\nStep 3: Expand shared prefixes so data is encoded as a string: \"0:0:0,0:1:0,0:1:1,1:0:0,1:0:1,1:1:1,2:0:1,2:1:0,\"\nStep 4: Map to options + option values to determine existing variants:\n\n[Small, Red, Cotton] (0:0:0), [Small, Blue, Cotton] (0:1:0), [Small, Blue, Wool] (0:1:1),\n[Medium, Red, Cotton] (1:0:0), [Medium, Red, Wool] (1:0:1), [Medium, Blue, Wool] (1:1:1),\n[Large, Red, Wool] (2:0:1), [Large, Blue, Cotton] (2:1:0).\n\n",
+						"description": "An encoded string containing all option value combinations with a corresponding variant.\n\nIntegers represent option and values:\n[0,1] represents option_value at array index 0 for the option at array index 0\n\n`:`, `,`, ` ` and `-` are control characters.\n`:` indicates a new option. ex: 0:1 indicates value 0 for the option in position 1, value 1 for the option in position 2.\n`,` indicates the end of a repeated prefix, multiple consecutive commas indicate the end of multiple repeated prefixes.\n` ` indicates a gap in the sequence of option values. ex: 0 4 indicates option values in position 0 and 4 are present.\n`-` indicates a continuous range of option values. ex: 0 1-3 4\n\nDecoding process:\n\nExample options: [Size, Color, Material]\nExample values: [[Small, Medium, Large], [Red, Blue], [Cotton, Wool]]\nExample encoded string: \"0:0:0,1:0-1,,1:0:0-1,1:1,,2:0:1,1:0,,\"\n\nStep 1: Expand ranges into the numbers they represent: \"0:0:0,1:0 1,,1:0:0 1,1:1,,2:0:1,1:0,,\"\nStep 2: Expand repeated prefixes: \"0:0:0,0:1:0 1,1:0:0 1,1:1:1,2:0:1,2:1:0,\"\nStep 3: Expand shared prefixes so data is encoded as a string: \"0:0:0,0:1:0,0:1:1,1:0:0,1:0:1,1:1:1,2:0:1,2:1:0,\"\nStep 4: Map to options + option values to determine existing variants:\n\n[Small, Red, Cotton] (0:0:0), [Small, Blue, Cotton] (0:1:0), [Small, Blue, Wool] (0:1:1),\n[Medium, Red, Cotton] (1:0:0), [Medium, Red, Wool] (1:0:1), [Medium, Blue, Wool] (1:1:1),\n[Large, Red, Wool] (2:0:1), [Large, Blue, Cotton] (2:1:0).\n\n",
 						"args": [],
 						"type": { "kind": "SCALAR", "name": "String", "ofType": null },
 						"isDeprecated": false,
@@ -24026,6 +24180,12 @@
 				"interfaces": null,
 				"enumValues": [
 					{
+						"name": "CREATED_AT",
+						"description": "Sort by the `created_at` value.",
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "ID",
 						"description": "Sort by the `id` value.",
 						"isDeprecated": false,
@@ -24336,7 +24496,7 @@
 				"fields": [
 					{
 						"name": "availableForSale",
-						"description": "Indicates if the product variant is available for sale.",
+						"description": "Indicates if the product variant is available for sale. The value doesn't separate delivery methods: with an `@inContext` country, it can be `true` when only local pickup can fulfill the variant.",
 						"args": [],
 						"type": {
 							"kind": "NON_NULL",
@@ -24604,7 +24764,7 @@
 					},
 					{
 						"name": "quantityAvailable",
-						"description": "The total sellable quantity of the variant for online sales channels.",
+						"description": "The sellable quantity of the variant for online sales channels. The quantity doesn't separate delivery methods: with an `@inContext` country, it can count one location's stock instead of the total across locations.",
 						"args": [],
 						"type": { "kind": "SCALAR", "name": "Int", "ofType": null },
 						"isDeprecated": false,
@@ -25168,6 +25328,12 @@
 				"interfaces": null,
 				"enumValues": [
 					{
+						"name": "CREATED_AT",
+						"description": "Sort by the `created_at` value.",
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "ID",
 						"description": "Sort by the `id` value.",
 						"isDeprecated": false,
@@ -25264,7 +25430,7 @@
 					},
 					{
 						"name": "price",
-						"description": "The price of variant after reaching the minimum quanity.\n",
+						"description": "The price of variant after reaching the minimum quantity.\n",
 						"args": [],
 						"type": {
 							"kind": "NON_NULL",
@@ -25761,7 +25927,7 @@
 							},
 							{
 								"name": "query",
-								"description": "Apply one or multiple filters to the query.\n| name | description | acceptable_values | default_value | example_use |\n| ---- | ---- | ---- | ---- | ---- |\n| collection_type |\n| title |\n| updated_at |\nRefer to the detailed [search syntax](https://shopify.dev/api/usage/search-syntax) for more information about using filters.\n",
+								"description": "Apply one or multiple filters to the query.\n| name | description | acceptable_values | default_value | example_use |\n| ---- | ---- | ---- | ---- | ---- |\n| collection_type | **Deprecated:** This filter is deprecated as of 2027-01. Collections no longer have a type. Any collection can combine conditions and hand-picked products, so this filter doesn't describe how a collection works. Stop filtering by `collection_type`. |\n| title |\n| updated_at |\nRefer to the detailed [search syntax](https://shopify.dev/api/usage/search-syntax) for more information about using filters.\n",
 								"type": { "kind": "SCALAR", "name": "String", "ofType": null },
 								"defaultValue": null,
 								"isDeprecated": false,
@@ -25942,7 +26108,7 @@
 					},
 					{
 						"name": "metaobjects",
-						"description": "Returns a paginated list of [`Metaobject`](https://shopify.dev/docs/api/storefront/current/objects/Metaobject) entries for a specific type. Metaobjects are [custom data structures](https://shopify.dev/docs/apps/build/metaobjects) that extend Shopify's data model with merchant-defined or app-defined content like size charts, product highlights, or custom sections.\n\nThe required `type` argument specifies which metaobject type to retrieve. You can sort results by `id` or `updated_at` using the `sortKey` argument.\n",
+						"description": "Returns a paginated list of [`Metaobject`](https://shopify.dev/docs/api/storefront/current/objects/Metaobject) entries for a specific type. Metaobjects are [custom data structures](https://shopify.dev/docs/apps/build/metaobjects) that extend Shopify's data model with merchant-defined or app-defined content like size charts, product highlights, or custom sections.\n\nThe required `type` argument specifies which metaobject type to retrieve. You can sort results by `id`, `updated_at` or `created_at` using the `sortKey` argument.\n",
 						"args": [
 							{
 								"name": "after",
@@ -25986,7 +26152,7 @@
 							},
 							{
 								"name": "sortKey",
-								"description": "The key of a field to sort with. Supports \"id\" and \"updated_at\".",
+								"description": "The key of a field to sort with. Supports \"id\", \"updated_at\" and \"created_at\".",
 								"type": { "kind": "SCALAR", "name": "String", "ofType": null },
 								"defaultValue": null,
 								"isDeprecated": false,
@@ -26620,7 +26786,7 @@
 					},
 					{
 						"name": "sitemap",
-						"description": "Returns sitemap data for a specific resource type, enabling headless storefronts to generate XML sitemaps for search engine optimization. The query provides a page count and paginated access to resources like [`Product`](https://shopify.dev/docs/api/storefront/current/objects/Product), [`Collection`](https://shopify.dev/docs/api/storefront/current/objects/Collection), [`Page`](https://shopify.dev/docs/api/storefront/current/objects/Page), and [`Blog`](https://shopify.dev/docs/api/storefront/current/objects/Blog) objects.\n\nWhen paginating through resources, the number of items per page varies from 0 to 250, and empty pages can occur without indicating the end of results. Always check [`hasNextPage`](https://shopify.dev/docs/api/storefront/current/objects/PaginatedSitemapResources#field-PaginatedSitemapResources.fields.hasNextPage) to determine if more pages are available.\n",
+						"description": "Returns sitemap data for a specific resource type, enabling headless storefronts to generate XML sitemaps for search engine optimization. The query provides a page count and paginated access to resources like [`Product`](https://shopify.dev/docs/api/storefront/current/objects/Product), [`Collection`](https://shopify.dev/docs/api/storefront/current/objects/Collection), [`Page`](https://shopify.dev/docs/api/storefront/current/objects/Page), and [`Blog`](https://shopify.dev/docs/api/storefront/current/objects/Blog) objects.\n\nWhen paginating through resources, the number of items per page varies from 0 to 250, and empty pages can occur without indicating the end of results. Always check [`hasNextPage`](https://shopify.dev/docs/api/storefront/current/objects/PaginatedSitemapResources#field-PaginatedSitemapResources.fields.hasNextPage) to determine if more pages are available. Requests for sitemap resources might be throttled; see [`resources`](https://shopify.dev/docs/api/storefront/current/objects/Sitemap#field-Sitemap.fields.resources) for how throttled requests are reported.\n",
 						"args": [
 							{
 								"name": "type",
@@ -30744,7 +30910,7 @@
 					},
 					{
 						"name": "resources",
-						"description": "A list of sitemap's resources for a given type.\n\nImportant Notes:\n  - The number of items per page varies from 0 to 250.\n  - Empty pages (0 items) may occur and do not necessarily indicate the end of results.\n  - Always check `hasNextPage` to determine if more pages are available.\n",
+						"description": "A list of sitemap's resources for a given type.\n\nImportant Notes:\n  - The number of items per page varies from 0 to 250.\n  - Empty pages (0 items) may occur and do not necessarily indicate the end of results.\n  - Always check `hasNextPage` to determine if more pages are available.\n\nRequests for sitemap resources might be throttled. When a request is throttled, `resources` returns `null` with an error whose `extensions.code` is `THROTTLED`, and the HTTP status is still 200. To detect throttling, check `extensions.code` rather than the error message. Treat a throttled page as failed rather than empty, and retry later.\n",
 						"args": [
 							{
 								"name": "page",
@@ -32542,6 +32708,18 @@
 				"isOneOf": null,
 				"fields": [
 					{
+						"name": "createdAt",
+						"description": "The date and time when the URL redirect was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "id",
 						"description": "The ID of the URL redirect.",
 						"args": [],
@@ -32852,6 +33030,18 @@
 						"description": "A word or phrase to share the nature or contents of a media.",
 						"args": [],
 						"type": { "kind": "SCALAR", "name": "String", "ofType": null },
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "createdAt",
+						"description": "The date and time when the media was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
 						"isDeprecated": false,
 						"deprecationReason": null
 					},

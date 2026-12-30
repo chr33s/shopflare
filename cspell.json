@@ -1,6 +1,6 @@
 {
 	"caseSensitive": false,
-	"ignorePaths": ["**/types", "**/dist", "**/node_modules", "build", "worker-configuration.d.ts"],
+	"ignorePaths": ["**/types", "**/dist", "**/node_modules", ".cloudflare", "build"],
 	"ignoreWords": [
 		"accesstoken",
 		"autoupdate",

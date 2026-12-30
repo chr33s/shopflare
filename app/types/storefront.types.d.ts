@@ -148,7 +148,7 @@ export type Article = HasMetafields &
 		/** The article’s SEO information. */
 		seo?: Maybe<Seo>;
 		/**
-		 * A categorization that a article can be tagged with.
+		 * A categorization that an article can be tagged with.
 		 *
 		 */
 		tags: Array<Scalars["String"]["output"]>;
@@ -260,6 +260,8 @@ export enum ArticleSortKeys {
 	Author = "AUTHOR",
 	/** Sort by the `blog_title` value. */
 	BlogTitle = "BLOG_TITLE",
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `id` value. */
 	Id = "ID",
 	/** Sort by the `published_at` value. */
@@ -443,6 +445,8 @@ export type Blog = HasMetafields &
 		articles: ArticleConnection;
 		/** The authors who have contributed to the blog. */
 		authors: Array<ArticleAuthor>;
+		/** The date and time when the blog was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/**
 		 * A human-friendly unique string for the Blog automatically generated from its title.
 		 *
@@ -458,7 +462,7 @@ export type Blog = HasMetafields &
 		onlineStoreUrl?: Maybe<Scalars["URL"]["output"]>;
 		/** The blog's SEO information. */
 		seo?: Maybe<Seo>;
-		/** The blogs’s title. */
+		/** The blog’s title. */
 		title: Scalars["String"]["output"];
 	};
 
@@ -652,8 +656,8 @@ export type Cart = HasMetafields &
 		/** The delivery properties of the cart. */
 		delivery: CartDelivery;
 		/**
-		 * The delivery groups available for the cart, based on the buyer identity default
-		 * delivery address preference or the default address of the logged-in customer.
+		 * The delivery groups available for the cart, including its local pickup groups.
+		 * A shipping group's address is based on the buyer identity default delivery address preference or the default address of the logged-in customer.
 		 *
 		 */
 		deliveryGroups: CartDeliveryGroupConnection;
@@ -1314,16 +1318,16 @@ export type CartDeliveryCoordinatesPreferenceInput = {
 };
 
 /**
- * Groups cart line items that share the same delivery destination. Each group provides the available [`CartDeliveryOption`](https://shopify.dev/docs/api/storefront/current/objects/CartDeliveryOption) choices for that address, along with the customer's selected option.
+ * Groups cart line items that share a delivery method and destination: the items of a shipping group ship to the same address, and the items of a pickup group are picked up at the same store. Each group provides the available [`CartDeliveryOption`](https://shopify.dev/docs/api/storefront/current/objects/CartDeliveryOption) choices, along with the customer's selected option.
  *
- * Access through the [`Cart`](https://shopify.dev/docs/api/storefront/current/objects/Cart) object's `deliveryGroups` field. Items are grouped by merchandise type (one-time purchase vs subscription), allowing different delivery methods for each.
+ * Access through the [`Cart`](https://shopify.dev/docs/api/storefront/current/objects/Cart) object's `deliveryGroups` field. Items are also grouped by merchandise type (one-time purchase vs subscription), allowing different delivery methods for each.
  *
  */
 export type CartDeliveryGroup = {
 	__typename?: "CartDeliveryGroup";
 	/** A list of cart lines for the delivery group. */
 	cartLines: BaseCartLineConnection;
-	/** The destination address for the delivery group. */
+	/** The destination address for the delivery group. For a pickup group, only `id` has a value. It names the location of the selected store, for example `gid://shopify/MailingAddress/3?model_name=Location`. */
 	deliveryAddress: MailingAddress;
 	/** The delivery options available for the delivery group. */
 	deliveryOptions: Array<CartDeliveryOption>;
@@ -1338,9 +1342,9 @@ export type CartDeliveryGroup = {
 };
 
 /**
- * Groups cart line items that share the same delivery destination. Each group provides the available [`CartDeliveryOption`](https://shopify.dev/docs/api/storefront/current/objects/CartDeliveryOption) choices for that address, along with the customer's selected option.
+ * Groups cart line items that share a delivery method and destination: the items of a shipping group ship to the same address, and the items of a pickup group are picked up at the same store. Each group provides the available [`CartDeliveryOption`](https://shopify.dev/docs/api/storefront/current/objects/CartDeliveryOption) choices, along with the customer's selected option.
  *
- * Access through the [`Cart`](https://shopify.dev/docs/api/storefront/current/objects/Cart) object's `deliveryGroups` field. Items are grouped by merchandise type (one-time purchase vs subscription), allowing different delivery methods for each.
+ * Access through the [`Cart`](https://shopify.dev/docs/api/storefront/current/objects/Cart) object's `deliveryGroups` field. Items are also grouped by merchandise type (one-time purchase vs subscription), allowing different delivery methods for each.
  *
  */
 export type CartDeliveryGroupCartLinesArgs = {
@@ -1785,7 +1789,7 @@ export type CartInput = {
 };
 
 /**
- * The input fields for a cart metafield value to set.
+ * The input fields for a metafield value to set.
  *
  * Cart metafields will be copied to order metafields at order creation time if there is a matching order metafield definition with the [`cart to order copyable`](https://shopify.dev/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability enabled.
  *
@@ -1794,13 +1798,15 @@ export type CartInputMetafieldInput = {
 	/** The key name of the metafield. */
 	key: Scalars["String"]["input"];
 	/**
-	 * The type of data that the cart metafield stores.
+	 * The type of data that the metafield stores.
 	 * The type of data must be a [supported type](https://shopify.dev/apps/metafields/types).
+	 *
+	 * Cart metafields have no metafield definitions, so they don't support the types whose values must belong to a metaobject definition: `metaobject_reference`, `mixed_reference`, `disclosure_reference`, and their list types. To keep a metaobject reference on the cart and copy it to the order, store the metaobject's ID in a `single_line_text_field` cart metafield, and create an order metafield definition of type `metaobject_reference`, with the same namespace and key and the [cart to order copyable](https://shopify.dev/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability (`cartToOrderCopyable`), which the Admin API has from version 2026-04. When an order is placed through Shopify checkout from that cart, the order metafield takes its type from that definition and copies the cart value without validating it, so store only the ID of a metaobject that the definition accepts.
 	 *
 	 */
 	type: Scalars["String"]["input"];
 	/**
-	 * The data to store in the cart metafield. The data is always stored as a string, regardless of the metafield's type.
+	 * The data to store in the metafield. The data is always stored as a string, regardless of the metafield's type.
 	 *
 	 */
 	value: Scalars["String"]["input"];
@@ -2037,6 +2043,8 @@ export type CartMetafieldsSetInput = {
 	/**
 	 * The type of data that the cart metafield stores.
 	 * The type of data must be a [supported type](https://shopify.dev/apps/metafields/types).
+	 *
+	 * Cart metafields have no metafield definitions, so they don't support the types whose values must belong to a metaobject definition: `metaobject_reference`, `mixed_reference`, `disclosure_reference`, and their list types. To keep a metaobject reference on the cart and copy it to the order, store the metaobject's ID in a `single_line_text_field` cart metafield, and create an order metafield definition of type `metaobject_reference`, with the same namespace and key and the [cart to order copyable](https://shopify.dev/docs/apps/build/metafields/use-metafield-capabilities#cart-to-order-copyable) capability (`cartToOrderCopyable`), which the Admin API has from version 2026-04. When an order is placed through Shopify checkout from that cart, the order metafield takes its type from that definition and copies the cart value without validating it, so store only the ID of a metaobject that the definition accepts.
 	 *
 	 */
 	type: Scalars["String"]["input"];
@@ -2383,6 +2391,8 @@ export type Collection = HasMetafields &
 	OnlineStorePublishable &
 	Trackable & {
 		__typename?: "Collection";
+		/** The date and time when the collection was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** Stripped description of the collection, single line with HTML tags removed. */
 		description: Scalars["String"]["output"];
 		/** The description of the collection, complete with HTML formatting. */
@@ -2492,6 +2502,8 @@ export type CollectionEdge = {
 
 /** The set of valid sort keys for the Collection query. */
 export enum CollectionSortKeys {
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `id` value. */
 	Id = "ID",
 	/**
@@ -4341,6 +4353,8 @@ export type ExternalVideo = Media &
 		__typename?: "ExternalVideo";
 		/** A word or phrase to share the nature or contents of a media. */
 		alt?: Maybe<Scalars["String"]["output"]>;
+		/** The date and time when the media was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The embed URL of the video for the respective host. */
 		embedUrl: Scalars["URL"]["output"];
 		/**
@@ -4624,6 +4638,12 @@ export type Image = {
 	__typename?: "Image";
 	/** A word or phrase to share the nature or contents of an image. */
 	altText?: Maybe<Scalars["String"]["output"]>;
+	/**
+	 * The date and time when the image was created.
+	 * Returns `null` for an image that Shopify doesn't store, such as an image that comes only from a URL.
+	 *
+	 */
+	createdAt?: Maybe<Scalars["DateTime"]["output"]>;
 	/** The original height of the image in pixels. Returns `null` if the image isn't hosted by Shopify. */
 	height?: Maybe<Scalars["Int"]["output"]>;
 	/** A unique ID for the image. */
@@ -5137,6 +5157,8 @@ export type Location = HasMetafields &
 		__typename?: "Location";
 		/** The address of the location. */
 		address: LocationAddress;
+		/** The date and time when the location was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A globally-unique ID. */
 		id: Scalars["ID"]["output"];
 		/** A [custom field](https://shopify.dev/docs/apps/build/custom-data), including its `namespace` and `key`, that's associated with a Shopify resource for the purposes of adding and storing additional information. */
@@ -5233,6 +5255,8 @@ export type LocationEdge = {
 export enum LocationSortKeys {
 	/** Sort by the `city` value. */
 	City = "CITY",
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `distance` value. */
 	Distance = "DISTANCE",
 	/** Sort by the `id` value. */
@@ -5277,6 +5301,8 @@ export type MailingAddress = Node & {
 	 *
 	 */
 	countryCodeV2?: Maybe<CountryCode>;
+	/** The date and time when the customer address was created. Returns null for an address that isn't a saved customer address, such as an order's or a cart's address. */
+	createdAt?: Maybe<Scalars["DateTime"]["output"]>;
 	/** The first name of the customer. */
 	firstName?: Maybe<Scalars["String"]["output"]>;
 	/** A formatted version of the address, customized by the provided arguments. */
@@ -5468,6 +5494,8 @@ export type MarketMetafieldsArgs = {
 export type Media = {
 	/** A word or phrase to share the nature or contents of a media. */
 	alt?: Maybe<Scalars["String"]["output"]>;
+	/** The date and time when the media was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The media content type. */
@@ -5535,6 +5563,8 @@ export type MediaImage = Media &
 		__typename?: "MediaImage";
 		/** A word or phrase to share the nature or contents of a media. */
 		alt?: Maybe<Scalars["String"]["output"]>;
+		/** The date and time when the media was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A globally-unique ID. */
 		id: Scalars["ID"]["output"];
 		/** The image for the media. */
@@ -5865,6 +5895,8 @@ export enum MetafieldsSetUserErrorCode {
 export type Metaobject = Node &
 	OnlineStorePublishable & {
 		__typename?: "Metaobject";
+		/** The date and time when the metaobject was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** Accesses a field of the object by key. */
 		field?: Maybe<MetaobjectField>;
 		/**
@@ -5983,6 +6015,8 @@ export type Model3d = Media &
 		__typename?: "Model3d";
 		/** A word or phrase to share the nature or contents of a media. */
 		alt?: Maybe<Scalars["String"]["output"]>;
+		/** The date and time when the media was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A globally-unique ID. */
 		id: Scalars["ID"]["output"];
 		/** The media content type. */
@@ -6149,7 +6183,7 @@ export type Mutation = {
 	/** Removes personally identifiable information from the cart. */
 	cartRemovePersonalData?: Maybe<CartRemovePersonalDataPayload>;
 	/**
-	 * Updates the selected delivery option for one or more [`CartDeliveryGroup`](https://shopify.dev/docs/api/storefront/current/objects/CartDeliveryGroup) objects in a cart. Each delivery group represents items shipping to a specific address and offers multiple delivery options with different costs and methods.
+	 * Updates the selected delivery option for one or more [`CartDeliveryGroup`](https://shopify.dev/docs/api/storefront/current/objects/CartDeliveryGroup) objects in a cart. Each delivery group represents items that ship to an address or that the buyer picks up at a store, and offers delivery options with different costs and methods.
 	 *
 	 * Use this mutation when a customer chooses their preferred shipping method during checkout. The [`deliveryOptionHandle`](https://shopify.dev/docs/api/storefront/current/input-objects/CartSelectedDeliveryOptionInput#field-CartSelectedDeliveryOptionInput.fields.deliveryOptionHandle) identifies which [`CartDeliveryOption`](https://shopify.dev/docs/api/storefront/current/objects/CartDeliveryOption) to select for each delivery group.
 	 *
@@ -6252,11 +6286,6 @@ export type Mutation = {
 	customerDefaultAddressUpdate?: Maybe<CustomerDefaultAddressUpdatePayload>;
 	/**
 	 * Sends a reset password email to the customer. The email contains a reset password URL and token that you can pass to the [`customerResetByUrl`](https://shopify.dev/docs/api/storefront/current/mutations/customerResetByUrl) or [`customerReset`](https://shopify.dev/docs/api/storefront/current/mutations/customerReset) mutation to reset the customer's password.
-	 *
-	 * This mutation is throttled by IP. With private access, you can provide a [`Shopify-Storefront-Buyer-IP` header](https://shopify.dev/docs/api/usage/authentication#optional-ip-header) instead of the request IP. The header is case-sensitive.
-	 *
-	 * > Caution:
-	 * > Ensure the value provided to `Shopify-Storefront-Buyer-IP` is trusted. Unthrottled access to this mutation presents a security risk.
 	 *
 	 */
 	customerRecover?: Maybe<CustomerRecoverPayload>;
@@ -6572,6 +6601,8 @@ export type Order = HasMetafields &
 		cancelReason?: Maybe<OrderCancelReason>;
 		/** The date and time when the order was canceled. Returns null if the order wasn't canceled. */
 		canceledAt?: Maybe<Scalars["DateTime"]["output"]>;
+		/** The date and time when the order was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The code of the currency used for the payment. */
 		currencyCode: CurrencyCode;
 		/** The subtotal of line items and their discounts, excluding line items that have been removed. Does not contain order-level discounts, duties, shipping costs, or shipping discounts. Taxes aren't included unless the order is a taxes-included order. */
@@ -6851,6 +6882,8 @@ export type OrderLineItemEdge = {
 
 /** The set of valid sort keys for the Order query. */
 export enum OrderSortKeys {
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `id` value. */
 	Id = "ID",
 	/** Sort by the `processed_at` value. */
@@ -6969,6 +7002,8 @@ export type PageInfo = {
 
 /** The set of valid sort keys for the Page query. */
 export enum PageSortKeys {
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `id` value. */
 	Id = "ID",
 	/**
@@ -7072,7 +7107,7 @@ export enum PreferenceDeliveryMethodType {
 /**
  * A price range for filtering products in a collection. Used by the [`ProductFilter`](https://shopify.dev/docs/api/storefront/current/input-objects/ProductFilter) input's [`price`](https://shopify.dev/docs/api/storefront/current/input-objects/ProductFilter#fields-price) field.
  *
- * > Note: Omitting the [maximum](https://shopify.dev/docs/api/storefront/currents/input-objects/PriceRangeFilter#fields-max) returns all products above the [minimum](https://shopify.dev/docs/api/storefront/current/input-objects/PriceRangeFilter#fields-min).
+ * > Note: Omitting the [maximum](https://shopify.dev/docs/api/storefront/current/input-objects/PriceRangeFilter#fields-max) returns all products above the [minimum](https://shopify.dev/docs/api/storefront/current/input-objects/PriceRangeFilter#fields-min).
  *
  */
 export type PriceRangeFilter = {
@@ -7151,7 +7186,7 @@ export type Product = HasMetafields &
 		 *
 		 * `:`, `,`, ` ` and `-` are control characters.
 		 * `:` indicates a new option. ex: 0:1 indicates value 0 for the option in position 1, value 1 for the option in position 2.
-		 * `,` indicates the end of a repeated prefix, mulitple consecutive commas indicate the end of multiple repeated prefixes.
+		 * `,` indicates the end of a repeated prefix, multiple consecutive commas indicate the end of multiple repeated prefixes.
 		 * ` ` indicates a gap in the sequence of option values. ex: 0 4 indicates option values in position 0 and 4 are present.
 		 * `-` indicates a continuous range of option values. ex: 0 1-3 4
 		 *
@@ -7181,7 +7216,7 @@ export type Product = HasMetafields &
 		 *
 		 * `:`, `,`, ` ` and `-` are control characters.
 		 * `:` indicates a new option. ex: 0:1 indicates value 0 for the option in position 1, value 1 for the option in position 2.
-		 * `,` indicates the end of a repeated prefix, mulitple consecutive commas indicate the end of multiple repeated prefixes.
+		 * `,` indicates the end of a repeated prefix, multiple consecutive commas indicate the end of multiple repeated prefixes.
 		 * ` ` indicates a gap in the sequence of option values. ex: 0 4 indicates option values in position 0 and 4 are present.
 		 * `-` indicates a continuous range of option values. ex: 0 1-3 4
 		 *
@@ -7616,6 +7651,8 @@ export enum ProductImageSortKeys {
 
 /** The set of valid sort keys for the ProductMedia query. */
 export enum ProductMediaSortKeys {
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `id` value. */
 	Id = "ID",
 	/** Sort by the `position` value. */
@@ -7755,7 +7792,7 @@ export enum ProductSortKeys {
 export type ProductVariant = HasMetafields &
 	Node & {
 		__typename?: "ProductVariant";
-		/** Indicates if the product variant is available for sale. */
+		/** Indicates if the product variant is available for sale. The value doesn't separate delivery methods: with an `@inContext` country, it can be `true` when only local pickup can fulfill the variant. */
 		availableForSale: Scalars["Boolean"]["output"];
 		/** The barcode (for example, ISBN, UPC, or GTIN) associated with the variant. */
 		barcode?: Maybe<Scalars["String"]["output"]>;
@@ -7795,7 +7832,7 @@ export type ProductVariant = HasMetafields &
 		priceV2: MoneyV2;
 		/** The product object that the product variant belongs to. */
 		product: Product;
-		/** The total sellable quantity of the variant for online sales channels. */
+		/** The sellable quantity of the variant for online sales channels. The quantity doesn't separate delivery methods: with an `@inContext` country, it can count one location's stock instead of the total across locations. */
 		quantityAvailable?: Maybe<Scalars["Int"]["output"]>;
 		/** A list of quantity breaks for the product variant. */
 		quantityPriceBreaks: QuantityPriceBreakConnection;
@@ -8004,6 +8041,8 @@ export type ProductVariantEdge = {
 
 /** The set of valid sort keys for the ProductVariant query. */
 export enum ProductVariantSortKeys {
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `id` value. */
 	Id = "ID",
 	/** Sort by the `position` value. */
@@ -8044,7 +8083,7 @@ export type QuantityPriceBreak = {
 	 */
 	minimumQuantity: Scalars["Int"]["output"];
 	/**
-	 * The price of variant after reaching the minimum quanity.
+	 * The price of variant after reaching the minimum quantity.
 	 *
 	 */
 	price: MoneyV2;
@@ -8212,7 +8251,7 @@ export type QueryRoot = {
 	/**
 	 * Returns a paginated list of [`Metaobject`](https://shopify.dev/docs/api/storefront/current/objects/Metaobject) entries for a specific type. Metaobjects are [custom data structures](https://shopify.dev/docs/apps/build/metaobjects) that extend Shopify's data model with merchant-defined or app-defined content like size charts, product highlights, or custom sections.
 	 *
-	 * The required `type` argument specifies which metaobject type to retrieve. You can sort results by `id` or `updated_at` using the `sortKey` argument.
+	 * The required `type` argument specifies which metaobject type to retrieve. You can sort results by `id`, `updated_at` or `created_at` using the `sortKey` argument.
 	 *
 	 */
 	metaobjects: MetaobjectConnection;
@@ -8314,7 +8353,7 @@ export type QueryRoot = {
 	/**
 	 * Returns sitemap data for a specific resource type, enabling headless storefronts to generate XML sitemaps for search engine optimization. The query provides a page count and paginated access to resources like [`Product`](https://shopify.dev/docs/api/storefront/current/objects/Product), [`Collection`](https://shopify.dev/docs/api/storefront/current/objects/Collection), [`Page`](https://shopify.dev/docs/api/storefront/current/objects/Page), and [`Blog`](https://shopify.dev/docs/api/storefront/current/objects/Blog) objects.
 	 *
-	 * When paginating through resources, the number of items per page varies from 0 to 250, and empty pages can occur without indicating the end of results. Always check [`hasNextPage`](https://shopify.dev/docs/api/storefront/current/objects/PaginatedSitemapResources#field-PaginatedSitemapResources.fields.hasNextPage) to determine if more pages are available.
+	 * When paginating through resources, the number of items per page varies from 0 to 250, and empty pages can occur without indicating the end of results. Always check [`hasNextPage`](https://shopify.dev/docs/api/storefront/current/objects/PaginatedSitemapResources#field-PaginatedSitemapResources.fields.hasNextPage) to determine if more pages are available. Requests for sitemap resources might be throttled; see [`resources`](https://shopify.dev/docs/api/storefront/current/objects/Sitemap#field-Sitemap.fields.resources) for how throttled requests are reported.
 	 *
 	 */
 	sitemap: Sitemap;
@@ -9776,6 +9815,8 @@ export type Sitemap = {
 	 *   - Empty pages (0 items) may occur and do not necessarily indicate the end of results.
 	 *   - Always check `hasNextPage` to determine if more pages are available.
 	 *
+	 * Requests for sitemap resources might be throttled. When a request is throttled, `resources` returns `null` with an error whose `extensions.code` is `THROTTLED`, and the HTTP status is still 200. To detect throttling, check `extensions.code` rather than the error message. Treat a throttled page as failed rather than empty, and retry later.
+	 *
 	 */
 	resources?: Maybe<PaginatedSitemapResources>;
 };
@@ -10236,6 +10277,8 @@ export enum UnitSystem {
 /** A redirect on the online store. */
 export type UrlRedirect = Node & {
 	__typename?: "UrlRedirect";
+	/** The date and time when the URL redirect was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The ID of the URL redirect. */
 	id: Scalars["ID"]["output"];
 	/** The old path to be redirected from. When the user visits this path, they'll be redirected to the target location. */
@@ -10319,6 +10362,8 @@ export type Video = Media &
 		__typename?: "Video";
 		/** A word or phrase to share the nature or contents of a media. */
 		alt?: Maybe<Scalars["String"]["output"]>;
+		/** The date and time when the media was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A globally-unique ID. */
 		id: Scalars["ID"]["output"];
 		/** The media content type. */

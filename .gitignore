@@ -2,7 +2,7 @@
 **/node_modules/
 
 # Cloudflare
-/.wrangler
+/.cloudflare
 .env*
 .*vars
 /dist/
@@ -14,4 +14,3 @@
 
 # Vitest
 **/__screenshots__/*
-worker-configuration.d.ts

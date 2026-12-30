@@ -23,6 +23,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the sale was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "id",
 						"description": "The unique ID of the sale.",
 						"args": [],
@@ -145,6 +157,18 @@
 							"kind": "NON_NULL",
 							"name": null,
 							"ofType": { "name": "SaleActionType", "kind": "ENUM", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "createdAt",
+						"description": "The date and time when the sale was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
 						},
 						"isDeprecated": false,
 						"deprecationReason": null
@@ -744,7 +768,7 @@
 					},
 					{
 						"name": "quantity",
-						"description": "The quantity of the item to be returned.Quantity can't exceed the line item's fulfilled quantity.",
+						"description": "The quantity of the item to be returned. Quantity can't exceed the line item's fulfilled quantity.",
 						"type": {
 							"kind": "NON_NULL",
 							"name": null,
@@ -1047,7 +1071,7 @@
 			{
 				"kind": "OBJECT",
 				"name": "CalculatedReturn",
-				"description": "The calculated financial outcome of a return based on the line items requested for return.Includes the monetary values of the line items, along with applicable taxes, discounts, and otherfees on the order. Financial summary may include return fees depending onthe [return rules](https://help.shopify.com/manual/fulfillment/managing-orders/returns/return-rules)at the time the order was placed.",
+				"description": "The calculated financial outcome of a return based on the line items requested for return. Includes the monetary values of the line items, along with applicable taxes, discounts, and other fees on the order. Financial summary may include return fees depending on the [return rules](https://help.shopify.com/manual/fulfillment/managing-orders/returns/return-rules) at the time the order was placed.",
 				"isOneOf": null,
 				"fields": [
 					{
@@ -1982,9 +2006,21 @@
 				"fields": [
 					{
 						"name": "company",
-						"description": "The information of the copmany contact's company.",
+						"description": "The information of the company contact's company.",
 						"args": [],
 						"type": { "kind": "OBJECT", "name": "Company", "ofType": null },
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "createdAt",
+						"description": "The date and time when the company contact was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
 						"isDeprecated": false,
 						"deprecationReason": null
 					},
@@ -2441,6 +2477,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the company contact role assignment was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "id",
 						"description": "A globally-unique ID.",
 						"args": [],
@@ -2768,6 +2816,14 @@
 							"name": null,
 							"ofType": { "name": "CompanyContactConnection", "kind": "OBJECT", "ofType": null }
 						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "createdAt",
+						"description": "The date and time when the company location was created. Returns `null` when the customer doesn't have a role at the location.",
+						"args": [],
+						"type": { "kind": "SCALAR", "name": "DateTime", "ofType": null },
 						"isDeprecated": false,
 						"deprecationReason": null
 					},
@@ -6117,7 +6173,7 @@
 					},
 					{
 						"name": "displayName",
-						"description": "The full name of the customer, based on the first_name and last_name values. If these aren't available, it falls back to the customer's email address, and if that isn't available, the customer's phone number.",
+						"description": "The full name of the customer, based on the first_name and last_name values. If these aren't available, it falls back to the customer's email address, and if that isn't available, the customer's phone number.\nAn app that isn't approved to read the customer's email address or phone number gets the customer's ID instead of that fallback.",
 						"args": [],
 						"type": {
 							"kind": "NON_NULL",
@@ -6635,6 +6691,14 @@
 						"description": "The two-letter code for the country of the address.",
 						"args": [],
 						"type": { "kind": "ENUM", "name": "CountryCode", "ofType": null },
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "createdAt",
+						"description": "The date and time when the customer address was created. Null for an address that isn't a saved customer address, such as an order's address, and for a customer address with no recorded creation time.",
+						"args": [],
+						"type": { "kind": "SCALAR", "name": "DateTime", "ofType": null },
 						"isDeprecated": false,
 						"deprecationReason": null
 					},
@@ -7519,7 +7583,7 @@
 			{
 				"kind": "SCALAR",
 				"name": "DateTime",
-				"description": "Represents an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)-encoded date and time string.\nFor example, 3:50 pm on September 7, 2019 in the time zone of UTC (Coordinated Universal Time) is\nrepresented as `\"2019-09-07T15:50:00Z`\".\n",
+				"description": "Represents an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)-encoded date and time string.\nFor example, 3:50 pm on September 7, 2019 in the time zone of UTC (Coordinated Universal Time) is\nrepresented as `\"2019-09-07T15:50:00Z\"` or `\"2019-09-07T15:50:00.123456789Z\"`.\n",
 				"isOneOf": null,
 				"fields": null,
 				"inputFields": null,
@@ -8340,7 +8404,7 @@
 							},
 							{
 								"name": "flattenComponents",
-								"description": "Whether to flatten components into the line items list. When true, returns both parent and component line items as top-level nodes. When false, returns only parent line items as top-level nodes.For API versions before 2026-04, defaults to true. For API versions 2026-04 and later, defaults to false.",
+								"description": "Whether to flatten components into the line items list. When true, returns both parent and component line items as top-level nodes. When false, returns only parent line items as top-level nodes. For API versions before 2026-04, defaults to true. For API versions 2026-04 and later, defaults to false.",
 								"type": { "kind": "SCALAR", "name": "Boolean", "ofType": null },
 								"defaultValue": "false",
 								"isDeprecated": false,
@@ -8884,6 +8948,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the draft order line item was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "discountAllocations",
 						"description": "List of discounts allocated to the draft order line item.",
 						"args": [],
@@ -9362,6 +9438,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the sale was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "id",
 						"description": "The unique ID of the sale.",
 						"args": [],
@@ -9661,6 +9749,18 @@
 				"isOneOf": null,
 				"fields": [
 					{
+						"name": "createdAt",
+						"description": "The date and time when the exchange line item was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "id",
 						"description": "A globally-unique ID.",
 						"args": [],
@@ -9860,6 +9960,18 @@
 							"kind": "NON_NULL",
 							"name": null,
 							"ofType": { "name": "SaleActionType", "kind": "ENUM", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "createdAt",
+						"description": "The date and time when the sale was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
 						},
 						"isDeprecated": false,
 						"deprecationReason": null
@@ -10333,6 +10445,18 @@
 				"isOneOf": null,
 				"fields": [
 					{
+						"name": "createdAt",
+						"description": "The date and time when the fulfillment event was created. It isn't the time when the event happened, which `happenedAt` gives.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "happenedAt",
 						"description": "The time when this fulfillment event occurred.",
 						"args": [],
@@ -10594,6 +10718,18 @@
 				"description": "Represents a line item from an order that's included in a fulfillment.",
 				"isOneOf": null,
 				"fields": [
+					{
+						"name": "createdAt",
+						"description": "The date and time when the fulfillment line item was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
 					{
 						"name": "id",
 						"description": "A globally-unique ID.",
@@ -10930,6 +11066,18 @@
 							"kind": "NON_NULL",
 							"name": null,
 							"ofType": { "name": "SaleActionType", "kind": "ENUM", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "createdAt",
+						"description": "The date and time when the sale was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
 						},
 						"isDeprecated": false,
 						"deprecationReason": null
@@ -11862,7 +12010,7 @@
 					},
 					{
 						"name": "BN",
-						"description": "Bangla.",
+						"description": "Bengali.",
 						"isDeprecated": false,
 						"deprecationReason": null
 					},
@@ -12482,7 +12630,7 @@
 					},
 					{
 						"name": "SR",
-						"description": "Serbian.",
+						"description": "Serbian (Latin).",
 						"isDeprecated": false,
 						"deprecationReason": null
 					},
@@ -12646,6 +12794,18 @@
 				"description": "A single line item in an order.",
 				"isOneOf": null,
 				"fields": [
+					{
+						"name": "createdAt",
+						"description": "The date and time when the line item was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
 					{
 						"name": "currentTotalPrice",
 						"description": "The total price of the line item, calculated by multiplying the current unit price of the variant by the quantity, expressed in presentment currencies.",
@@ -14800,7 +14960,7 @@
 					},
 					{
 						"name": "currencyCode",
-						"description": "The three-letter currency code that represents a world currency used in a store. Currency codes\ninclude standard [standard ISO 4217 codes](https://en.wikipedia.org/wiki/ISO_4217), legacy codes,\nand non-standard codes. For example, USD.",
+						"description": "The three-letter currency code that represents a world currency used in a store. Currency codes\ninclude [standard ISO 4217 codes](https://en.wikipedia.org/wiki/ISO_4217), legacy codes,\nand non-standard codes. For example, USD.",
 						"args": [],
 						"type": {
 							"kind": "NON_NULL",
@@ -16733,6 +16893,18 @@
 				"isOneOf": null,
 				"fields": [
 					{
+						"name": "createdAt",
+						"description": "The date and time when the sales agreement was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "happenedAt",
 						"description": "The date and time when the agreement occurred.",
 						"args": [],
@@ -17147,6 +17319,18 @@
 				"isOneOf": null,
 				"fields": [
 					{
+						"name": "createdAt",
+						"description": "The date and time when the sales agreement was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "happenedAt",
 						"description": "The date and time when the agreement occurred.",
 						"args": [],
@@ -17410,7 +17594,7 @@
 				"fields": [
 					{
 						"name": "paymentCollectionUrl",
-						"description": "The URL for collecting a payment on the order.",
+						"description": "The URL for collecting a payment on the order. The app must be approved for all level 2 protected customer data fields: the customer's name, email, phone, and address. Refer to the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data).",
 						"args": [],
 						"type": { "kind": "SCALAR", "name": "URL", "ofType": null },
 						"isDeprecated": false,
@@ -19014,6 +19198,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the sale was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "id",
 						"description": "The unique ID of the sale.",
 						"args": [],
@@ -19454,6 +19650,18 @@
 				"isOneOf": null,
 				"fields": [
 					{
+						"name": "createdAt",
+						"description": "The date and time when the sales agreement was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "happenedAt",
 						"description": "The date and time when the agreement occurred.",
 						"args": [],
@@ -19621,6 +19829,18 @@
 				"description": "A requested order edit on an order.",
 				"isOneOf": null,
 				"fields": [
+					{
+						"name": "createdAt",
+						"description": "The date and time when the requested order edit was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
 					{
 						"name": "id",
 						"description": "A globally-unique ID.",
@@ -20420,7 +20640,7 @@
 							},
 							{
 								"name": "includeRemovedItems",
-								"description": "Include exchange line items that have been removed from the order by an order edit, return, etc. Items that have been removed have a zero ([LineItem.currentQuantity](https://shopify.dev/docs/api/admin-graphql/unstable/objects/LineItem#field-lineitem-currentquantity)).",
+								"description": "Whether to include exchange line items that were removed from the order, for example by an order edit or a return. An exchange line item is removed when none of its order line items has units left after refunds and removals. An exchange line item with no order line items is removed when its `quantity` is `0`.",
 								"type": { "kind": "SCALAR", "name": "Boolean", "ofType": null },
 								"defaultValue": "false",
 								"isDeprecated": false,
@@ -20621,6 +20841,18 @@
 				"description": "An agreement between the merchant and customer for a return.",
 				"isOneOf": null,
 				"fields": [
+					{
+						"name": "createdAt",
+						"description": "The date and time when the sales agreement was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
 					{
 						"name": "happenedAt",
 						"description": "The date and time when the agreement occurred.",
@@ -22224,6 +22456,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the sale was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "id",
 						"description": "The unique ID of the sale.",
 						"args": [],
@@ -22596,6 +22840,18 @@
 				"isOneOf": null,
 				"fields": [
 					{
+						"name": "createdAt",
+						"description": "The date and time when the sales agreement was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "happenedAt",
 						"description": "The date and time when the agreement occurred.",
 						"args": [],
@@ -22933,6 +23189,18 @@
 							"kind": "NON_NULL",
 							"name": null,
 							"ofType": { "name": "SaleActionType", "kind": "ENUM", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
+						"name": "createdAt",
+						"description": "The date and time when the sale was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
 						},
 						"isDeprecated": false,
 						"deprecationReason": null
@@ -23348,6 +23616,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the store credit account was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "id",
 						"description": "A globally-unique ID.",
 						"args": [],
@@ -23602,7 +23882,7 @@
 					},
 					{
 						"name": "remainingAmount",
-						"description": "The remaining amount of the credit.\nThe remaining amount will decrease when a debit spends this credit. It may also increase if that debit is subsequently reverted.\nIn the event that the credit expires, the remaining amount will represent the amount that remained as the expiry ocurred.",
+						"description": "The remaining amount of the credit.\nThe remaining amount will decrease when a debit spends this credit. It may also increase if that debit is subsequently reverted.\nIn the event that the credit expires, the remaining amount will represent the amount that remained as the expiry occurred.",
 						"args": [],
 						"type": {
 							"kind": "NON_NULL",
@@ -26822,6 +27102,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the subscription discount was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "id",
 						"description": "The unique ID.",
 						"args": [],
@@ -27128,15 +27420,15 @@
 				"fields": [
 					{
 						"name": "percentage",
-						"description": "The percentage value of the discount.",
+						"description": "The percentage value of the discount, as a whole number. The decimals are cut off, not rounded: a 12.5% discount returns 12. Use `value` (API version 2027-04 and later) to read the exact value.",
 						"args": [],
 						"type": {
 							"kind": "NON_NULL",
 							"name": null,
 							"ofType": { "name": "Int", "kind": "SCALAR", "ofType": null }
 						},
-						"isDeprecated": false,
-						"deprecationReason": null
+						"isDeprecated": true,
+						"deprecationReason": "Use `value` instead. This field cuts off the decimals: a 12.5% discount returns 12."
 					}
 				],
 				"inputFields": null,
@@ -28053,6 +28345,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the sale was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "id",
 						"description": "The unique ID of the sale.",
 						"args": [],
@@ -28513,6 +28817,18 @@
 						"deprecationReason": null
 					},
 					{
+						"name": "createdAt",
+						"description": "The date and time when the sale was created.",
+						"args": [],
+						"type": {
+							"kind": "NON_NULL",
+							"name": null,
+							"ofType": { "name": "DateTime", "kind": "SCALAR", "ofType": null }
+						},
+						"isDeprecated": false,
+						"deprecationReason": null
+					},
+					{
 						"name": "id",
 						"description": "The unique ID of the sale.",
 						"args": [],
@@ -28526,7 +28842,7 @@
 					},
 					{
 						"name": "lineType",
-						"description": "The line type assocated with the sale.",
+						"description": "The line type associated with the sale.",
 						"args": [],
 						"type": {
 							"kind": "NON_NULL",

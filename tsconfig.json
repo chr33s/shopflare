@@ -36,6 +36,7 @@
 	},
 	"exclude": ["build", "**/dist"],
 	"include": [
+		".cloudflare/types/**/*",
 		".react-router/types/**/*",
 		"**/*",
 		"**/.server/**/*",

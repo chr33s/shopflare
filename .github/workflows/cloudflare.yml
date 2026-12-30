@@ -10,7 +10,7 @@ on:
     tags: [releases/*]
 
 env:
-  WRANGLER_SEND_METRICS: false
+  CF_SEND_TELEMETRY: false
 
 jobs:
   build:
@@ -20,8 +20,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: "package.json"
           cache: "npm"
@@ -30,10 +30,10 @@ jobs:
         env:
           SHOPIFY_API_KEY: ${{ vars.SHOPIFY_API_KEY }}
       - run: npm test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: build
-          path: build
+          path: .cloudflare/output
 
   preview:
     name: Preview
@@ -43,13 +43,19 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: "package.json"
+          cache: "npm"
+      - run: npm install
+      - uses: actions/download-artifact@v8
         with:
           name: build
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          command: versions upload --message=${{ github.ref_name }} --tag=${{ github.sha }}
+          path: .cloudflare/output
+      - run: npx cf workers versions create --prebuilt --message="${{ github.ref_name }}" --tag="${{ github.sha }}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
   deploy:
     name: Deploy
@@ -59,10 +65,16 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: "package.json"
+          cache: "npm"
+      - run: npm install
+      - uses: actions/download-artifact@v8
         with:
           name: build
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          command: versions deploy
+          path: .cloudflare/output
+      - run: npx cf deploy --prebuilt --message="${{ github.ref_name }}" --tag="${{ github.sha }}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

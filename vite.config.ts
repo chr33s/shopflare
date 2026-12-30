@@ -102,7 +102,20 @@ export default defineConfig(({ command, mode }) => {
 							},
 						],
 					},
-					plugins: [cloudflareTest({ wrangler: { configPath: "./wrangler.json" } })],
+					plugins: [
+						cloudflareTest({
+							config: "./cloudflare.config.ts",
+							miniflare: {
+								bindings: {
+									SHOPIFY_API_KEY: env.SHOPIFY_API_KEY,
+									SHOPIFY_API_SECRET_KEY: env.SHOPIFY_API_SECRET_KEY,
+									SHOPIFY_APP_HANDLE: env.SHOPIFY_APP_HANDLE,
+									SHOPIFY_APP_URL: env.SHOPIFY_APP_URL,
+									SHOPIFY_SESSION_ENCRYPTION_KEYS: env.SHOPIFY_SESSION_ENCRYPTION_KEYS,
+								},
+							},
+						}),
+					],
 					test: {
 						include: ["app/**/*server.test.ts"],
 						name: "server",

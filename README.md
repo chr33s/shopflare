@@ -42,11 +42,11 @@ Familiarity with React, ReactRouter, Cloudflare, Shopify conventions.
 ```sh
 npm install
 cp .env.example .env                                    # update vars to match your env values from partners.shopify.com (Apps > All Apps > Create App)
-# vi [wrangler.json, shopify.app.toml]                  # update vars[SHOPIFY_API_KEY, SHOPIFY_APP_URL], SHOPIFY_APP_URL is the cloudflare tunnel url (e.g. https://shopflare.trycloudflare.com) in development and the cloudflare worker url (e.g. https://shopflare.workers.dev) in other environments.
-npx wrangler secret put SHOPIFY_API_SECRET_KEY
+# vi [cloudflare.config.ts, shopify.app.toml]           # update env[SHOPIFY_API_KEY, SHOPIFY_APP_URL], SHOPIFY_APP_URL is the cloudflare tunnel url (e.g. https://shopflare.trycloudflare.com) in development and the cloudflare worker url (e.g. https://shopflare.workers.dev) in other environments.
+npx cf workers secrets update --name=SHOPIFY_API_SECRET_KEY
 openssl rand -base64 32                                 # escrow in a password manager first, cloudflare secrets are write-only
-npx wrangler secret put SHOPIFY_SESSION_ENCRYPTION_KEYS # comma-separated base64 keys (32 bytes), current first; also set in .env
-npx wrangler kv namespace create shopflare              # update wranglers.json#kv_namespaces[0].id
+npx cf workers secrets update --name=SHOPIFY_SESSION_ENCRYPTION_KEYS # comma-separated base64 keys (32 bytes), current first; also set in .env
+npx cf kv namespaces create --title=shopflare           # update cloudflare.config.ts#worker.env.SESSION_KV.id
 gh secret set --app=actions CLOUDFLARE_API_TOKEN        # value from dash.cloudflare.com (Manage Account > Account API Tokens > Create Token)
 gh secret set --app=actions SHOPIFY_CLI_PARTNERS_TOKEN  # value from partners.shopify.com (Settings > CLI Token > Manage Tokens > Generate Token)
 gh variable set SHOPIFY_API_KEY
@@ -69,7 +69,7 @@ npm run build
 npm run deploy
 ```
 
-To split environments see [Cloudflare](https://developers.cloudflare.com/workers/wrangler/environments/) and [Shopify](https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration) docs.
+To split environments see [Cloudflare](https://developers.cloudflare.com/cf/projects/cloudflare-config/) and [Shopify](https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration) docs.
 
 ## Documentation
 

@@ -30,6 +30,8 @@ export type AdditionalFeeSale = Node &
 		__typename?: "AdditionalFeeSale";
 		/** The type of order action represented by the sale. */
 		actionType: SaleActionType;
+		/** The date and time when the sale was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The unique ID of the sale. */
 		id: Scalars["ID"]["output"];
 		/** The type of line associated with the sale. */
@@ -54,6 +56,8 @@ export type AdjustmentSale = Node &
 		__typename?: "AdjustmentSale";
 		/** The type of order action represented by the sale. */
 		actionType: SaleActionType;
+		/** The date and time when the sale was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The unique ID of the sale. */
 		id: Scalars["ID"]["output"];
 		/** The type of line associated with the sale. */
@@ -195,7 +199,7 @@ export type CalculateReturnInput = {
 export type CalculateReturnLineItemInput = {
 	/** The ID of the line item to be returned. */
 	lineItemId: Scalars["ID"]["input"];
-	/** The quantity of the item to be returned.Quantity can't exceed the line item's fulfilled quantity. */
+	/** The quantity of the item to be returned. Quantity can't exceed the line item's fulfilled quantity. */
 	quantity: Scalars["Int"]["input"];
 };
 
@@ -257,7 +261,7 @@ export type CalculatedRequestedOrderEditLineItemsRemovalsArgs = {
 	reverse?: InputMaybe<Scalars["Boolean"]["input"]>;
 };
 
-/** The calculated financial outcome of a return based on the line items requested for return.Includes the monetary values of the line items, along with applicable taxes, discounts, and otherfees on the order. Financial summary may include return fees depending onthe [return rules](https://help.shopify.com/manual/fulfillment/managing-orders/returns/return-rules)at the time the order was placed. */
+/** The calculated financial outcome of a return based on the line items requested for return. Includes the monetary values of the line items, along with applicable taxes, discounts, and other fees on the order. Financial summary may include return fees depending on the [return rules](https://help.shopify.com/manual/fulfillment/managing-orders/returns/return-rules) at the time the order was placed. */
 export type CalculatedReturn = {
 	__typename?: "CalculatedReturn";
 	/** A breakdown of the monetary values for the calculated return. */
@@ -266,7 +270,7 @@ export type CalculatedReturn = {
 	returnLineItems: CalculatedReturnLineItemConnection;
 };
 
-/** The calculated financial outcome of a return based on the line items requested for return.Includes the monetary values of the line items, along with applicable taxes, discounts, and otherfees on the order. Financial summary may include return fees depending onthe [return rules](https://help.shopify.com/manual/fulfillment/managing-orders/returns/return-rules)at the time the order was placed. */
+/** The calculated financial outcome of a return based on the line items requested for return. Includes the monetary values of the line items, along with applicable taxes, discounts, and other fees on the order. Financial summary may include return fees depending on the [return rules](https://help.shopify.com/manual/fulfillment/managing-orders/returns/return-rules) at the time the order was placed. */
 export type CalculatedReturnReturnLineItemsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
 	before?: InputMaybe<Scalars["String"]["input"]>;
@@ -471,8 +475,10 @@ export enum CompanyAddressType {
 /** Represents the customer's contact information. */
 export type CompanyContact = Node & {
 	__typename?: "CompanyContact";
-	/** The information of the copmany contact's company. */
+	/** The information of the company contact's company. */
 	company?: Maybe<Company>;
+	/** The date and time when the company contact was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The customer associated to this contact. */
 	customer: Customer;
 	/** The list of company contact's draft orders. */
@@ -563,6 +569,8 @@ export type CompanyContactRoleAssignment = Node & {
 	__typename?: "CompanyContactRoleAssignment";
 	/** The company contact for whom this role is assigned. */
 	contact: CompanyContact;
+	/** The date and time when the company contact role assignment was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The role that's assigned. */
@@ -637,6 +645,8 @@ export type CompanyLocation = HasMetafields &
 		buyerExperienceConfiguration?: Maybe<BuyerExperienceConfiguration>;
 		/** The list of contacts under a particular business location. */
 		contacts: CompanyContactConnection;
+		/** The date and time when the company location was created. Returns `null` when the customer doesn't have a role at the location. */
+		createdAt?: Maybe<Scalars["DateTime"]["output"]>;
 		/** The list of company draft orders. */
 		draftOrders: DraftOrderConnection;
 		/** A unique externally-supplied ID for the location. */
@@ -1671,7 +1681,10 @@ export type Customer = HasMetafields &
 		creationDate: Scalars["DateTime"]["output"];
 		/** The default address of the customer. */
 		defaultAddress?: Maybe<CustomerAddress>;
-		/** The full name of the customer, based on the first_name and last_name values. If these aren't available, it falls back to the customer's email address, and if that isn't available, the customer's phone number. */
+		/**
+		 * The full name of the customer, based on the first_name and last_name values. If these aren't available, it falls back to the customer's email address, and if that isn't available, the customer's phone number.
+		 * An app that isn't approved to read the customer's email address or phone number gets the customer's ID instead of that fallback.
+		 */
 		displayName: Scalars["String"]["output"];
 		/** The Draft Orders associated with the customer. */
 		draftOrders: DraftOrderConnection;
@@ -1802,6 +1815,8 @@ export type CustomerAddress = Node & {
 	country?: Maybe<Scalars["String"]["output"]>;
 	/** The two-letter code for the country of the address. */
 	countryCode?: Maybe<CountryCode>;
+	/** The date and time when the customer address was created. Null for an address that isn't a saved customer address, such as an order's address, and for a customer address with no recorded creation time. */
+	createdAt?: Maybe<Scalars["DateTime"]["output"]>;
 	/** The first name of the customer. */
 	firstName?: Maybe<Scalars["String"]["output"]>;
 	/** A formatted version of the address, customized by the provided arguments. */
@@ -2372,6 +2387,8 @@ export type DraftOrderLineItem = Node & {
 	approximateDiscountedUnitPrice: MoneyV2;
 	/** The list of components for this draft order line item. */
 	components: Array<DraftOrderLineItem>;
+	/** The date and time when the draft order line item was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** List of discounts allocated to the draft order line item. */
 	discountAllocations: Array<DiscountAllocation>;
 	/** The discount information for the draft order line item. */
@@ -2488,6 +2505,8 @@ export type DutySale = Node &
 		__typename?: "DutySale";
 		/** The type of order action represented by the sale. */
 		actionType: SaleActionType;
+		/** The date and time when the sale was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The unique ID of the sale. */
 		id: Scalars["ID"]["output"];
 		/** The type of line associated with the sale. */
@@ -2554,6 +2573,8 @@ export enum EmailMarketingState {
 /** An item for exchange. */
 export type ExchangeLineItem = Node & {
 	__typename?: "ExchangeLineItem";
+	/** The date and time when the exchange line item was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The image associated to the line item's variant. */
@@ -2600,6 +2621,8 @@ export type FeeSale = Node &
 		__typename?: "FeeSale";
 		/** The type of order action represented by the sale. */
 		actionType: SaleActionType;
+		/** The date and time when the sale was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The unique ID of the sale. */
 		id: Scalars["ID"]["output"];
 		/** The type of line associated with the sale. */
@@ -2688,6 +2711,8 @@ export type FulfillmentEdge = {
 /** An event that occurred for a fulfillment. */
 export type FulfillmentEvent = Node & {
 	__typename?: "FulfillmentEvent";
+	/** The date and time when the fulfillment event was created. It isn't the time when the event happened, which `happenedAt` gives. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The time when this fulfillment event occurred. */
 	happenedAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
@@ -2757,6 +2782,8 @@ export enum FulfillmentEventStatus {
 /** Represents a line item from an order that's included in a fulfillment. */
 export type FulfillmentLineItem = Node & {
 	__typename?: "FulfillmentLineItem";
+	/** The date and time when the fulfillment line item was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The line item associated with the order. */
@@ -2849,6 +2876,8 @@ export type GiftCardSale = Node &
 		__typename?: "GiftCardSale";
 		/** The type of order action represented by the sale. */
 		actionType: SaleActionType;
+		/** The date and time when the sale was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The unique ID of the sale. */
 		id: Scalars["ID"]["output"];
 		/** The line item associated with the sale. */
@@ -3102,7 +3131,7 @@ export enum LanguageCode {
 	Bg = "BG",
 	/** Bambara. */
 	Bm = "BM",
-	/** Bangla. */
+	/** Bengali. */
 	Bn = "BN",
 	/** Tibetan. */
 	Bo = "BO",
@@ -3312,7 +3341,7 @@ export enum LanguageCode {
 	So = "SO",
 	/** Albanian. */
 	Sq = "SQ",
-	/** Serbian. */
+	/** Serbian (Latin). */
 	Sr = "SR",
 	/** Sundanese. */
 	Su = "SU",
@@ -3371,6 +3400,8 @@ export enum LanguageCode {
 /** A single line item in an order. */
 export type LineItem = Node & {
 	__typename?: "LineItem";
+	/** The date and time when the line item was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The total price of the line item, calculated by multiplying the current unit price of the variant by the quantity, expressed in presentment currencies. */
 	currentTotalPrice?: Maybe<MoneyV2>;
 	/** The list of custom attributes associated with the line item. */
@@ -3926,7 +3957,7 @@ export type MoneyV2 = {
 	amount: Scalars["Decimal"]["output"];
 	/**
 	 * The three-letter currency code that represents a world currency used in a store. Currency codes
-	 * include standard [standard ISO 4217 codes](https://en.wikipedia.org/wiki/ISO_4217), legacy codes,
+	 * include [standard ISO 4217 codes](https://en.wikipedia.org/wiki/ISO_4217), legacy codes,
 	 * and non-standard codes. For example, USD.
 	 */
 	currencyCode: CurrencyCode;
@@ -4387,6 +4418,8 @@ export enum OrderActionType {
 export type OrderAgreement = Node &
 	SalesAgreement & {
 		__typename?: "OrderAgreement";
+		/** The date and time when the sales agreement was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The date and time when the agreement occurred. */
 		happenedAt: Scalars["DateTime"]["output"];
 		/** The unique ID for the agreement. */
@@ -4498,6 +4531,8 @@ export type OrderEdge = {
 export type OrderEditAgreement = Node &
 	SalesAgreement & {
 		__typename?: "OrderEditAgreement";
+		/** The date and time when the sales agreement was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The date and time when the agreement occurred. */
 		happenedAt: Scalars["DateTime"]["output"];
 		/** The unique ID for the agreement. */
@@ -4569,7 +4604,7 @@ export type OrderNonReturnableSummary = {
 /** The summary of payment status information for the order. */
 export type OrderPaymentInformation = {
 	__typename?: "OrderPaymentInformation";
-	/** The URL for collecting a payment on the order. */
+	/** The URL for collecting a payment on the order. The app must be approved for all level 2 protected customer data fields: the customer's name, email, phone, and address. Refer to the protected customer data [requirements](https://shopify.dev/docs/apps/launch/protected-customer-data). */
 	paymentCollectionUrl?: Maybe<Scalars["URL"]["output"]>;
 	/** The financial status of the order. */
 	paymentStatus?: Maybe<OrderPaymentStatus>;
@@ -5004,6 +5039,8 @@ export type ProductSale = Node &
 		__typename?: "ProductSale";
 		/** The type of order action represented by the sale. */
 		actionType: SaleActionType;
+		/** The date and time when the sale was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The unique ID of the sale. */
 		id: Scalars["ID"]["output"];
 		/** The line item for the associated sale. */
@@ -5115,6 +5152,8 @@ export type Refund = Node & {
 export type RefundAgreement = Node &
 	SalesAgreement & {
 		__typename?: "RefundAgreement";
+		/** The date and time when the sales agreement was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The date and time when the agreement occurred. */
 		happenedAt: Scalars["DateTime"]["output"];
 		/** The unique ID for the agreement. */
@@ -5155,6 +5194,8 @@ export type RequestedLineItemInput = {
 /** A requested order edit on an order. */
 export type RequestedOrderEdit = Node & {
 	__typename?: "RequestedOrderEdit";
+	/** The date and time when the requested order edit was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The line item changes included in the requested order edit, grouped by the type of change. */
@@ -5385,6 +5426,8 @@ export type ReturnReverseDeliveriesArgs = {
 export type ReturnAgreement = Node &
 	SalesAgreement & {
 		__typename?: "ReturnAgreement";
+		/** The date and time when the sales agreement was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The date and time when the agreement occurred. */
 		happenedAt: Scalars["DateTime"]["output"];
 		/** The unique ID for the agreement. */
@@ -5811,6 +5854,8 @@ export type ReverseDeliveryTracking = {
 export type Sale = {
 	/** The type of order action represented by the sale. */
 	actionType: SaleActionType;
+	/** The date and time when the sale was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The unique ID of the sale. */
 	id: Scalars["ID"]["output"];
 	/** The type of line associated with the sale. */
@@ -5900,6 +5945,8 @@ export type SaleTax = Node & {
 
 /** A contract between a merchant and a customer to do business. Shopify creates a sales agreement whenever an order is placed, edited, or refunded. A sales agreement has one or more sales records, which provide itemized details about the initial agreement or subsequent changes made to the order. For example, when a customer places an order, Shopify creates the order, generates a sales agreement, and records a sale for each line item purchased in the order. A sale record is specific to a type of order line. Order lines can represent different things such as a purchased product, a tip added by a customer, shipping costs collected at checkout, and more. */
 export type SalesAgreement = {
+	/** The date and time when the sales agreement was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The date and time when the agreement occurred. */
 	happenedAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the agreement. */
@@ -5971,6 +6018,8 @@ export type ShippingLineSale = Node &
 		__typename?: "ShippingLineSale";
 		/** The type of order action represented by the sale. */
 		actionType: SaleActionType;
+		/** The date and time when the sale was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The unique ID of the sale. */
 		id: Scalars["ID"]["output"];
 		/** The type of line associated with the sale. */
@@ -6061,6 +6110,8 @@ export type StoreCreditAccount = Node & {
 	__typename?: "StoreCreditAccount";
 	/** The current balance of the store credit account. */
 	balance: MoneyV2;
+	/** The date and time when the store credit account was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The transaction history of the store credit account. */
@@ -6120,7 +6171,7 @@ export type StoreCreditAccountCreditTransaction = Node &
 		/**
 		 * The remaining amount of the credit.
 		 * The remaining amount will decrease when a debit spends this credit. It may also increase if that debit is subsequently reverted.
-		 * In the event that the credit expires, the remaining amount will represent the amount that remained as the expiry ocurred.
+		 * In the event that the credit expires, the remaining amount will represent the amount that remained as the expiry occurred.
 		 */
 		remainingAmount: MoneyV2;
 	};
@@ -6870,6 +6921,8 @@ export type SubscriptionDiscount = {
 	__typename?: "SubscriptionDiscount";
 	/** Specify whether the subscription discount will apply on all subscription lines. */
 	appliesToAllLines: Scalars["Boolean"]["output"];
+	/** The date and time when the subscription discount was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The list of subscription lines associated with the subscription discount. */
@@ -6938,7 +6991,10 @@ export type SubscriptionDiscountFixedAmountValue = {
 /** The percentage value of the discount. */
 export type SubscriptionDiscountPercentageValue = {
 	__typename?: "SubscriptionDiscountPercentageValue";
-	/** The percentage value of the discount. */
+	/**
+	 * The percentage value of the discount, as a whole number. The decimals are cut off, not rounded: a 12.5% discount returns 12. Use `value` (API version 2027-04 and later) to read the exact value.
+	 * @deprecated Use `value` instead. This field cuts off the decimals: a 12.5% discount returns 12.
+	 */
 	percentage: Scalars["Int"]["output"];
 };
 
@@ -7159,6 +7215,8 @@ export type TipSale = Node &
 		__typename?: "TipSale";
 		/** The type of order action represented by the sale. */
 		actionType: SaleActionType;
+		/** The date and time when the sale was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The unique ID of the sale. */
 		id: Scalars["ID"]["output"];
 		/** The line item associated with the sale. */
@@ -7281,9 +7339,11 @@ export type UnknownSale = Node &
 		__typename?: "UnknownSale";
 		/** The type of order action represented by the sale. */
 		actionType: SaleActionType;
+		/** The date and time when the sale was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The unique ID of the sale. */
 		id: Scalars["ID"]["output"];
-		/** The line type assocated with the sale. */
+		/** The line type associated with the sale. */
 		lineType: SaleLineType;
 		/** The number of units ordered or intended to be returned. */
 		quantity?: Maybe<Scalars["Int"]["output"]>;

@@ -1,5 +1,5 @@
 import { rolloverShops } from "@optizio/shopify-session-storage-do";
-import { createRequestHandler, RouterContextProvider } from "react-router";
+import { createContext, createRequestHandler, RouterContextProvider } from "react-router";
 
 import { queueHandler, type QueueHandlerMessage } from "#app/queues";
 
@@ -8,9 +8,12 @@ const fetchHandler = createRequestHandler(
 	import.meta.env.MODE,
 );
 
+const cloudflareContext = createContext<{ ctx: ExecutionContext; env: Env }>();
+
 export default {
 	async fetch(request, env, ctx) {
 		const context = new RouterContextProvider();
+		context.set(cloudflareContext, { ctx, env });
 		context.cloudflare = { ctx, env };
 		return fetchHandler(request, context);
 	},

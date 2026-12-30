@@ -40,7 +40,7 @@ export type Scalars = {
 export type AbandonedCheckout = Navigable &
 	Node & {
 		__typename?: "AbandonedCheckout";
-		/** The URL for the buyer to recover their checkout. */
+		/** The URL for the buyer to recover their checkout. Starting December 1, 2026 for public apps, and January 1, 2027 for custom apps, this field requires access to all four protected customer fields (name, email, phone, and address). If your app doesn't need the recovery URL, then don't select this field. If it does, then [request access](https://shopify.dev/docs/apps/launch/protected-customer-data#request-access-to-protected-customer-data). Apps without that access get an `ACCESS_DENIED` error for this field, which nulls out the surrounding data: list queries such as `abandonedCheckouts` return `data: null`, and a `node` or `nodes` lookup returns `null` for that checkout. A bulk operation that selects this field fails with `ACCESS_DENIED` after its retries. */
 		abandonedCheckoutUrl: Scalars["URL"]["output"];
 		/**
 		 * The billing address provided by the buyer.
@@ -483,7 +483,7 @@ export type AddAllProductsOperation = Node &
 	};
 
 /**
- * Additional fees applied to an [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) beyond the standard product and shipping costs. Additional fees typically include duties, import fees, or other special handling charges that need separate tracking from regular [`LineItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem) objects.
+ * Additional fees applied to an [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) beyond the standard product and shipping costs. Additional fees typically include import fees or other special handling charges that need separate tracking from regular [`LineItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem) objects. Duties aren't additional fees.
  *
  * Each fee includes its name, price in both shop and presentment currencies, and any applicable taxes broken down by [`TaxLine`](https://shopify.dev/docs/api/admin-graphql/latest/objects/TaxLine).
  */
@@ -506,6 +506,8 @@ export type AdditionalFeeSale = Sale & {
 	actionType: SaleActionType;
 	/** The additional fees for the associated sale. */
 	additionalFee: SaleAdditionalFee;
+	/** The date and time when the sale was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the sale. */
 	id: Scalars["ID"]["output"];
 	/** The line type associated with the sale. */
@@ -529,6 +531,8 @@ export type AdjustmentSale = Sale & {
 	__typename?: "AdjustmentSale";
 	/** The type of order action that the sale represents. */
 	actionType: SaleActionType;
+	/** The date and time when the sale was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the sale. */
 	id: Scalars["ID"]["output"];
 	/** The line type associated with the sale. */
@@ -990,6 +994,8 @@ export type AndroidApplication = {
 	appLinksEnabled: Scalars["Boolean"]["output"];
 	/** The Android application ID. */
 	applicationId?: Maybe<Scalars["String"]["output"]>;
+	/** The date and time when the mobile platform application was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The SHA256 fingerprints of the app's signing certificate. */
@@ -1029,6 +1035,8 @@ export type App = Node & {
 	banner: Image;
 	/** The sales channels associated with this app. */
 	channels: ChannelConnection;
+	/** The date and time when the app was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** Description of the app. */
 	description?: Maybe<Scalars["String"]["output"]>;
 	/** The name of the app developer. */
@@ -1130,6 +1138,8 @@ export type AppCatalog = Catalog &
 		apps: AppConnection;
 		/** The channels associated with the catalog. */
 		channels: ChannelConnection;
+		/** The date and time when the catalog was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A globally-unique ID. */
 		id: Scalars["ID"]["output"];
 		/** Most recent catalog operations. */
@@ -1369,6 +1379,8 @@ export type AppInstallation = HasMetafields &
 		 * @deprecated Use the root-level `channels` query instead.
 		 */
 		channel?: Maybe<Channel>;
+		/** The date and time when the app installation was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** Credits that can be used towards future app purchases. */
 		credits: AppCreditConnection;
 		/** A globally-unique ID. */
@@ -2246,6 +2258,8 @@ export type AppleApplication = {
 	appClipsEnabled: Scalars["Boolean"]["output"];
 	/** The iOS App ID. */
 	appId?: Maybe<Scalars["String"]["output"]>;
+	/** The date and time when the mobile platform application was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** Whether iOS shared web credentials are enabled for this app. */
@@ -2258,6 +2272,8 @@ export type AppleApplication = {
  * An article that contains content, author information, and metadata. Articles belong to a [`Blog`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Blog) and can include HTML-formatted body text, summary text, and an associated image. Merchants publish articles to share content, drive traffic, and engage customers.
  *
  * Articles can be organized with tags and published immediately or scheduled for future publication using the [`publishedAt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Article#field-Article.fields.publishedAt) timestamp. The API manages comments on articles when the blog's comment policy enables them.
+ *
+ * An article stores its search engine page title and meta description in the `title_tag` and `description_tag` metafields in the `global` namespace. Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type Article = HasEvents &
 	HasMetafieldDefinitions &
@@ -2341,6 +2357,8 @@ export type Article = HasEvents &
  * An article that contains content, author information, and metadata. Articles belong to a [`Blog`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Blog) and can include HTML-formatted body text, summary text, and an associated image. Merchants publish articles to share content, drive traffic, and engage customers.
  *
  * Articles can be organized with tags and published immediately or scheduled for future publication using the [`publishedAt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Article#field-Article.fields.publishedAt) timestamp. The API manages comments on articles when the blog's comment policy enables them.
+ *
+ * An article stores its search engine page title and meta description in the `title_tag` and `description_tag` metafields in the `global` namespace. Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type ArticleCommentsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -2355,6 +2373,8 @@ export type ArticleCommentsArgs = {
  * An article that contains content, author information, and metadata. Articles belong to a [`Blog`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Blog) and can include HTML-formatted body text, summary text, and an associated image. Merchants publish articles to share content, drive traffic, and engage customers.
  *
  * Articles can be organized with tags and published immediately or scheduled for future publication using the [`publishedAt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Article#field-Article.fields.publishedAt) timestamp. The API manages comments on articles when the blog's comment policy enables them.
+ *
+ * An article stores its search engine page title and meta description in the `title_tag` and `description_tag` metafields in the `global` namespace. Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type ArticleCommentsCountArgs = {
 	limit?: InputMaybe<Scalars["Int"]["input"]>;
@@ -2365,6 +2385,8 @@ export type ArticleCommentsCountArgs = {
  * An article that contains content, author information, and metadata. Articles belong to a [`Blog`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Blog) and can include HTML-formatted body text, summary text, and an associated image. Merchants publish articles to share content, drive traffic, and engage customers.
  *
  * Articles can be organized with tags and published immediately or scheduled for future publication using the [`publishedAt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Article#field-Article.fields.publishedAt) timestamp. The API manages comments on articles when the blog's comment policy enables them.
+ *
+ * An article stores its search engine page title and meta description in the `title_tag` and `description_tag` metafields in the `global` namespace. Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type ArticleEventsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -2380,6 +2402,8 @@ export type ArticleEventsArgs = {
  * An article that contains content, author information, and metadata. Articles belong to a [`Blog`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Blog) and can include HTML-formatted body text, summary text, and an associated image. Merchants publish articles to share content, drive traffic, and engage customers.
  *
  * Articles can be organized with tags and published immediately or scheduled for future publication using the [`publishedAt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Article#field-Article.fields.publishedAt) timestamp. The API manages comments on articles when the blog's comment policy enables them.
+ *
+ * An article stores its search engine page title and meta description in the `title_tag` and `description_tag` metafields in the `global` namespace. Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type ArticleMetafieldArgs = {
 	key: Scalars["String"]["input"];
@@ -2390,6 +2414,8 @@ export type ArticleMetafieldArgs = {
  * An article that contains content, author information, and metadata. Articles belong to a [`Blog`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Blog) and can include HTML-formatted body text, summary text, and an associated image. Merchants publish articles to share content, drive traffic, and engage customers.
  *
  * Articles can be organized with tags and published immediately or scheduled for future publication using the [`publishedAt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Article#field-Article.fields.publishedAt) timestamp. The API manages comments on articles when the blog's comment policy enables them.
+ *
+ * An article stores its search engine page title and meta description in the `title_tag` and `description_tag` metafields in the `global` namespace. Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type ArticleMetafieldDefinitionsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -2407,6 +2433,8 @@ export type ArticleMetafieldDefinitionsArgs = {
  * An article that contains content, author information, and metadata. Articles belong to a [`Blog`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Blog) and can include HTML-formatted body text, summary text, and an associated image. Merchants publish articles to share content, drive traffic, and engage customers.
  *
  * Articles can be organized with tags and published immediately or scheduled for future publication using the [`publishedAt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Article#field-Article.fields.publishedAt) timestamp. The API manages comments on articles when the blog's comment policy enables them.
+ *
+ * An article stores its search engine page title and meta description in the `title_tag` and `description_tag` metafields in the `global` namespace. Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type ArticleMetafieldsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -2422,6 +2450,8 @@ export type ArticleMetafieldsArgs = {
  * An article that contains content, author information, and metadata. Articles belong to a [`Blog`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Blog) and can include HTML-formatted body text, summary text, and an associated image. Merchants publish articles to share content, drive traffic, and engage customers.
  *
  * Articles can be organized with tags and published immediately or scheduled for future publication using the [`publishedAt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Article#field-Article.fields.publishedAt) timestamp. The API manages comments on articles when the blog's comment policy enables them.
+ *
+ * An article stores its search engine page title and meta description in the `title_tag` and `description_tag` metafields in the `global` namespace. Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type ArticleTranslationsArgs = {
 	locale: Scalars["String"]["input"];
@@ -2942,7 +2972,7 @@ export enum BankAccountType {
 	Savings = "SAVINGS",
 }
 
-/** The valid types of actions a user should be able to perform in an financial app. */
+/** The valid types of actions a user should be able to perform in a financial app. */
 export enum BankingFinanceAppAccess {
 	/** Indication that the user has blocked money movement due to MFA disabled. */
 	MoneyMovementBlockedMfa = "MONEY_MOVEMENT_BLOCKED_MFA",
@@ -3942,6 +3972,8 @@ export type CalculatedAutomaticDiscountApplication = CalculatedDiscountApplicati
 	allocationMethod: DiscountApplicationAllocationMethod;
 	/** The level at which the discount was applied. */
 	appliedTo: DiscountApplicationLevel;
+	/** The date and time when the discount application was created. For a discount that the edit adds, the date and time when the edit staged it. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The description of discount application. Indicates the reason why the discount was applied. */
 	description?: Maybe<Scalars["String"]["output"]>;
 	/** A globally-unique ID. */
@@ -3969,6 +4001,8 @@ export type CalculatedDiscountApplication = {
 	allocationMethod: DiscountApplicationAllocationMethod;
 	/** The level at which the discount was applied. */
 	appliedTo: DiscountApplicationLevel;
+	/** The date and time when the discount application was created. For a discount that the edit adds, the date and time when the edit staged it. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The description of discount application. Indicates the reason why the discount was applied. */
 	description?: Maybe<Scalars["String"]["output"]>;
 	/** A globally-unique ID. */
@@ -4010,6 +4044,8 @@ export type CalculatedDiscountCodeApplication = CalculatedDiscountApplication & 
 	appliedTo: DiscountApplicationLevel;
 	/** The string identifying the discount code that was used at the time of application. */
 	code: Scalars["String"]["output"];
+	/** The date and time when the discount application was created. For a discount that the edit adds, the date and time when the edit staged it. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The description of discount application. Indicates the reason why the discount was applied. */
 	description?: Maybe<Scalars["String"]["output"]>;
 	/** A globally-unique ID. */
@@ -4259,15 +4295,15 @@ export type CalculatedExchangeLineItem = {
 	discountedUnitPriceSet: MoneyBag;
 	/** A globally-unique ID. */
 	id?: Maybe<Scalars["ID"]["output"]>;
-	/** The original unit price of the exchange line item before discounts. */
+	/** The original unit price of the exchange line item before any price override or discount. If the price is overridden, then the order line item that's created when the exchange is processed has the overridden price as its `originalUnitPriceSet`. */
 	originalUnitPriceSet: MoneyBag;
 	/** The quantity being exchanged. */
 	quantity: Scalars["Int"]["output"];
-	/** The calculated subtotal set of the exchange line item, including discounts. */
+	/** The subtotal of the exchange line item, including discounts. */
 	subtotalSet: MoneyBag;
 	/** The total tax of the exchange line item. */
 	totalTaxSet: MoneyBag;
-	/** The variant being exchanged. */
+	/** The product variant that the exchange adds to the order. */
 	variant?: Maybe<ProductVariant>;
 };
 
@@ -4276,6 +4312,8 @@ export type CalculatedLineItem = {
 	__typename?: "CalculatedLineItem";
 	/** The discounts that have been allocated onto the line item by discount applications. */
 	calculatedDiscountAllocations: Array<CalculatedDiscountAllocation>;
+	/** The date and time when the line item was created. For a line item that the edit adds, the date and time when the edit staged it. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A list of attributes that represent custom features or special requests. */
 	customAttributes: Array<Attribute>;
 	/**
@@ -4289,13 +4327,13 @@ export type CalculatedLineItem = {
 	editableQuantity: Scalars["Int"]["output"];
 	/** The editable quantity prior to any changes made in the current edit. */
 	editableQuantityBeforeChanges: Scalars["Int"]["output"];
-	/** The total price of editable lines in shop and presentment currencies. */
+	/** The total price of the units of the line item that can be edited, after line item discounts, in shop and presentment currencies. */
 	editableSubtotalSet: MoneyBag;
 	/** Whether the calculated line item has a staged discount. */
 	hasStagedLineItemDiscount: Scalars["Boolean"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
-	/** The image object associated to the line item's variant. */
+	/** The image associated with the line item's variant. */
 	image?: Maybe<Image>;
 	/** The variant unit price in shop and presentment currencies, without any discounts applied. */
 	originalUnitPriceSet: MoneyBag;
@@ -4311,7 +4349,7 @@ export type CalculatedLineItem = {
 	stagedChanges: Array<OrderStagedChange>;
 	/** The title of the product. */
 	title: Scalars["String"]["output"];
-	/** The total price of uneditable lines in shop and presentment currencies. */
+	/** The total price of the units of the line item that can't be edited, after line item discounts, in shop and presentment currencies. */
 	uneditableSubtotalSet: MoneyBag;
 	/**
 	 * The product variant associated with this line item. The value is null for custom line items and items where
@@ -4349,6 +4387,8 @@ export type CalculatedManualDiscountApplication = CalculatedDiscountApplication 
 	allocationMethod: DiscountApplicationAllocationMethod;
 	/** The level at which the discount was applied. */
 	appliedTo: DiscountApplicationLevel;
+	/** The date and time when the discount application was created. For a discount that the edit adds, the date and time when the edit staged it. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The description of discount application. Indicates the reason why the discount was applied. */
 	description?: Maybe<Scalars["String"]["output"]>;
 	/** A globally-unique ID. */
@@ -4405,7 +4445,10 @@ export type CalculatedOrder = Node & {
 	subtotalLineItemsQuantity: Scalars["Int"]["output"];
 	/** The subtotal of the line items, in shop and presentment currencies, after all the discounts are applied.  The subtotal doesn't include shipping.  The subtotal includes taxes for taxes-included orders and excludes taxes for taxes-excluded orders. */
 	subtotalPriceSet?: Maybe<MoneyBag>;
-	/** Taxes charged for the line item. */
+	/**
+	 * The taxes charged on the order, with the current edit's staged changes applied.
+	 * The price of each tax line is the total of all the tax lines that have the same `rate` and `title`.
+	 */
 	taxLines: Array<TaxLine>;
 	/** Total price of the order less the total amount received from the customer in shop and presentment currencies. */
 	totalOutstandingSet: MoneyBag;
@@ -4596,6 +4639,8 @@ export type CalculatedScriptDiscountApplication = CalculatedDiscountApplication 
 	allocationMethod: DiscountApplicationAllocationMethod;
 	/** The level at which the discount was applied. */
 	appliedTo: DiscountApplicationLevel;
+	/** The date and time when the discount application was created. For a discount that the edit adds, the date and time when the edit staged it. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The description of discount application. Indicates the reason why the discount was applied. */
 	description?: Maybe<Scalars["String"]["output"]>;
 	/** A globally-unique ID. */
@@ -4769,6 +4814,8 @@ export type CartTransform = HasMetafields &
 		__typename?: "CartTransform";
 		/** Whether a run failure will block cart and checkout operations. */
 		blockOnFailure: Scalars["Boolean"]["output"];
+		/** The date and time when the cart transform was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The ID for the Cart Transform function. */
 		functionId: Scalars["String"]["output"];
 		/** A globally-unique ID. */
@@ -4973,6 +5020,8 @@ export enum CashActivitiesSortKeys {
 export type CashActivity = {
 	/** The amount of cash added or removed as part of the activity. */
 	cash: MoneyV2;
+	/** The date and time when the ledger entry of the activity was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The point of sale device payment session associated with the activity. */
 	paymentSession: PointOfSaleDevicePaymentSession;
 	/** The staff member who performed the activity. */
@@ -5006,6 +5055,8 @@ export type CashAdjustmentActivity = CashActivity & {
 	__typename?: "CashAdjustmentActivity";
 	/** The amount of cash added or removed as part of the activity. */
 	cash: MoneyV2;
+	/** The date and time when the ledger entry of the activity was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The gift card associated with the activity. */
 	giftCard?: Maybe<GiftCard>;
 	/** A note associated with the activity. */
@@ -5043,6 +5094,8 @@ export type CashCountActivity = CashActivity & {
 	cashDiscrepancy: MoneyV2;
 	/** The expected amount of cash in the drawer at the time of the activity. */
 	cashExpected: MoneyV2;
+	/** The date and time when the ledger entry of the activity was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A note associated with the activity. */
 	note?: Maybe<Scalars["String"]["output"]>;
 	/** The point of sale device payment session associated with the activity. */
@@ -5067,13 +5120,15 @@ export enum CashCountActivityType {
 	Opening = "OPENING",
 }
 
-/** A cash drawer for cash management. */
+/** A cash drawer for cash management. Data is returned only if the cash drawer's location has a POS Pro subscription. */
 export type CashDrawer = Node & {
 	__typename?: "CashDrawer";
 	/** The current balance in the cash drawer. */
 	balance: MoneyV2;
-	/** The activities on the cash drawer. */
+	/** The activities on the cash drawer. Activities from payment sessions at a location without a POS Pro subscription aren't returned. */
 	cashActivities: CashActivityConnection;
+	/** The date and time when the cash drawer was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A unique ID for the cash drawer. */
 	id: Scalars["ID"]["output"];
 	/** The location of the cash drawer. */
@@ -5094,7 +5149,7 @@ export type CashDrawer = Node & {
 	totalSales: MoneyV2;
 };
 
-/** A cash drawer for cash management. */
+/** A cash drawer for cash management. Data is returned only if the cash drawer's location has a POS Pro subscription. */
 export type CashDrawerCashActivitiesArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
 	before?: InputMaybe<Scalars["String"]["input"]>;
@@ -5106,12 +5161,12 @@ export type CashDrawerCashActivitiesArgs = {
 	staffMemberId?: InputMaybe<Scalars["ID"]["input"]>;
 };
 
-/** A cash drawer for cash management. */
+/** A cash drawer for cash management. Data is returned only if the cash drawer's location has a POS Pro subscription. */
 export type CashDrawerNetSalesArgs = {
 	dateRange: CashDrawerDateRangeInput;
 };
 
-/** A cash drawer for cash management. */
+/** A cash drawer for cash management. Data is returned only if the cash drawer's location has a POS Pro subscription. */
 export type CashDrawerPointOfSaleDevicesArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
 	before?: InputMaybe<Scalars["String"]["input"]>;
@@ -5119,22 +5174,22 @@ export type CashDrawerPointOfSaleDevicesArgs = {
 	last?: InputMaybe<Scalars["Int"]["input"]>;
 };
 
-/** A cash drawer for cash management. */
+/** A cash drawer for cash management. Data is returned only if the cash drawer's location has a POS Pro subscription. */
 export type CashDrawerTotalAdjustmentsArgs = {
 	dateRange: CashDrawerDateRangeInput;
 };
 
-/** A cash drawer for cash management. */
+/** A cash drawer for cash management. Data is returned only if the cash drawer's location has a POS Pro subscription. */
 export type CashDrawerTotalDiscrepanciesArgs = {
 	dateRange: CashDrawerDateRangeInput;
 };
 
-/** A cash drawer for cash management. */
+/** A cash drawer for cash management. Data is returned only if the cash drawer's location has a POS Pro subscription. */
 export type CashDrawerTotalRefundsArgs = {
 	dateRange: CashDrawerDateRangeInput;
 };
 
-/** A cash drawer for cash management. */
+/** A cash drawer for cash management. Data is returned only if the cash drawer's location has a POS Pro subscription. */
 export type CashDrawerTotalSalesArgs = {
 	dateRange: CashDrawerDateRangeInput;
 };
@@ -5153,7 +5208,7 @@ export type CashDrawerConnection = {
 /** Return type for `cashDrawerCreate` mutation. */
 export type CashDrawerCreatePayload = {
 	__typename?: "CashDrawerCreatePayload";
-	/** The created cash drawer. */
+	/** The created cash drawer. Returns `null` if the location doesn't have a POS Pro subscription, even though the cash drawer is created. */
 	cashDrawer?: Maybe<CashDrawer>;
 	/** The list of errors that occurred from executing the mutation. */
 	userErrors: Array<CashDrawerCreateUserError>;
@@ -5204,7 +5259,7 @@ export type CashDrawerEdge = {
 /** Return type for `cashDrawerFindOrCreate` mutation. */
 export type CashDrawerFindOrCreatePayload = {
 	__typename?: "CashDrawerFindOrCreatePayload";
-	/** The cash drawer. */
+	/** The cash drawer. Returns `null` if the location doesn't have a POS Pro subscription, even though the cash drawer is found or created and the device is assigned to it. */
 	cashDrawer?: Maybe<CashDrawer>;
 	/** The list of errors that occurred from executing the mutation. */
 	userErrors: Array<CashDrawerFindOrCreateUserError>;
@@ -5244,7 +5299,7 @@ export type CashDrawerUpdateInput = {
 /** Return type for `cashDrawerUpdate` mutation. */
 export type CashDrawerUpdatePayload = {
 	__typename?: "CashDrawerUpdatePayload";
-	/** The updated cash drawer. */
+	/** The updated cash drawer. Returns `null` if the cash drawer's location doesn't have a POS Pro subscription, even though the update is saved. */
 	cashDrawer?: Maybe<CashDrawer>;
 	/** The list of errors that occurred from executing the mutation. */
 	userErrors: Array<CashDrawerUpdateUserError>;
@@ -5280,6 +5335,8 @@ export type CashManagementCustomReasonCode = Node & {
 	__typename?: "CashManagementCustomReasonCode";
 	/** The code for the custom reason code. */
 	code: Scalars["String"]["output"];
+	/** The date and time when the reason code was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 };
@@ -5289,6 +5346,8 @@ export type CashManagementDefaultReasonCode = Node & {
 	__typename?: "CashManagementDefaultReasonCode";
 	/** The code for the default reason code. */
 	code: CashManagementDefaultReasonCodeEnum;
+	/** The date and time when the reason code was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 };
@@ -5425,6 +5484,8 @@ export type CashManagementSystemReasonCode = Node & {
 	__typename?: "CashManagementSystemReasonCode";
 	/** The code for the system reason code. */
 	code: CashManagementSystemReasonCodeEnum;
+	/** The date and time when the reason code was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 };
@@ -5457,11 +5518,13 @@ export type CashRoundingAdjustment = {
 	refundSet: MoneyBag;
 };
 
-/** Tracks an adjustment to the cash in a cash tracking session for a point of sale device over the course of a shift. */
+/** Tracks an adjustment to the cash in a cash tracking session for a point of sale device over the course of a shift. Data is returned only if the session's location has a POS Pro subscription. */
 export type CashTrackingAdjustment = Node & {
 	__typename?: "CashTrackingAdjustment";
 	/** The amount of cash being added or removed. */
 	cash: MoneyV2;
+	/** The date and time when the cash tracking adjustment was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The note entered when the adjustment was made. */
@@ -5492,7 +5555,7 @@ export type CashTrackingAdjustmentEdge = {
 	node: CashTrackingAdjustment;
 };
 
-/** Tracks the balance in a cash drawer for a point of sale device over the course of a shift. */
+/** Tracks the balance in a cash drawer for a point of sale device over the course of a shift. Data is returned only if the session's location has a POS Pro subscription. */
 export type CashTrackingSession = Node & {
 	__typename?: "CashTrackingSession";
 	/** The adjustments made to the cash drawer during this session. */
@@ -5509,6 +5572,8 @@ export type CashTrackingSession = Node & {
 	closingStaffMember?: Maybe<StaffMember>;
 	/** When the session was closed. */
 	closingTime?: Maybe<Scalars["DateTime"]["output"]>;
+	/** The date and time when the cash tracking session was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The expected balance at the end of the session or the expected current balance for sessions that are still open. */
 	expectedBalance: MoneyV2;
 	/** The amount that was expected to be in the cash drawer at the end of the session, calculated after the session was closed. */
@@ -5541,7 +5606,7 @@ export type CashTrackingSession = Node & {
 	totalDiscrepancy?: Maybe<MoneyV2>;
 };
 
-/** Tracks the balance in a cash drawer for a point of sale device over the course of a shift. */
+/** Tracks the balance in a cash drawer for a point of sale device over the course of a shift. Data is returned only if the session's location has a POS Pro subscription. */
 export type CashTrackingSessionAdjustmentsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
 	before?: InputMaybe<Scalars["String"]["input"]>;
@@ -5551,7 +5616,7 @@ export type CashTrackingSessionAdjustmentsArgs = {
 	sortKey?: InputMaybe<AdjustmentsSortKeys>;
 };
 
-/** Tracks the balance in a cash drawer for a point of sale device over the course of a shift. */
+/** Tracks the balance in a cash drawer for a point of sale device over the course of a shift. Data is returned only if the session's location has a POS Pro subscription. */
 export type CashTrackingSessionCashTransactionsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
 	before?: InputMaybe<Scalars["String"]["input"]>;
@@ -5617,6 +5682,8 @@ export type CashTransactionActivity = CashActivity & {
 	__typename?: "CashTransactionActivity";
 	/** The amount of cash added or removed as part of the activity. */
 	cash: MoneyV2;
+	/** The date and time when the ledger entry of the activity was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The order transaction associated with the activity. */
 	orderTransaction: OrderTransaction;
 	/** The point of sale device payment session associated with the activity. */
@@ -5646,6 +5713,8 @@ export enum CashTransactionActivityType {
  * Catalogs can optionally include a publication to control product visibility and a price list to customize pricing. When a publication isn't associated with a catalog, product availability is determined by the sales channel.
  */
 export type Catalog = {
+	/** The date and time when the catalog was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** Most recent catalog operations. */
@@ -5927,6 +5996,8 @@ export type Channel = Node & {
 	collectionPublicationsV3: ResourcePublicationConnection;
 	/** The list of collections published to the channel. */
 	collections: CollectionConnection;
+	/** The date and time when the channel was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A unique, human-readable identifier for the channel within the shop. Set during [`channelCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/channelCreate) or auto-generated from the specification handle and account ID. Use with [`channelByHandle`](https://shopify.dev/docs/api/admin-graphql/latest/queries/channelByHandle) for lookups. */
 	handle: Scalars["String"]["output"];
 	/** Whether the collection is available to the channel. */
@@ -7827,6 +7898,8 @@ export enum CheckoutAndAccountsConfigurationBrandingShadow {
 	Large_100 = "LARGE_100",
 	/** The Large 200 shadow. */
 	Large_200 = "LARGE_200",
+	/** The None shadow. */
+	None = "NONE",
 	/** The Small 100 shadow. */
 	Small_100 = "SMALL_100",
 	/** The Small 200 shadow. */
@@ -8170,7 +8243,7 @@ export enum CheckoutAndAccountsConfigurationBrandingTypographyKerning {
 
 /** Possible values for the typography letter case. */
 export enum CheckoutAndAccountsConfigurationBrandingTypographyLetterCase {
-	/** All letters are is lower case. */
+	/** All letters are lower case. */
 	Lower = "LOWER",
 	/** No letter casing applied. */
 	None = "NONE",
@@ -9679,6 +9752,8 @@ export enum CheckoutBrandingShadow {
 	Large_100 = "LARGE_100",
 	/** The Large 200 shadow. */
 	Large_200 = "LARGE_200",
+	/** The None shadow. */
+	None = "NONE",
 	/** The Small 100 shadow. */
 	Small_100 = "SMALL_100",
 	/** The Small 200 shadow. */
@@ -9829,7 +9904,7 @@ export enum CheckoutBrandingTypographyKerning {
 
 /** Possible values for the typography letter case. */
 export enum CheckoutBrandingTypographyLetterCase {
-	/** All letters are is lower case. */
+	/** All letters are lower case. */
 	Lower = "LOWER",
 	/** No letter casing applied. */
 	None = "NONE",
@@ -10093,6 +10168,8 @@ export type Collection = HasEvents &
 		 * If the title is changed, the handle doesn't automatically change.
 		 *
 		 * The handle can be used in themes by the Liquid templating language to refer to the collection, but using the ID is preferred because it never changes.
+		 *
+		 * The handle forms the path of the collection's online store URL, `/collections/{handle}`. The GraphQL Admin API doesn't return this URL. To build the full URL, append this path to the `url` field on the `Shop` object, or query `onlineStoreUrl` on the `Collection` object in the Storefront API.
 		 */
 		handle: Scalars["String"]["output"];
 		/** Whether the collection includes the specified product. */
@@ -10923,6 +11000,8 @@ export type CollectionConditionsSource = CollectionSource &
 		__typename?: "CollectionConditionsSource";
 		/** The app that created this source, if applicable. In the case of shareable sources, this app manages this source's conditions and selections exclusively. */
 		app?: Maybe<App>;
+		/** The date and time when the source was created. For a storefront slot source, the date and time when its storefront slot was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** An optional description of the source. */
 		description?: Maybe<Scalars["String"]["output"]>;
 		/** The rules and selections for excluding products from the collection. */
@@ -10994,6 +11073,8 @@ export type CollectionConditionsSourceEdge = {
 
 /** The set of valid sort keys for the CollectionConditionsSource query. */
 export enum CollectionConditionsSourceSortKeys {
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `id` value. */
 	Id = "ID",
 	/** Sort by the `title` value. */
@@ -11246,6 +11327,8 @@ export type CollectionEdge = {
 /** Represents a product that has been manually selected for exclusion from a collection. */
 export type CollectionExclusionProductSelection = {
 	__typename?: "CollectionExclusionProductSelection";
+	/** The date and time when the product was manually excluded from the collection. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The product that's manually excluded from the collection. */
 	product: Product;
 };
@@ -11471,7 +11554,7 @@ export type CollectionReorderProductsPayload = {
 	userErrors: Array<CollectionReorderProductsUserError>;
 };
 
-/** Errors related to order customer removal. */
+/** An error that happens when `collectionReorderProducts` can't reorder the products of a collection. */
 export type CollectionReorderProductsUserError = DisplayableError & {
 	__typename?: "CollectionReorderProductsUserError";
 	/** The error code. */
@@ -11689,6 +11772,8 @@ export type CollectionShareableSourceInput = {
 
 /** The set of valid sort keys for the Collection query. */
 export enum CollectionSortKeys {
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `id` value. */
 	Id = "ID",
 	/**
@@ -11728,6 +11813,8 @@ export enum CollectionSortOrder {
 export type CollectionSource = {
 	/** The app that created this source, if applicable. In the case of shareable sources, this app manages this source's conditions and selections exclusively. */
 	app?: Maybe<App>;
+	/** The date and time when the source was created. For a storefront slot source, the date and time when its storefront slot was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** An optional description of the source. */
 	description?: Maybe<Scalars["String"]["output"]>;
 	/** The unique identifier for this source. */
@@ -13073,6 +13160,8 @@ export type CollectionSubCollectionsSource = CollectionSource &
 		app?: Maybe<App>;
 		/** The referenced sub-collections that supply products to this source. */
 		collections: Array<Collection>;
+		/** The date and time when the source was created. For a storefront slot source, the date and time when its storefront slot was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** An optional description of the source. */
 		description?: Maybe<Scalars["String"]["output"]>;
 		/** The unique identifier for this source. */
@@ -13323,6 +13412,8 @@ export type CombinedListingCombinedListingChildrenArgs = {
 /** A child of a combined listing. */
 export type CombinedListingChild = {
 	__typename?: "CombinedListingChild";
+	/** The date and time when the product was added to the combined listing. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The parent variant. */
 	parentVariant: ProductVariant;
 	/** The child product. */
@@ -13371,6 +13462,8 @@ export type CombinedListingUpdateUserError = DisplayableError & {
 
 /** Possible error codes that can be returned by `CombinedListingUpdateUserError`. */
 export enum CombinedListingUpdateUserErrorCode {
+	/** A bundle product cannot be added as a combined listing child. */
+	BundleProductCannotBeChild = "BUNDLE_PRODUCT_CANNOT_BE_CHILD",
 	/** Unable to add duplicated products. */
 	CannotHaveDuplicatedProducts = "CANNOT_HAVE_DUPLICATED_PRODUCTS",
 	/** Unable to add a product that is a parent. */
@@ -13586,6 +13679,8 @@ export type CommentEdge = {
  * A comment that staff members add to the timeline of [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order), [`DraftOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder), [`Customer`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer), [`InventoryTransfer`](https://shopify.dev/docs/api/admin-graphql/latest/objects/InventoryTransfer), [`Company`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Company), [`CompanyLocation`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CompanyLocation), or [`PriceRule`](https://shopify.dev/docs/api/admin-graphql/latest/objects/PriceRule) objects. Staff use comments to document internal notes, communicate with team members, and track important information about these types.
  *
  * The comment includes information like the [`StaffMember`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StaffMember) who authored it, when it was created, and whether it's editable or deletable. Comments can have file attachments and reference related objects like [`Product`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product) or [`ProductVariant`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant) objects through embeds.
+ *
+ * Apps can read comment events through the `events` connection of the object that the comment belongs to. Apps can't create, edit, or delete comment events through the GraphQL Admin API.
  */
 export type CommentEvent = Event &
 	Node & {
@@ -14225,6 +14320,8 @@ export type CompanyContactRevokeRolesPayload = {
 /** The role for a [company contact](https://shopify.dev/api/admin-graphql/latest/objects/companycontact). */
 export type CompanyContactRole = Node & {
 	__typename?: "CompanyContactRole";
+	/** The date and time when the company contact role was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The name of a role. For example, `admin` or `buyer`. */
@@ -14742,6 +14839,8 @@ export type CompanyLocationCatalog = Catalog &
 		companyLocations: CompanyLocationConnection;
 		/** The number of company locations associated with the catalog. */
 		companyLocationsCount?: Maybe<Count>;
+		/** The date and time when the catalog was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A globally-unique ID. */
 		id: Scalars["ID"]["output"];
 		/** Most recent catalog operations. */
@@ -14916,6 +15015,8 @@ export type CompanyLocationStaffMemberAssignment = Node & {
 	__typename?: "CompanyLocationStaffMemberAssignment";
 	/** The company location the staff member is assigned to. */
 	companyLocation: CompanyLocation;
+	/** The date and time when the staff member assignment was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** Represents the data of a staff member who's assigned to a company location. */
@@ -16160,6 +16261,8 @@ export type CurrencyFormats = {
 /** A setting for a presentment currency. */
 export type CurrencySetting = {
 	__typename?: "CurrencySetting";
+	/** The date and time when the currency setting was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The currency's ISO code. */
 	currencyCode: CurrencyCode;
 	/** The full name of the currency. */
@@ -16253,6 +16356,7 @@ export type Customer = CommentEventSubject &
 		/**
 		 * The full name of the customer, based on the values for first_name and last_name. If the first_name and
 		 * last_name are not available, then this falls back to the customer's email address, and if that is not available, the customer's phone number.
+		 * An app that isn't approved to read the customer's email address or phone number gets the customer's ID instead of that fallback.
 		 */
 		displayName: Scalars["String"]["output"];
 		/**
@@ -16345,7 +16449,8 @@ export type Customer = CommentEventSubject &
 		/**
 		 * The state of the customer's account with the shop.
 		 *
-		 * Please note that this only meaningful when Classic Customer Accounts is active.
+		 * With legacy customer accounts, the state follows the account invite and activation. With customer
+		 * accounts, signing in changes the state to `ENABLED`.
 		 */
 		state: CustomerState;
 		/** The statistics for a given customer. */
@@ -16556,6 +16661,8 @@ export type CustomerAccountAppExtensionPage = CustomerAccountPage &
 		__typename?: "CustomerAccountAppExtensionPage";
 		/** The UUID of the app extension. */
 		appExtensionUuid?: Maybe<Scalars["String"]["output"]>;
+		/** The date and time when the customer account page was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A default [cursor](https://shopify.dev/api/usage/pagination-graphql) that returns the single next record, sorted ascending by ID. */
 		defaultCursor: Scalars["String"]["output"];
 		/** A unique, human-friendly string for the customer account page. */
@@ -16571,6 +16678,8 @@ export type CustomerAccountNativePage = CustomerAccountPage &
 	Navigable &
 	Node & {
 		__typename?: "CustomerAccountNativePage";
+		/** The date and time when the customer account page was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A default [cursor](https://shopify.dev/api/usage/pagination-graphql) that returns the single next record, sorted ascending by ID. */
 		defaultCursor: Scalars["String"]["output"];
 		/** A unique, human-friendly string for the customer account page. */
@@ -16597,6 +16706,8 @@ export enum CustomerAccountNativePagePageType {
 
 /** A customer account page. */
 export type CustomerAccountPage = {
+	/** The date and time when the customer account page was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A default [cursor](https://shopify.dev/api/usage/pagination-graphql) that returns the single next record, sorted ascending by ID. */
 	defaultCursor: Scalars["String"]["output"];
 	/** A unique, human-friendly string for the customer account page. */
@@ -17192,7 +17303,7 @@ export enum CustomerMarketingConsentState {
 export enum CustomerMarketingOptInLevel {
 	/**
 	 * After providing their information, the customer receives a confirmation and is required to
-	 * perform a intermediate step before receiving marketing information.
+	 * perform an intermediate step before receiving marketing information.
 	 */
 	ConfirmedOptIn = "CONFIRMED_OPT_IN",
 	/**
@@ -17343,7 +17454,7 @@ export type CustomerMergePreviewDefaultFields = {
 	discountNodeCount: Scalars["UnsignedInt64"]["output"];
 	/** The merged customer-specific discounts resulting from a customer merge. */
 	discountNodes: DiscountNodeConnection;
-	/** The full name of the customer, based on the values for `first_name` and `last_name`. If `first_name` and `last_name` aren't available, then this field falls back to the customer's email address. If the customer's email isn't available, then this field falls back to the customer's phone number. */
+	/** The full name of the customer, based on the values for `first_name` and `last_name`. If `first_name` and `last_name` aren't available, then this field falls back to the customer's email address. If the customer's email isn't available, then this field falls back to the customer's phone number. An app that isn't approved to read the customer's email address or phone number gets the ID of the customer that the merge keeps instead of that fallback. */
 	displayName: Scalars["String"]["output"];
 	/** The total number of merged draft orders. */
 	draftOrderCount: Scalars["UnsignedInt64"]["output"];
@@ -17538,6 +17649,8 @@ export type CustomerPaymentInstrumentBillingAddress = {
  */
 export type CustomerPaymentMethod = Node & {
 	__typename?: "CustomerPaymentMethod";
+	/** The date and time when the customer payment method was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The customer to whom the payment method belongs. */
 	customer?: Maybe<Customer>;
 	/** The ID of this payment method. */
@@ -17874,9 +17987,9 @@ export type CustomerPaypalBillingAgreement = {
 	billingAddress?: Maybe<CustomerPaymentInstrumentBillingAddress>;
 	/** Whether the PayPal billing agreement is inactive. */
 	inactive: Scalars["Boolean"]["output"];
-	/** Whether the payment method can be revoked.The payment method can be revoked if there are no active subscription contracts. */
+	/** Whether the payment method can be revoked. The payment method can be revoked if there are no active subscription contracts. */
 	isRevocable: Scalars["Boolean"]["output"];
-	/** The customers's PayPal account email address. */
+	/** The customer's PayPal account email address. */
 	paypalAccountEmail?: Maybe<Scalars["String"]["output"]>;
 };
 
@@ -18042,13 +18155,15 @@ export type CustomerSegmentMember = HasMetafields & {
 	__typename?: "CustomerSegmentMember";
 	/** The total amount of money that the member has spent on orders. */
 	amountSpent?: Maybe<MoneyV2>;
+	/** The date and time when the member's customer record was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The member's default address. */
 	defaultAddress?: Maybe<MailingAddress>;
 	/** The member's default email address. */
 	defaultEmailAddress?: Maybe<CustomerEmailAddress>;
 	/** The member's default phone number. */
 	defaultPhoneNumber?: Maybe<CustomerPhoneNumber>;
-	/** The full name of the member, which is based on the values of the `first_name` and `last_name` fields. If the member's first name and last name aren't available, then the customer's email address is used. If the customer's email address isn't available, then the customer's phone number is used. */
+	/** The full name of the member, which is based on the values of the `first_name` and `last_name` fields. If the member's first name and last name aren't available, then the customer's email address is used. If the customer's email address isn't available, then the customer's phone number is used. An app that isn't approved to read the customer's email address or phone number gets the member's ID instead of that fallback. */
 	displayName: Scalars["String"]["output"];
 	/** The member's first name. */
 	firstName?: Maybe<Scalars["String"]["output"]>;
@@ -18441,7 +18556,7 @@ export enum CustomerState {
 	Declined = "DECLINED",
 	/** The customer doesn't have an active account. Customer accounts can be disabled from the Shopify admin at any time. */
 	Disabled = "DISABLED",
-	/** The customer has created an account. */
+	/** The customer has created a legacy customer account, or has signed in to the shop's customer accounts. */
 	Enabled = "ENABLED",
 	/** The customer has received an email invite to create an account. */
 	Invited = "INVITED",
@@ -18482,6 +18597,8 @@ export type CustomerUpdatePayload = {
 export type CustomerVisit = CustomerMoment &
 	Node & {
 		__typename?: "CustomerVisit";
+		/** The date and time when the customer visit was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A globally-unique ID. */
 		id: Scalars["ID"]["output"];
 		/** URL of the first page the customer landed on for the session. */
@@ -18746,6 +18863,8 @@ export type DelegateAccessTokenInput = {
  */
 export type DeletionEvent = {
 	__typename?: "DeletionEvent";
+	/** The date and time when the deletion event was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The date and time when the deletion event for the related resource was generated. */
 	occurredAt: Scalars["DateTime"]["output"];
 	/** The ID of the resource that was deleted. */
@@ -18811,9 +18930,15 @@ export type DeliveryBrandedPromise = {
  *
  * Carrier-calculated options fetch real-time rates from carriers(e.g., UPS, FedEx) at checkout
  * instead of using merchant-defined fixed prices.
+ *
+ * A carrier-calculated option doesn't have a `name` field. At checkout, buyers see the name of
+ * each rate that the carrier service returns. To identify the carrier service, read
+ * `carrierService` on each of the option's `rateGroups`.
  */
 export type DeliveryCarrierCalculatedOptionDefinition = DeliveryOptionDefinition & {
 	__typename?: "DeliveryCarrierCalculatedOptionDefinition";
+	/** The date and time when the shipping option was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The currency used for all money values in this shipping option. */
 	currency: CurrencyCode;
 	/** Optional description shown to buyers. */
@@ -18837,6 +18962,10 @@ export type DeliveryCarrierCalculatedOptionDefinition = DeliveryOptionDefinition
  *
  * Carrier-calculated options fetch real-time rates from carriers(e.g., UPS, FedEx) at checkout
  * instead of using merchant-defined fixed prices.
+ *
+ * A carrier-calculated option doesn't have a `name` field. At checkout, buyers see the name of
+ * each rate that the carrier service returns. To identify the carrier service, read
+ * `carrierService` on each of the option's `rateGroups`.
  */
 export type DeliveryCarrierCalculatedOptionDefinitionIncludedCollectionsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -18851,6 +18980,10 @@ export type DeliveryCarrierCalculatedOptionDefinitionIncludedCollectionsArgs = {
  *
  * Carrier-calculated options fetch real-time rates from carriers(e.g., UPS, FedEx) at checkout
  * instead of using merchant-defined fixed prices.
+ *
+ * A carrier-calculated option doesn't have a `name` field. At checkout, buyers see the name of
+ * each rate that the carrier service returns. To identify the carrier service, read
+ * `carrierService` on each of the option's `rateGroups`.
  */
 export type DeliveryCarrierCalculatedOptionDefinitionIncludedLocationsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -18865,6 +18998,10 @@ export type DeliveryCarrierCalculatedOptionDefinitionIncludedLocationsArgs = {
  *
  * Carrier-calculated options fetch real-time rates from carriers(e.g., UPS, FedEx) at checkout
  * instead of using merchant-defined fixed prices.
+ *
+ * A carrier-calculated option doesn't have a `name` field. At checkout, buyers see the name of
+ * each rate that the carrier service returns. To identify the carrier service, read
+ * `carrierService` on each of the option's `rateGroups`.
  */
 export type DeliveryCarrierCalculatedOptionDefinitionRateGroupsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -18928,6 +19065,8 @@ export type DeliveryCarrierCalculatedRateGroup = DeliveryOptionDefinitionRateGro
 	carrierService: DeliveryCarrierService;
 	/** Conditions that limit this rate group to specific collections or origin locations. */
 	conditions: DeliveryRateGroupConditions;
+	/** The date and time when the rate group was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally unique ID. */
 	id: Scalars["ID"]["output"];
 	/**
@@ -19104,9 +19243,9 @@ export type DeliveryCarrierCalculatedRateGroupUpdateInput = {
  *     "currency": "USD",
  *     "locale": "en",
  *     "order_totals": {
- *       "subtotal_price": "1999",
- *       "total_price": "2199",
- *       "discount_amount": "150"
+ *       "subtotal_price": 1999,
+ *       "total_price": 1849,
+ *       "discount_amount": 150
  *     },
  *     "customer": {
  *       "id": 207119551,
@@ -19166,6 +19305,20 @@ export type DeliveryCarrierCalculatedRateGroupUpdateInput = {
  * * `country`
  *
  * Other values remain as `null` and are not sent to the callback URL.
+ *
+ * ### Order totals
+ *
+ * When Shopify has the cart's totals, the request includes an `order_totals` object. Each amount is an integer in the smallest unit of the shop's currency (for example, cents), so `1999` is 19.99.
+ *
+ * The totals cover the cart's merchandise, not the `items` in this request, so don't expect them to add up to the `items` prices. They can include items that aren't listed in `items`, such as items that don't require shipping, or items in another rate request when Shopify splits the cart by origin location or shipping profile. At checkout, none of the amounts include shipping, and the fields mean the following:
+ *
+ * | Field             | Description                                                                                                                                                                                    |
+ * | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+ * | `subtotal_price`  | The total price of the cart's merchandise, before discounts. Gift cards aren't included. When a checkout splits items between shipping and pickup, the pickup items aren't counted.            |
+ * | `discount_amount` | The total of the discounts applied to the cart's merchandise, or `0` when no discounts apply. In a checkout split between shipping and pickup, this can include discounts on the pickup items. |
+ * | `total_price`     | `subtotal_price` minus `discount_amount`, but never less than `0`.                                                                                                                             |
+ *
+ * Shopify calculates these totals differently when an existing order is edited. For example, `subtotal_price` can then include shipping and taxes.
  *
  * ### Response fields
  *
@@ -19309,9 +19462,9 @@ export type DeliveryCarrierService = Node & {
  *     "currency": "USD",
  *     "locale": "en",
  *     "order_totals": {
- *       "subtotal_price": "1999",
- *       "total_price": "2199",
- *       "discount_amount": "150"
+ *       "subtotal_price": 1999,
+ *       "total_price": 1849,
+ *       "discount_amount": 150
  *     },
  *     "customer": {
  *       "id": 207119551,
@@ -19371,6 +19524,20 @@ export type DeliveryCarrierService = Node & {
  * * `country`
  *
  * Other values remain as `null` and are not sent to the callback URL.
+ *
+ * ### Order totals
+ *
+ * When Shopify has the cart's totals, the request includes an `order_totals` object. Each amount is an integer in the smallest unit of the shop's currency (for example, cents), so `1999` is 19.99.
+ *
+ * The totals cover the cart's merchandise, not the `items` in this request, so don't expect them to add up to the `items` prices. They can include items that aren't listed in `items`, such as items that don't require shipping, or items in another rate request when Shopify splits the cart by origin location or shipping profile. At checkout, none of the amounts include shipping, and the fields mean the following:
+ *
+ * | Field             | Description                                                                                                                                                                                    |
+ * | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+ * | `subtotal_price`  | The total price of the cart's merchandise, before discounts. Gift cards aren't included. When a checkout splits items between shipping and pickup, the pickup items aren't counted.            |
+ * | `discount_amount` | The total of the discounts applied to the cart's merchandise, or `0` when no discounts apply. In a checkout split between shipping and pickup, this can include discounts on the pickup items. |
+ * | `total_price`     | `subtotal_price` minus `discount_amount`, but never less than `0`.                                                                                                                             |
+ *
+ * Shopify calculates these totals differently when an existing order is edited. For example, `subtotal_price` can then include shipping and taxes.
  *
  * ### Response fields
  *
@@ -19584,6 +19751,8 @@ export type DeliveryCustomization = HasMetafieldDefinitions &
 	HasMetafields &
 	Node & {
 		__typename?: "DeliveryCustomization";
+		/** The date and time when the delivery customization was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The enabled status of the delivery customization. */
 		enabled: Scalars["Boolean"]["output"];
 		/** The error history on the most recent version of the delivery customization. */
@@ -19765,6 +19934,8 @@ export type DeliveryCustomizationUpdatePayload = {
  */
 export type DeliveryFlatRate = DeliveryRate & {
 	__typename?: "DeliveryFlatRate";
+	/** The date and time when the rate was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The fixed price charged for this rate. */
@@ -19794,6 +19965,8 @@ export type DeliveryFlatRateGroup = DeliveryOptionDefinitionRateGroup & {
 	__typename?: "DeliveryFlatRateGroup";
 	/** Conditions that limit this rate group to specific collections or origin locations. */
 	conditions: DeliveryRateGroupConditions;
+	/** The date and time when the rate group was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The fixed-price rate and optional transit time. */
@@ -19845,6 +20018,8 @@ export type DeliveryFlatRateGroupUpdateInput = {
  */
 export type DeliveryFlatRateOptionDefinition = DeliveryOptionDefinition & {
 	__typename?: "DeliveryFlatRateOptionDefinition";
+	/** The date and time when the shipping option was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The currency used for all money values in this shipping option. */
 	currency: CurrencyCode;
 	/** Optional description shown to buyers. */
@@ -19988,6 +20163,8 @@ export enum DeliveryLocalPickupTime {
  */
 export type DeliveryLocationGroup = Node & {
 	__typename?: "DeliveryLocationGroup";
+	/** The date and time when the location group was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** A list of all locations that are part of this location group. */
@@ -20144,6 +20321,8 @@ export type DeliveryMethodDefinition = Node & {
 	__typename?: "DeliveryMethodDefinition";
 	/** Whether this method definition is active. */
 	active: Scalars["Boolean"]["output"];
+	/** The date and time when the method definition was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The description of the method definition. Only available on shipping rates that are custom. */
 	description?: Maybe<Scalars["String"]["output"]>;
 	/** A globally-unique ID. */
@@ -20233,6 +20412,8 @@ export enum DeliveryMethodType {
 
 /** A shipping option shown to buyers at checkout. Implemented by concrete option types. */
 export type DeliveryOptionDefinition = {
+	/** The date and time when the shipping option was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The currency used for all money values in this shipping option. */
 	currency: CurrencyCode;
 	/** Optional description shown to buyers. */
@@ -20303,6 +20484,8 @@ export type DeliveryOptionDefinitionEdge = {
 export type DeliveryOptionDefinitionRateGroup = {
 	/** Conditions that scope this rate group to specific collections or origin locations. */
 	conditions: DeliveryRateGroupConditions;
+	/** The date and time when the rate group was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 };
@@ -20329,6 +20512,8 @@ export type DeliveryParticipant = Node & {
 	adaptToNewServicesFlag: Scalars["Boolean"]["output"];
 	/** The carrier used for this participant. */
 	carrierService: DeliveryCarrierService;
+	/** The date and time when the participant was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The merchant-defined fixed fee for this participant. */
 	fixedFee?: Maybe<MoneyV2>;
 	/** A globally-unique ID. */
@@ -20394,6 +20579,8 @@ export type DeliveryProductVariantsCount = {
  *
  * Profiles can associate with [`SellingPlanGroup`](https://shopify.dev/docs/api/admin-graphql/latest/objects/SellingPlanGroup) objects to provide custom shipping rules for subscriptions, such as free shipping or restricted delivery zones. The default profile applies to all products that aren't assigned to other profiles.
  *
+ * **Shops that use market-driven shipping:** If the shop uses market-driven shipping (check it with `shop { features { marketDrivenShipping } }`, see [`ShopFeatures.marketDrivenShipping`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopFeatures)), checkout combines the shipping rates and options from the shop's market configuration and app-owned delivery profiles. Zones and rates from merchant-managed delivery profiles are ignored. In practice, merchant-managed profiles are the profiles that the [`merchantOwnedOnly`](https://shopify.dev/docs/api/admin-graphql/latest/queries/deliveryProfiles#arguments-merchantOwnedOnly) filter returns. Shipping options from merchant-managed delivery profiles are still saved on a shop, but these rates may differ from what buyers pay and should not be relied on. Read the current shipping configuration from the [`Market`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Market) object's `delivery.shipping` field instead. The `marketDrivenShipping` check and the `Market.delivery` field require API version 2026-07 or later.
+ *
  * Learn more about [building delivery profiles](https://shopify.dev/apps/build/purchase-options/deferred/delivery-and-deferment/build-delivery-profiles).
  */
 export type DeliveryProfile = Node & {
@@ -20423,7 +20610,7 @@ export type DeliveryProfile = Node & {
 	productVariantsCountV2: DeliveryProductVariantsCount;
 	/** The products and variants associated with this profile. */
 	profileItems: DeliveryProfileItemConnection;
-	/** The location groups and associated zones using this profile. */
+	/** The location groups and associated zones using this profile. If the shop uses market-driven shipping and this is a merchant-managed profile, these zones and rates don't affect checkout and can differ from what buyers pay. */
 	profileLocationGroups: Array<DeliveryProfileLocationGroup>;
 	/** Selling plan groups associated with the specified delivery profile. */
 	sellingPlanGroups: SellingPlanGroupConnection;
@@ -20442,6 +20629,8 @@ export type DeliveryProfile = Node & {
  *
  * Profiles can associate with [`SellingPlanGroup`](https://shopify.dev/docs/api/admin-graphql/latest/objects/SellingPlanGroup) objects to provide custom shipping rules for subscriptions, such as free shipping or restricted delivery zones. The default profile applies to all products that aren't assigned to other profiles.
  *
+ * **Shops that use market-driven shipping:** If the shop uses market-driven shipping (check it with `shop { features { marketDrivenShipping } }`, see [`ShopFeatures.marketDrivenShipping`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopFeatures)), checkout combines the shipping rates and options from the shop's market configuration and app-owned delivery profiles. Zones and rates from merchant-managed delivery profiles are ignored. In practice, merchant-managed profiles are the profiles that the [`merchantOwnedOnly`](https://shopify.dev/docs/api/admin-graphql/latest/queries/deliveryProfiles#arguments-merchantOwnedOnly) filter returns. Shipping options from merchant-managed delivery profiles are still saved on a shop, but these rates may differ from what buyers pay and should not be relied on. Read the current shipping configuration from the [`Market`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Market) object's `delivery.shipping` field instead. The `marketDrivenShipping` check and the `Market.delivery` field require API version 2026-07 or later.
+ *
  * Learn more about [building delivery profiles](https://shopify.dev/apps/build/purchase-options/deferred/delivery-and-deferment/build-delivery-profiles).
  */
 export type DeliveryProfileProfileItemsArgs = {
@@ -20457,6 +20646,8 @@ export type DeliveryProfileProfileItemsArgs = {
  *
  * Profiles can associate with [`SellingPlanGroup`](https://shopify.dev/docs/api/admin-graphql/latest/objects/SellingPlanGroup) objects to provide custom shipping rules for subscriptions, such as free shipping or restricted delivery zones. The default profile applies to all products that aren't assigned to other profiles.
  *
+ * **Shops that use market-driven shipping:** If the shop uses market-driven shipping (check it with `shop { features { marketDrivenShipping } }`, see [`ShopFeatures.marketDrivenShipping`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopFeatures)), checkout combines the shipping rates and options from the shop's market configuration and app-owned delivery profiles. Zones and rates from merchant-managed delivery profiles are ignored. In practice, merchant-managed profiles are the profiles that the [`merchantOwnedOnly`](https://shopify.dev/docs/api/admin-graphql/latest/queries/deliveryProfiles#arguments-merchantOwnedOnly) filter returns. Shipping options from merchant-managed delivery profiles are still saved on a shop, but these rates may differ from what buyers pay and should not be relied on. Read the current shipping configuration from the [`Market`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Market) object's `delivery.shipping` field instead. The `marketDrivenShipping` check and the `Market.delivery` field require API version 2026-07 or later.
+ *
  * Learn more about [building delivery profiles](https://shopify.dev/apps/build/purchase-options/deferred/delivery-and-deferment/build-delivery-profiles).
  */
 export type DeliveryProfileProfileLocationGroupsArgs = {
@@ -20467,6 +20658,8 @@ export type DeliveryProfileProfileLocationGroupsArgs = {
  * A shipping profile that defines shipping rates for specific [`Product`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product) objects and [`ProductVariant`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant) objects. Delivery profiles determine which products can ship from which [`Location`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Location) objects to which zones, and at what rates.
  *
  * Profiles can associate with [`SellingPlanGroup`](https://shopify.dev/docs/api/admin-graphql/latest/objects/SellingPlanGroup) objects to provide custom shipping rules for subscriptions, such as free shipping or restricted delivery zones. The default profile applies to all products that aren't assigned to other profiles.
+ *
+ * **Shops that use market-driven shipping:** If the shop uses market-driven shipping (check it with `shop { features { marketDrivenShipping } }`, see [`ShopFeatures.marketDrivenShipping`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopFeatures)), checkout combines the shipping rates and options from the shop's market configuration and app-owned delivery profiles. Zones and rates from merchant-managed delivery profiles are ignored. In practice, merchant-managed profiles are the profiles that the [`merchantOwnedOnly`](https://shopify.dev/docs/api/admin-graphql/latest/queries/deliveryProfiles#arguments-merchantOwnedOnly) filter returns. Shipping options from merchant-managed delivery profiles are still saved on a shop, but these rates may differ from what buyers pay and should not be relied on. Read the current shipping configuration from the [`Market`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Market) object's `delivery.shipping` field instead. The `marketDrivenShipping` check and the `Market.delivery` field require API version 2026-07 or later.
  *
  * Learn more about [building delivery profiles](https://shopify.dev/apps/build/purchase-options/deferred/delivery-and-deferment/build-delivery-profiles).
  */
@@ -20482,6 +20675,8 @@ export type DeliveryProfileSellingPlanGroupsArgs = {
  * A shipping profile that defines shipping rates for specific [`Product`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product) objects and [`ProductVariant`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant) objects. Delivery profiles determine which products can ship from which [`Location`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Location) objects to which zones, and at what rates.
  *
  * Profiles can associate with [`SellingPlanGroup`](https://shopify.dev/docs/api/admin-graphql/latest/objects/SellingPlanGroup) objects to provide custom shipping rules for subscriptions, such as free shipping or restricted delivery zones. The default profile applies to all products that aren't assigned to other profiles.
+ *
+ * **Shops that use market-driven shipping:** If the shop uses market-driven shipping (check it with `shop { features { marketDrivenShipping } }`, see [`ShopFeatures.marketDrivenShipping`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopFeatures)), checkout combines the shipping rates and options from the shop's market configuration and app-owned delivery profiles. Zones and rates from merchant-managed delivery profiles are ignored. In practice, merchant-managed profiles are the profiles that the [`merchantOwnedOnly`](https://shopify.dev/docs/api/admin-graphql/latest/queries/deliveryProfiles#arguments-merchantOwnedOnly) filter returns. Shipping options from merchant-managed delivery profiles are still saved on a shop, but these rates may differ from what buyers pay and should not be relied on. Read the current shipping configuration from the [`Market`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Market) object's `delivery.shipping` field instead. The `marketDrivenShipping` check and the `Market.delivery` field require API version 2026-07 or later.
  *
  * Learn more about [building delivery profiles](https://shopify.dev/apps/build/purchase-options/deferred/delivery-and-deferment/build-delivery-profiles).
  */
@@ -20682,6 +20877,8 @@ export type DeliveryProfileUpdatePayload = {
 /** Returns enabled delivery promise participants. */
 export type DeliveryPromiseParticipant = Node & {
 	__typename?: "DeliveryPromiseParticipant";
+	/** The date and time when the promise participant was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The ID of the promise participant. */
 	id: Scalars["ID"]["output"];
 	/** The resource that the participant is attached to. */
@@ -20809,6 +21006,8 @@ export type DeliveryProvinceInput = {
  * Rates define the price charged to buyers for a shipping option.
  */
 export type DeliveryRate = {
+	/** The date and time when the rate was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The price charged for this rate. */
 	price: MoneyV2;
 	/** The maximum transit time estimate in seconds. */
@@ -20842,6 +21041,8 @@ export type DeliveryRateConditionsUpdateInput = {
 /** The merchant-defined rate of the [DeliveryMethodDefinition](https://shopify.dev/api/admin-graphql/latest/objects/DeliveryMethodDefinition). */
 export type DeliveryRateDefinition = Node & {
 	__typename?: "DeliveryRateDefinition";
+	/** The date and time when the rate definition was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The price of this rate. */
@@ -20938,6 +21139,8 @@ export type DeliveryUpdateConditionInput = {
  */
 export type DeliveryValueBasedOptionDefinition = DeliveryOptionDefinition & {
 	__typename?: "DeliveryValueBasedOptionDefinition";
+	/** The date and time when the shipping option was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The currency used for all money values in this shipping option. */
 	currency: CurrencyCode;
 	/** Optional description shown to buyers. */
@@ -21045,6 +21248,8 @@ export type DeliveryValueBasedOptionDefinitionUpdateInput = {
  */
 export type DeliveryValueBasedRate = DeliveryRate & {
 	__typename?: "DeliveryValueBasedRate";
+	/** The date and time when the rate was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The maximum cart value (inclusive) for this rate. Null means no upper limit. */
@@ -21102,6 +21307,8 @@ export type DeliveryValueBasedRateGroup = DeliveryOptionDefinitionRateGroup & {
 	__typename?: "DeliveryValueBasedRateGroup";
 	/** Conditions that limit this rate group to specific collections or origin locations. */
 	conditions: DeliveryRateGroupConditions;
+	/** The date and time when the rate group was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The value-based rates in this rate group. */
@@ -21188,6 +21395,8 @@ export type DeliveryValueBasedRateUpdateInput = {
  */
 export type DeliveryWeightBasedOptionDefinition = DeliveryOptionDefinition & {
 	__typename?: "DeliveryWeightBasedOptionDefinition";
+	/** The date and time when the shipping option was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The currency used for all money values in this shipping option. */
 	currency: CurrencyCode;
 	/** Optional description shown to buyers. */
@@ -21300,6 +21509,8 @@ export type DeliveryWeightBasedOptionDefinitionUpdateInput = {
  */
 export type DeliveryWeightBasedRate = DeliveryRate & {
 	__typename?: "DeliveryWeightBasedRate";
+	/** The date and time when the rate was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The maximum package weight for this rate tier. */
@@ -21357,6 +21568,8 @@ export type DeliveryWeightBasedRateGroup = DeliveryOptionDefinitionRateGroup & {
 	__typename?: "DeliveryWeightBasedRateGroup";
 	/** Conditions that limit this rate group to specific collections or origin locations. */
 	conditions: DeliveryRateGroupConditions;
+	/** The date and time when the rate group was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The weight-based rates in this rate group. */
@@ -22695,6 +22908,8 @@ export type DiscountAutomaticNode = HasEvents &
 		__typename?: "DiscountAutomaticNode";
 		/** A discount that's applied automatically when an order meets specific criteria. Learn more about [automatic discounts](https://help.shopify.com/manual/discounts/discount-types#automatic-discounts). */
 		automaticDiscount: DiscountAutomatic;
+		/** The date and time when the automatic discount was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The paginated list of events associated with the host subject. */
 		events: EventConnection;
 		/** A globally-unique ID. */
@@ -22909,7 +23124,7 @@ export type DiscountCodeApp = HasRollouts & {
 	appliesOnOneTimePurchase: Scalars["Boolean"]["output"];
 	/** Whether the discount applies to subscriptions items. */
 	appliesOnSubscription: Scalars["Boolean"]["output"];
-	/** Whether a customer can only use the discount once. */
+	/** Whether a customer can only use the discount once. Matched by account, or by email or phone for guests. */
 	appliesOncePerCustomer: Scalars["Boolean"]["output"];
 	/**
 	 * The number of times that the discount has been used.
@@ -23008,7 +23223,7 @@ export type DiscountCodeApp = HasRollouts & {
 	/** The date and time when the discount was updated. */
 	updatedAt: Scalars["DateTime"]["output"];
 	/**
-	 * The maximum number of times the discount can be redeemed.
+	 * The maximum number of times that each code can be redeemed, counted across all customers.
 	 * For unlimited usage, specify `null`.
 	 */
 	usageLimit?: Maybe<Scalars["Int"]["output"]>;
@@ -23085,7 +23300,7 @@ export type DiscountCodeAppInput = {
 	appliesOnOneTimePurchase?: InputMaybe<Scalars["Boolean"]["input"]>;
 	/** Whether the discount applies to subscriptions items. */
 	appliesOnSubscription?: InputMaybe<Scalars["Boolean"]["input"]>;
-	/** Whether a customer can only use the discount once. */
+	/** Whether a customer can only use the discount once. Matched by account, or by email or phone for guests. */
 	appliesOncePerCustomer?: InputMaybe<Scalars["Boolean"]["input"]>;
 	/** The code that customers use to apply the discount. */
 	code?: InputMaybe<Scalars["String"]["input"]>;
@@ -23137,7 +23352,8 @@ export type DiscountCodeAppInput = {
 	/** The discount's name that displays to merchants in the Shopify admin and to customers. */
 	title?: InputMaybe<Scalars["String"]["input"]>;
 	/**
-	 * The maximum number of times the discount can be redeemed.
+	 * The maximum number of times that each code can be redeemed, counted across all customers.
+	 * To limit each customer to one use, set `appliesOncePerCustomer` to `true`.
 	 * For unlimited usage, specify `null`.
 	 */
 	usageLimit?: InputMaybe<Scalars["Int"]["input"]>;
@@ -23198,7 +23414,7 @@ export type DiscountCodeApplication = DiscountApplication & {
  */
 export type DiscountCodeBasic = HasRollouts & {
 	__typename?: "DiscountCodeBasic";
-	/** Whether a customer can only use the discount once. */
+	/** Whether a customer can only use the discount once. Matched by account, or by email or phone for guests. */
 	appliesOncePerCustomer: Scalars["Boolean"]["output"];
 	/**
 	 * The number of times that the discount has been used.
@@ -23302,7 +23518,7 @@ export type DiscountCodeBasic = HasRollouts & {
 	/** The date and time when the discount was updated. */
 	updatedAt: Scalars["DateTime"]["output"];
 	/**
-	 * The maximum number of times the discount can be redeemed.
+	 * The maximum number of times that each code can be redeemed, counted across all customers.
 	 * For unlimited usage, specify `null`.
 	 */
 	usageLimit?: Maybe<Scalars["Int"]["output"]>;
@@ -23386,7 +23602,7 @@ export type DiscountCodeBasicCreatePayload = {
  *   - `title`
  */
 export type DiscountCodeBasicInput = {
-	/** Whether a customer can only use the discount once. */
+	/** Whether a customer can only use the discount once. Matched by account, or by email or phone for guests. */
 	appliesOncePerCustomer?: InputMaybe<Scalars["Boolean"]["input"]>;
 	/** The code that customers use to apply the discount. */
 	code?: InputMaybe<Scalars["String"]["input"]>;
@@ -23436,7 +23652,8 @@ export type DiscountCodeBasicInput = {
 	/** The discount's name that displays to merchants in the Shopify admin and to customers. */
 	title?: InputMaybe<Scalars["String"]["input"]>;
 	/**
-	 * The maximum number of times the discount can be redeemed.
+	 * The maximum number of times that each code can be redeemed, counted across all customers.
+	 * To limit each customer to one use, set `appliesOncePerCustomer` to `true`.
 	 * For unlimited usage, specify `null`.
 	 */
 	usageLimit?: InputMaybe<Scalars["Int"]["input"]>;
@@ -23500,7 +23717,7 @@ export type DiscountCodeBulkDeletePayload = {
  */
 export type DiscountCodeBxgy = HasRollouts & {
 	__typename?: "DiscountCodeBxgy";
-	/** Whether a customer can only use the discount once. */
+	/** Whether a customer can only use the discount once. Matched by account, or by email or phone for guests. */
 	appliesOncePerCustomer: Scalars["Boolean"]["output"];
 	/**
 	 * The number of times that the discount has been used.
@@ -23591,7 +23808,7 @@ export type DiscountCodeBxgy = HasRollouts & {
 	/** The date and time when the discount was updated. */
 	updatedAt: Scalars["DateTime"]["output"];
 	/**
-	 * The maximum number of times the discount can be redeemed.
+	 * The maximum number of times that each code can be redeemed, counted across all customers.
 	 * For unlimited usage, specify `null`.
 	 */
 	usageLimit?: Maybe<Scalars["Int"]["output"]>;
@@ -23682,7 +23899,7 @@ export type DiscountCodeBxgyCreatePayload = {
  *   - `title`
  */
 export type DiscountCodeBxgyInput = {
-	/** Whether a customer can only use the discount once. */
+	/** Whether a customer can only use the discount once. Matched by account, or by email or phone for guests. */
 	appliesOncePerCustomer?: InputMaybe<Scalars["Boolean"]["input"]>;
 	/** The code that customers use to apply the discount. */
 	code?: InputMaybe<Scalars["String"]["input"]>;
@@ -23730,7 +23947,8 @@ export type DiscountCodeBxgyInput = {
 	/** The discount's name that displays to merchants in the Shopify admin and to customers. */
 	title?: InputMaybe<Scalars["String"]["input"]>;
 	/**
-	 * The maximum number of times the discount can be redeemed.
+	 * The maximum number of times that each code can be redeemed, counted across all customers.
+	 * To limit each customer to one use, set `appliesOncePerCustomer` to `true`.
 	 * For unlimited usage, specify `null`.
 	 */
 	usageLimit?: InputMaybe<Scalars["Int"]["input"]>;
@@ -23801,7 +24019,7 @@ export type DiscountCodeFreeShipping = HasRollouts & {
 	 * on a recurring basis.
 	 */
 	appliesOnSubscription: Scalars["Boolean"]["output"];
-	/** Whether a customer can only use the discount once. */
+	/** Whether a customer can only use the discount once. Matched by account, or by email or phone for guests. */
 	appliesOncePerCustomer: Scalars["Boolean"]["output"];
 	/**
 	 * The number of times that the discount has been used.
@@ -23913,7 +24131,7 @@ export type DiscountCodeFreeShipping = HasRollouts & {
 	/** The date and time when the discount was updated. */
 	updatedAt: Scalars["DateTime"]["output"];
 	/**
-	 * The maximum number of times the discount can be redeemed.
+	 * The maximum number of times that each code can be redeemed, counted across all customers.
 	 * For unlimited usage, specify `null`.
 	 */
 	usageLimit?: Maybe<Scalars["Int"]["output"]>;
@@ -24002,7 +24220,7 @@ export type DiscountCodeFreeShippingInput = {
 	appliesOnOneTimePurchase?: InputMaybe<Scalars["Boolean"]["input"]>;
 	/** Whether the discount applies on subscription items. [Subscriptions](https://shopify.dev/docs/apps/launch/billing/subscription-billing/offer-subscription-discounts) enable customers to purchase products on a recurring basis. */
 	appliesOnSubscription?: InputMaybe<Scalars["Boolean"]["input"]>;
-	/** Whether a customer can only use the discount once. */
+	/** Whether a customer can only use the discount once. Matched by account, or by email or phone for guests. */
 	appliesOncePerCustomer?: InputMaybe<Scalars["Boolean"]["input"]>;
 	/** The code that customers use to apply the discount. */
 	code?: InputMaybe<Scalars["String"]["input"]>;
@@ -24059,7 +24277,8 @@ export type DiscountCodeFreeShippingInput = {
 	/** The discount's name that displays to merchants in the Shopify admin and to customers. */
 	title?: InputMaybe<Scalars["String"]["input"]>;
 	/**
-	 * The maximum number of times the discount can be redeemed.
+	 * The maximum number of times that each code can be redeemed, counted across all customers.
+	 * To limit each customer to one use, set `appliesOncePerCustomer` to `true`.
 	 * For unlimited usage, specify `null`.
 	 */
 	usageLimit?: InputMaybe<Scalars["Int"]["input"]>;
@@ -24087,6 +24306,8 @@ export type DiscountCodeNode = HasEvents &
 		__typename?: "DiscountCodeNode";
 		/** The underlying code discount object. */
 		codeDiscount: DiscountCode;
+		/** The date and time when the code discount was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The paginated list of events associated with the host subject. */
 		events: EventConnection;
 		/** A globally-unique ID. */
@@ -24773,6 +24994,8 @@ export type DiscountNode = HasEvents &
 	HasMetafields &
 	Node & {
 		__typename?: "DiscountNode";
+		/** The date and time when the discount was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/**
 		 * A discount that's applied at checkout or on cart.
 		 *
@@ -25398,7 +25621,7 @@ export type DraftOrder = CommentEventSubject &
 		billingAddressMatchesShippingAddress: Scalars["Boolean"]["output"];
 		/**
 		 * The date and time when the draft order was converted to a new order,
-		 * and had it's status changed to **Completed**.
+		 * and had its status changed to **Completed**.
 		 */
 		completedAt?: Maybe<Scalars["DateTime"]["output"]>;
 		/** The date and time when the draft order was created in Shopify. */
@@ -25948,6 +26171,8 @@ export type DraftOrderInput = {
 	 * Whether or not to accept automatic discounts on the draft order during calculation.
 	 * If false, only discount codes and custom draft order discounts (see `appliedDiscount`) will be applied.
 	 * If true, eligible automatic discounts will be applied in addition to discount codes and custom draft order discounts.
+	 * In `draftOrderCreate` and `draftOrderUpdate`, a staff member without the `apply_discounts_to_draft_orders`
+	 * permission can't set this field to `true` unless the draft order already accepts automatic discounts.
 	 */
 	acceptAutomaticDiscounts?: InputMaybe<Scalars["Boolean"]["input"]>;
 	/** Whether discount codes are allowed during checkout of this draft order. */
@@ -25966,6 +26191,8 @@ export type DraftOrderInput = {
 	/**
 	 * The list of discount codes that will be attempted to be applied to the draft order.
 	 * If the draft isn't eligible for any given discount code it will be skipped during calculation.
+	 * In `draftOrderCreate` and `draftOrderUpdate`, a staff member without the `apply_discounts_to_draft_orders`
+	 * permission can't add a discount code that the draft order doesn't already have.
 	 */
 	discountCodes?: InputMaybe<Array<Scalars["String"]["input"]>>;
 	/** The customer's email address. */
@@ -26063,6 +26290,8 @@ export type DraftOrderLineItem = Node & {
 	bundleComponents: Array<DraftOrderLineItem>;
 	/** The components of the draft order line item. */
 	components: Array<DraftOrderLineItem>;
+	/** The date and time when the draft order line item was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** Whether the line item is custom (`true`) or contains a product variant (`false`). */
 	custom: Scalars["Boolean"]["output"];
 	/** A list of attributes that represent custom features or special requests. */
@@ -26378,6 +26607,8 @@ export enum DraftOrderStatus {
 /** Represents a draft order tag. */
 export type DraftOrderTag = Node & {
 	__typename?: "DraftOrderTag";
+	/** The date and time when the draft order tag was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** Handle of draft order tag. */
 	handle: Scalars["String"]["output"];
 	/** ID of draft order tag. */
@@ -26425,6 +26656,8 @@ export type DutySale = Sale & {
 	__typename?: "DutySale";
 	/** The type of order action that the sale represents. */
 	actionType: SaleActionType;
+	/** The date and time when the sale was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The duty for the associated sale. */
 	duty: Duty;
 	/** The unique ID for the sale. */
@@ -26498,7 +26731,7 @@ export enum ErrorsServerPixelUserErrorCode {
 	NeedsConfigurationToConnect = "NEEDS_CONFIGURATION_TO_CONNECT",
 	/** A server pixel doesn't exist for this app and shop. */
 	NotFound = "NOT_FOUND",
-	/** PubSubProject and PubSubTopic values resulted in an address that is not a valid GCP pub/sub format.Address format should be pubsub://project:topic. */
+	/** PubSubProject and PubSubTopic values resulted in an address that is not a valid GCP pub/sub format. Address format should be pubsub://project:topic. */
 	PubSubError = "PUB_SUB_ERROR",
 }
 
@@ -26652,11 +26885,20 @@ export enum EventSubjectType {
 	CompanyLocation = "COMPANY_LOCATION",
 	/** A Customer resource generated the event. */
 	Customer = "CUSTOMER",
-	/** A DiscountAutomaticBxgy resource generated the event. */
+	/**
+	 * A DiscountAutomaticBxgy resource generated the event.
+	 * @deprecated Use `DISCOUNT_NODE` instead.
+	 */
 	DiscountAutomaticBxgy = "DISCOUNT_AUTOMATIC_BXGY",
-	/** A DiscountAutomaticNode resource generated the event. */
+	/**
+	 * A DiscountAutomaticNode resource generated the event.
+	 * @deprecated Use `DISCOUNT_NODE` instead.
+	 */
 	DiscountAutomaticNode = "DISCOUNT_AUTOMATIC_NODE",
-	/** A DiscountCodeNode resource generated the event. */
+	/**
+	 * A DiscountCodeNode resource generated the event.
+	 * @deprecated Use `DISCOUNT_NODE` instead.
+	 */
 	DiscountCodeNode = "DISCOUNT_CODE_NODE",
 	/** A DiscountNode resource generated the event. */
 	DiscountNode = "DISCOUNT_NODE",
@@ -26668,7 +26910,10 @@ export enum EventSubjectType {
 	Order = "ORDER",
 	/** A Page resource generated the event. */
 	Page = "PAGE",
-	/** A PriceRule resource generated the event. */
+	/**
+	 * A PriceRule resource generated the event.
+	 * @deprecated Use `DISCOUNT_NODE` instead.
+	 */
 	PriceRule = "PRICE_RULE",
 	/** A Product resource generated the event. */
 	Product = "PRODUCT",
@@ -26684,10 +26929,12 @@ export enum EventSubjectType {
 /** An item for exchange. */
 export type ExchangeLineItem = Node & {
 	__typename?: "ExchangeLineItem";
+	/** The date and time when the exchange line item was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/**
-	 * The order line item for the exchange. If the exchange line has been processed multiple times, this will be the first associated line item and won't reflect all processed values.
+	 * The order line item for the exchange. If the exchange line item was processed more than one time, then this is the first order line item and doesn't show all processed values.
 	 * @deprecated Use `lineItems` instead.
 	 */
 	lineItem?: Maybe<LineItem>;
@@ -26695,7 +26942,7 @@ export type ExchangeLineItem = Node & {
 	lineItems?: Maybe<Array<LineItem>>;
 	/** The quantity of the exchange item that can be processed. */
 	processableQuantity: Scalars["Int"]["output"];
-	/** The quantity of the exchange item that have been processed. */
+	/** The quantity of the exchange line item that has been processed. */
 	processedQuantity: Scalars["Int"]["output"];
 	/** The ID of the product at time of return creation. */
 	productId?: Maybe<Scalars["ID"]["output"]>;
@@ -26703,7 +26950,7 @@ export type ExchangeLineItem = Node & {
 	quantity: Scalars["Int"]["output"];
 	/** The title of the product at time of return creation. */
 	title?: Maybe<Scalars["String"]["output"]>;
-	/** The quantity of the exchange item that haven't been processed. */
+	/** The quantity of the exchange line item that hasn't been processed. */
 	unprocessedQuantity: Scalars["Int"]["output"];
 	/** The ID of the variant at time of return creation. */
 	variantId?: Maybe<Scalars["ID"]["output"]>;
@@ -26713,7 +26960,7 @@ export type ExchangeLineItem = Node & {
 	variantTitle?: Maybe<Scalars["String"]["output"]>;
 };
 
-/** The input fields for an applied discount on a calculated exchange line item. */
+/** The input fields for a discount on an exchange line item. */
 export type ExchangeLineItemAppliedDiscountInput = {
 	/** The description of the discount. */
 	description?: InputMaybe<Scalars["String"]["input"]>;
@@ -26722,8 +26969,8 @@ export type ExchangeLineItemAppliedDiscountInput = {
 };
 
 /**
- * The input value for an applied discount on a calculated exchange line item.
- * Can either specify the value as a fixed amount or a percentage.
+ * The value of a discount on an exchange line item.
+ * Specify the value as either a fixed amount or a percentage, not both.
  */
 export type ExchangeLineItemAppliedDiscountValueInput = {
 	/** The value of the discount as a fixed amount. */
@@ -26965,7 +27212,7 @@ export type FailedRequirement = {
 	message: Scalars["String"]["output"];
 };
 
-/** A additional cost, charged by the merchant, on an order. Examples include return shipping fees and restocking fees. */
+/** An additional cost, charged by the merchant, on an order. Examples include return shipping fees and restocking fees. */
 export type Fee = {
 	/** The unique ID for the Fee. */
 	id: Scalars["ID"]["output"];
@@ -26976,6 +27223,8 @@ export type FeeSale = Sale & {
 	__typename?: "FeeSale";
 	/** The type of order action that the sale represents. */
 	actionType: SaleActionType;
+	/** The date and time when the sale was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The fee associated with the sale. It can be null if the fee was deleted. */
 	fee?: Maybe<Fee>;
 	/** The unique ID for the sale. */
@@ -29440,6 +29689,8 @@ export type FulfillmentOrderInternationalDuties = {
  */
 export type FulfillmentOrderLineItem = Node & {
 	__typename?: "FulfillmentOrderLineItem";
+	/** The date and time when the fulfillment order line item was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The financial summary for the Fulfillment Order's Line Items. */
 	financialSummaries: Array<FulfillmentOrderLineItemFinancialSummary>;
 	/** A globally-unique ID. */
@@ -29502,7 +29753,7 @@ export type FulfillmentOrderLineItemEdge = {
 /** The financial details of a fulfillment order line item. */
 export type FulfillmentOrderLineItemFinancialSummary = {
 	__typename?: "FulfillmentOrderLineItemFinancialSummary";
-	/** The approximate split price of a line item unit, in shop and presentment currencies. This value doesn't include discounts applied to the entire order.For the full picture of applied discounts, see discountAllocations. */
+	/** The approximate split price of a line item unit, in shop and presentment currencies. This value doesn't include discounts applied to the entire order. For the full picture of applied discounts, see discountAllocations. */
 	approximateDiscountedUnitPriceSet: MoneyBag;
 	/** The discounts that have been allocated onto the line item by discount applications, not including order edits and refunds. */
 	discountAllocations: Array<FinancialSummaryDiscountAllocation>;
@@ -29585,6 +29836,8 @@ export type FulfillmentOrderLocationForMove = {
 	 * given location.
 	 */
 	availableLineItemsCount?: Maybe<Count>;
+	/** The date and time when the location that the fulfillment order can move to was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The location being considered as the fulfillment order's new assigned location. */
 	location: Location;
 	/**
@@ -29647,6 +29900,8 @@ export type FulfillmentOrderLocationForMoveEdge = {
  */
 export type FulfillmentOrderMerchantRequest = Node & {
 	__typename?: "FulfillmentOrderMerchantRequest";
+	/** The date and time when the merchant request was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The fulfillment order associated with the merchant request. */
 	fulfillmentOrder: FulfillmentOrder;
 	/** A globally-unique ID. */
@@ -30380,7 +30635,9 @@ export type FulfillmentTrackingInfo = {
 	 * that Shopify automatically updates the fulfillment's `shipment_status` field in Admin.
 	 *
 	 * For tracking companies whose `shipment_status` field is updated automatically, see
-	 * [Tracking companies with automatic tracking updates](https://shopify.dev/api/admin-graphql/latest/objects/FulfillmentTrackingInfo#tracking-companies-with-automatic-tracking-updates).
+	 * [Supported carriers for shipment tracking](https://help.shopify.com/manual/fulfillment/fulfilling-orders/single-fulfillment#supported-tracking-carriers) in the Shopify Help Center.
+	 * The Help Center shows carrier names as merchants see them, which can differ from the API values.
+	 * When you send a tracking company, use the name from the list below.
 	 *
 	 * ### Supported tracking companies
 	 *
@@ -30529,33 +30786,6 @@ export type FulfillmentTrackingInfo = {
 	 *   * **Turkey**: PTT, Yurtiçi Kargo, Aras Kargo, Sürat Kargo
 	 *   * **United States**: GLS, Alliance Air Freight, Pilot Freight, LSO, Old Dominion, Pandion, R+L Carriers, Southwest Air Cargo
 	 *   * **South Africa**: Fastway, Skynet.
-	 *
-	 * ### Tracking companies with automatic tracking updates
-	 *
-	 * Shopify receives tracking updates for the following tracking companies and automatically updates
-	 * the fulfillment's `shipment_status` field:
-	 *
-	 *   * Australia Post
-	 *   * Better Trucks
-	 *   * Canada Post
-	 *   * CDL Last Mile
-	 *   * Deutsche Post
-	 *   * DHL eCommerce
-	 *   * DHL Express
-	 *   * FedEx
-	 *   * GLS
-	 *   * GOFO
-	 *   * Lasership
-	 *   * Lone Star Overnight
-	 *   * Mayple
-	 *   * OnTrac
-	 *   * Royal Mail
-	 *   * ShipBob
-	 *   * TForce Final Mile
-	 *   * United Delivery Service
-	 *   * UPS
-	 *   * USPS
-	 *   * Veho.
 	 */
 	company?: Maybe<Scalars["String"]["output"]>;
 	/**
@@ -30626,7 +30856,9 @@ export type FulfillmentTrackingInput = {
 	 * The same tracking company will be applied to all tracking numbers specified.
 	 *
 	 * For tracking companies whose `shipment_status` field is updated automatically, see
-	 * [Tracking companies with automatic tracking updates](https://shopify.dev/api/admin-graphql/latest/objects/FulfillmentTrackingInfo#tracking-companies-with-automatic-tracking-updates).
+	 * [Supported carriers for shipment tracking](https://help.shopify.com/manual/fulfillment/fulfilling-orders/single-fulfillment#supported-tracking-carriers) in the Shopify Help Center.
+	 * The Help Center shows carrier names as merchants see them, which can differ from the API values.
+	 * When you send a tracking company, use the name from [the list](https://shopify.dev/api/admin-graphql/latest/objects/FulfillmentTrackingInfo#supported-tracking-companies).
 	 *
 	 * > Note:
 	 * > Send the tracking company name exactly as written in
@@ -30863,6 +31095,8 @@ export type GiftCardCashOutTransaction = GiftCardTransaction &
 		__typename?: "GiftCardCashOutTransaction";
 		/** The amount of the transaction. */
 		amount: MoneyV2;
+		/** The date and time when the gift card transaction was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The gift card that the transaction belongs to. */
 		giftCard: GiftCard;
 		/** A globally-unique ID. */
@@ -30997,6 +31231,8 @@ export type GiftCardCreditTransaction = GiftCardTransaction &
 		__typename?: "GiftCardCreditTransaction";
 		/** The amount of the transaction. */
 		amount: MoneyV2;
+		/** The date and time when the gift card transaction was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The gift card that the transaction belongs to. */
 		giftCard: GiftCard;
 		/** A globally-unique ID. */
@@ -31097,6 +31333,8 @@ export type GiftCardDebitTransaction = GiftCardTransaction &
 		__typename?: "GiftCardDebitTransaction";
 		/** The amount of the transaction. */
 		amount: MoneyV2;
+		/** The date and time when the gift card transaction was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The gift card that the transaction belongs to. */
 		giftCard: GiftCard;
 		/** A globally-unique ID. */
@@ -31233,7 +31471,10 @@ export type GiftCardProductSetInput = {
 	 * Complexity cost: 0.4 per metafield.
 	 */
 	metafields?: InputMaybe<Array<MetafieldInput>>;
-	/** List of custom product options and option values (maximum of 3 per product). */
+	/**
+	 * List of custom product options and option values. The limit on the number of options is defined by the
+	 * [shop's resource limits for product options](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop#field-resourcelimits) (`Shop.resourceLimits.maxProductOptions`).
+	 */
 	productOptions?: InputMaybe<Array<OptionSetInput>>;
 	/**
 	 * The [product type](https://help.shopify.com/manual/products/details/product-type)
@@ -31503,6 +31744,8 @@ export type GiftCardSale = Sale & {
 	__typename?: "GiftCardSale";
 	/** The type of order action that the sale represents. */
 	actionType: SaleActionType;
+	/** The date and time when the sale was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the sale. */
 	id: Scalars["ID"]["output"];
 	/** The line item for the associated sale. */
@@ -31611,6 +31854,8 @@ export enum GiftCardSortKeys {
 export type GiftCardTransaction = {
 	/** The amount of the transaction. */
 	amount: MoneyV2;
+	/** The date and time when the gift card transaction was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The gift card that the transaction belongs to. */
 	giftCard: GiftCard;
 	/** The unique ID for the transaction. */
@@ -31942,6 +32187,11 @@ export type Image = HasMetafields &
 		__typename?: "Image";
 		/** A word or phrase to share the nature or contents of an image. */
 		altText?: Maybe<Scalars["String"]["output"]>;
+		/**
+		 * The date and time when the image was created.
+		 * Returns `null` for an image that Shopify doesn't store, such as an image that comes only from a URL.
+		 */
+		createdAt?: Maybe<Scalars["DateTime"]["output"]>;
 		/** The original height of the image in pixels. Returns `null` if the image isn't hosted by Shopify. */
 		height?: Maybe<Scalars["Int"]["output"]>;
 		/** A unique ID for the image. */
@@ -32868,6 +33118,8 @@ export type InventoryPurchaseOrder = Node & {
 	__typename?: "InventoryPurchaseOrder";
 	/** The date and time the purchase order was archived. */
 	archivedAt?: Maybe<Scalars["DateTime"]["output"]>;
+	/** The date and time when the purchase order was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/**
 	 * The currency for the purchase order's cost values.
 	 * The shop's currency will be used if one isn't provided during creation.
@@ -33072,6 +33324,8 @@ export type InventoryQuantityName = {
 /** Returns the scheduled changes to inventory states related to the ledger document. */
 export type InventoryScheduledChange = {
 	__typename?: "InventoryScheduledChange";
+	/** The date and time when the scheduled change was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The date and time that the scheduled change is expected to happen. */
 	expectedAt: Scalars["DateTime"]["output"];
 	/**
@@ -33301,6 +33555,8 @@ export type InventoryShipment = Node & {
 	__typename?: "InventoryShipment";
 	/** A unique barcode for the shipment. */
 	barcode?: Maybe<Scalars["String"]["output"]>;
+	/** The date and time when the inventory shipment was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The date the shipment was created in UTC. */
 	dateCreated?: Maybe<Scalars["DateTime"]["output"]>;
 	/** The date the shipment was initially received in UTC. */
@@ -33374,6 +33630,8 @@ export type InventoryShipmentAddItemsUserError = DisplayableError & {
 export enum InventoryShipmentAddItemsUserErrorCode {
 	/** Failed to activate inventory at location. */
 	ActivationFailed = "ACTIVATION_FAILED",
+	/** Bundled items cannot be used for this operation. */
+	BundledItem = "BUNDLED_ITEM",
 	/** A single item can't be listed twice. */
 	DuplicateItem = "DUPLICATE_ITEM",
 	/** This request is currently in progress, please try again. */
@@ -33433,7 +33691,7 @@ export type InventoryShipmentCreateInTransitUserError = DisplayableError & {
 
 /** Possible error codes that can be returned by `InventoryShipmentCreateInTransitUserError`. */
 export enum InventoryShipmentCreateInTransitUserErrorCode {
-	/** This barcode is already assigned to another shipment. */
+	/** This barcode isn't unique. */
 	BarcodeDuplicate = "BARCODE_DUPLICATE",
 	/** Barcode must be 255 characters or less. */
 	BarcodeTooLong = "BARCODE_TOO_LONG",
@@ -33509,7 +33767,7 @@ export type InventoryShipmentCreateUserError = DisplayableError & {
 
 /** Possible error codes that can be returned by `InventoryShipmentCreateUserError`. */
 export enum InventoryShipmentCreateUserErrorCode {
-	/** This barcode is already assigned to another shipment. */
+	/** This barcode isn't unique. */
 	BarcodeDuplicate = "BARCODE_DUPLICATE",
 	/** Barcode must be 255 characters or less. */
 	BarcodeTooLong = "BARCODE_TOO_LONG",
@@ -33541,6 +33799,8 @@ export enum InventoryShipmentCreateUserErrorCode {
 	ItemNotFound = "ITEM_NOT_FOUND",
 	/** The location selected is not active. */
 	LocationNotActive = "LOCATION_NOT_ACTIVE",
+	/** The shipment was not found. */
+	ShipmentNotFound = "SHIPMENT_NOT_FOUND",
 	/** The transfer was not found. */
 	TransferNotFound = "TRANSFER_NOT_FOUND",
 	/** The item does not track inventory. */
@@ -33803,7 +34063,7 @@ export type InventoryShipmentSetBarcodeUserError = DisplayableError & {
 
 /** Possible error codes that can be returned by `InventoryShipmentSetBarcodeUserError`. */
 export enum InventoryShipmentSetBarcodeUserErrorCode {
-	/** This barcode is already assigned to another shipment. */
+	/** This barcode isn't unique. */
 	BarcodeDuplicate = "BARCODE_DUPLICATE",
 	/** Barcode must be 255 characters or less. */
 	BarcodeTooLong = "BARCODE_TOO_LONG",
@@ -33970,6 +34230,8 @@ export type InventoryTransfer = CommentEventSubject &
 	HasMetafields &
 	Node & {
 		__typename?: "InventoryTransfer";
+		/** The date and time when the inventory transfer was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The date and time the inventory transfer was created in UTC format. */
 		dateCreated?: Maybe<Scalars["DateTime"]["output"]>;
 		/** Snapshot of the destination location (name, address, when snapped) with an optional link to the live Location object. If the original location is deleted, the snapshot data will still be available but the location link will be nil. */
@@ -34457,6 +34719,8 @@ export enum InventoryTransferEditUserErrorCode {
 /** Represents a line item belonging to an inventory transfer. */
 export type InventoryTransferLineItem = Node & {
 	__typename?: "InventoryTransferLineItem";
+	/** The date and time when the inventory transfer line item was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The inventory item associated with this line item. */
@@ -34726,7 +34990,7 @@ export enum LanguageCode {
 	Bg = "BG",
 	/** Bambara. */
 	Bm = "BM",
-	/** Bangla. */
+	/** Bengali. */
 	Bn = "BN",
 	/** Tibetan. */
 	Bo = "BO",
@@ -34936,7 +35200,7 @@ export enum LanguageCode {
 	So = "SO",
 	/** Albanian. */
 	Sq = "SQ",
-	/** Serbian. */
+	/** Serbian (Latin). */
 	Sr = "SR",
 	/** Sundanese. */
 	Su = "SU",
@@ -35018,7 +35282,7 @@ export enum LengthUnit {
 }
 
 /**
- * The total number of pending orders on a shop if less then a maximum, or that maximum.
+ * The total number of pending orders on a shop if less than a maximum, or that maximum.
  * The atMax field indicates when this maximum has been reached.
  */
 export type LimitedPendingOrderCount = {
@@ -35082,7 +35346,7 @@ export type LineItem = Node & {
 	 * @deprecated Use `discountedUnitPriceSet` instead.
 	 */
 	discountedUnitPrice: Scalars["Money"]["output"];
-	/** The approximate unit price of the line item in shop and presentment currencies. This value includes discounts applied to refunded and removed quantities. */
+	/** The approximate unit price of the line item in shop and presentment currencies, after all line-level and order-level discounts. This value includes discounts applied to refunded and removed quantities. */
 	discountedUnitPriceAfterAllDiscountsSet: MoneyBag;
 	/** The approximate unit price of the line item in shop and presentment currencies. This value includes line-level discounts and discounts applied to refunded and removed quantities. It doesn't include order-level or code-based discounts. */
 	discountedUnitPriceSet: MoneyBag;
@@ -35119,24 +35383,26 @@ export type LineItem = Node & {
 	 */
 	fulfillmentService?: Maybe<FulfillmentService>;
 	/**
-	 * The line item's fulfillment status. Returns 'fulfilled' if fulfillableQuantity >= quantity,
-	 * 'partial' if  fulfillableQuantity > 0, and 'unfulfilled' otherwise.
+	 * The fulfillment status of the line item. Returns `not_eligible` when the line item isn't
+	 * eligible for fulfillment, such as a tip. For eligible line items, returns `fulfilled` when
+	 * all non-removed units are fulfilled (with at least one unit fulfilled, or when `quantity`
+	 * is `0`), `partial` when some units are fulfilled, and `unfulfilled` otherwise.
 	 * @deprecated Use [FulfillmentOrderLineItem#remainingQuantity](https://shopify.dev/api/admin-graphql/latest/objects/FulfillmentOrderLineItem#field-fulfillmentorderlineitem-remainingquantity) instead
 	 */
 	fulfillmentStatus: Scalars["String"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
-	/** The image associated to the line item's variant. */
+	/** The image associated with the line item's variant. */
 	image?: Maybe<Image>;
 	/** Whether the line item represents the purchase of a gift card. */
 	isGiftCard: Scalars["Boolean"]["output"];
-	/** The line item group associated to the line item. */
+	/** The line item group associated with the line item. */
 	lineItemGroup?: Maybe<LineItemGroup>;
-	/** Whether the line item can be edited or not. */
+	/** Whether the line item can be edited. */
 	merchantEditable: Scalars["Boolean"]["output"];
 	/** The title of the product, optionally appended with the title of the variant (if applicable). */
 	name: Scalars["String"]["output"];
-	/** The total number of units that can't be fulfilled. For example, if items have been refunded, or the item is not something that can be fulfilled, like a tip. Please see the [FulfillmentOrder](https://shopify.dev/api/admin-graphql/latest/objects/FulfillmentOrder) object for more fulfillment details. */
+	/** The total number of units that can't be fulfilled, such as refunded units or a tip. For more fulfillment details, refer to the [FulfillmentOrder](https://shopify.dev/api/admin-graphql/latest/objects/FulfillmentOrder) object. */
 	nonFulfillableQuantity: Scalars["Int"]["output"];
 	/**
 	 * In shop currency, the total price of the line item when the order was created.
@@ -35176,7 +35442,7 @@ export type LineItem = Node & {
 	sellingPlan?: Maybe<LineItemSellingPlan>;
 	/** The variant SKU number. */
 	sku?: Maybe<Scalars["String"]["output"]>;
-	/** Staff attributed to the line item. */
+	/** The staff member that the line item is attributed to. */
 	staffMember?: Maybe<StaffMember>;
 	/** Return reasons suggested based on the line item's product category in Shopify's product taxonomy. Use [`returnReasonDefinitions`](https://shopify.dev/docs/api/admin-graphql/latest/queries/returnReasonDefinitions) to access the full library of available reasons. */
 	suggestedReturnReasonDefinitions?: Maybe<ReturnReasonDefinitionConnection>;
@@ -36391,6 +36657,8 @@ export type MailingAddress = Node & {
 	 * For example, US.
 	 */
 	countryCodeV2?: Maybe<CountryCode>;
+	/** The date and time when the customer address was created. Null for an address that isn't a saved customer address, such as an order's or a shipping label's address, and for a customer address with no recorded creation time. */
+	createdAt?: Maybe<Scalars["DateTime"]["output"]>;
 	/** The first name of the customer. */
 	firstName?: Maybe<Scalars["String"]["output"]>;
 	/** A formatted version of the address, customized by the provided arguments. */
@@ -36843,6 +37111,8 @@ export type MarketWebPresencesArgs = {
 export type MarketCatalog = Catalog &
 	Node & {
 		__typename?: "MarketCatalog";
+		/** The date and time when the catalog was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A globally-unique ID. */
 		id: Scalars["ID"]["output"];
 		/** The markets associated with the catalog. */
@@ -37296,6 +37566,8 @@ export type MarketPriceInclusionsInput = {
 
 /** A geographic region which comprises a market. */
 export type MarketRegion = {
+	/** The date and time when the region was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The name of the region. */
@@ -37319,6 +37591,8 @@ export type MarketRegionCountry = MarketRegion &
 		__typename?: "MarketRegionCountry";
 		/** The ISO code identifying the country. */
 		code: CountryCode;
+		/** The date and time when the region was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The currency which this country uses given its market settings. */
 		currency: CurrencySetting;
 		/** A globally-unique ID. */
@@ -37361,6 +37635,8 @@ export type MarketRegionSubdivision = MarketRegion &
 		code: Scalars["String"]["output"];
 		/** The country the subdivision belongs to. */
 		country: MarketRegionSubdivisionCountry;
+		/** The date and time when the region was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A globally-unique ID. */
 		id: Scalars["ID"]["output"];
 		/** The name of the region. */
@@ -37800,6 +38076,8 @@ export type MarketWebPresence = Node & {
 	 * `example.ca/en` will load in English.
 	 */
 	alternateLocales: Array<ShopLocale>;
+	/** The date and time when the web presence was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/**
 	 * The ShopLocale object for the default locale. When a domain is used, this is the locale that will
 	 * be used when the domain root is accessed. For example, if French is the default locale,
@@ -38593,6 +38871,8 @@ export type MarketingEvent = LegacyInteroperability &
 		channel?: Maybe<MarketingChannel>;
 		/** The unique string identifier of the channel to which this activity belongs. For the correct handle for your channel, contact your partner manager. */
 		channelHandle?: Maybe<Scalars["String"]["output"]>;
+		/** The date and time when the marketing event was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A human-readable description of the marketing event. */
 		description?: Maybe<Scalars["String"]["output"]>;
 		/** The date and time when the marketing event ended. */
@@ -38805,6 +39085,8 @@ export type MarketsType = {
 export type Media = {
 	/** A word or phrase to share the nature or contents of a media. */
 	alt?: Maybe<Scalars["String"]["output"]>;
+	/** The date and time ([ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601)) when the file was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The media content type. */
@@ -39235,7 +39517,7 @@ export type MediaWarning = {
 export enum MediaWarningCode {
 	/** 3D model physical size might be invalid. The dimensions of your model are very large. Consider reviewing your model to ensure they are correct. */
 	ModelLargePhysicalSize = "MODEL_LARGE_PHYSICAL_SIZE",
-	/** The thumbnail failed to regenerate.Try applying the changes again to regenerate the thumbnail. */
+	/** The thumbnail failed to regenerate. Try applying the changes again to regenerate the thumbnail. */
 	ModelPreviewImageFail = "MODEL_PREVIEW_IMAGE_FAIL",
 	/** 3D model physical size might be invalid. The dimensions of your model are very small. Consider reviewing your model to ensure they are correct. */
 	ModelSmallPhysicalSize = "MODEL_SMALL_PHYSICAL_SIZE",
@@ -42037,7 +42319,7 @@ export type MoneyV2 = {
 	amount: Scalars["Decimal"]["output"];
 	/**
 	 * The three-letter currency code that represents a world currency used in a store. Currency codes
-	 * include standard [standard ISO 4217 codes](https://en.wikipedia.org/wiki/ISO_4217), legacy codes,
+	 * include [standard ISO 4217 codes](https://en.wikipedia.org/wiki/ISO_4217), legacy codes,
 	 * and non-standard codes. For example, USD.
 	 */
 	currencyCode: CurrencyCode;
@@ -42590,23 +42872,9 @@ export type Mutation = {
 	 */
 	collectionRemoveProducts?: Maybe<CollectionRemoveProductsPayload>;
 	/**
-	 * Asynchronously reorders products within a specified collection. Instead of returning an updated collection, this mutation returns a job, which should be [polled](https://shopify.dev/api/admin-graphql/latest/queries/job). The [`Collection.sortOrder`](https://shopify.dev/api/admin-graphql/latest/objects/Collection#field-collection-sortorder) must be `MANUAL`.
+	 * Asynchronously reorders the products of a manually sorted collection. Instead of returning an updated collection, this mutation returns a job, which should be [polled](https://shopify.dev/api/admin-graphql/latest/queries/job). The [`Collection.sortOrder`](https://shopify.dev/api/admin-graphql/latest/objects/Collection#field-collection-sortorder) must be `MANUAL`.
 	 *
-	 * How to use this mutation:
-	 * - Provide only the products that actually moved in the `moves` list; do not send the entire product list. For example: to move the product at index 1 to index N, send a single move for that product with `newPosition: N`.
-	 * - Each move is applied sequentially in the order provided.
-	 * - `newPosition` is a zero-based index within the collection at the moment the move is applied (after any prior moves in the list).
-	 * - Products not included in `moves` keep their relative order, aside from any displacement caused by the moves.
-	 * - If `newPosition` is greater than or equal to the number of products, the product is placed at the end.
-	 *
-	 * Example:
-	 * - Initial order: [A, B, C, D, E] (indices 0..4)
-	 * - Moves (applied in order):
-	 *   - E -> newPosition: 1
-	 *   - C -> newPosition: 4
-	 * - Result: [A, E, B, D, C]
-	 *
-	 * Displaced products will have their position altered in a consistent manner with no gaps.
+	 * Positions are zero-based indexes in the collection's list of products. Products that the request doesn't list keep their relative order, and the reorder leaves no gaps. The description of each argument that reorders products says how it places them.
 	 */
 	collectionReorderProducts?: Maybe<CollectionReorderProductsPayload>;
 	/**
@@ -43013,6 +43281,10 @@ export type Mutation = {
 	 *
 	 * A delivery profile groups products with their shipping zones and rates. You can associate profiles with [`SellingPlanGroup`](https://shopify.dev/docs/api/admin-graphql/latest/objects/SellingPlanGroup) objects to customize shipping for subscriptions and pre-orders. Each profile contains [`DeliveryProfileLocationGroup`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DeliveryProfileLocationGroup) objects that specify which [`Location`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Location) objects ship to which [`DeliveryZone`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DeliveryZone) objects with specific [`DeliveryMethodDefinition`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DeliveryMethodDefinition) objects and rates.
 	 *
+	 * **Shops that use market-driven shipping:** If the shop uses market-driven shipping (check it with `shop { features { marketDrivenShipping } }`, see [`ShopFeatures.marketDrivenShipping`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopFeatures)), checkout combines the shipping rates and options from the shop's market configuration and app-owned delivery profiles. Zones and rates from merchant-managed delivery profiles are ignored. In practice, merchant-managed profiles are the profiles that the [`merchantOwnedOnly`](https://shopify.dev/docs/api/admin-graphql/latest/queries/deliveryProfiles#arguments-merchantOwnedOnly) filter returns. A merchant-managed profile that you create is still saved, but its zones and rates have no effect on checkout while the merchant is using market-driven shipping. They apply again if the shop reverts to the legacy shipping profile system and stops using market-driven shipping. To set shipping options for a market-driven shipping shop, use [`marketUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/marketUpdate) or [`marketCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/marketCreate) and set the `delivery.shipping` input, or target an app-owned delivery profile. The `marketDrivenShipping` check and the `delivery` input on `marketUpdate` and `marketCreate` require API version 2026-07 or later.
+	 *
+	 * **Product and variant assignment still takes effect:** Associating a product, variant or selling plan group moves it out of its current profile, including a profile that an app manages. That can change the rates buyers see at checkout.
+	 *
 	 * Learn more about [building delivery profiles](https://shopify.dev/docs/apps/build/purchase-options/deferred/delivery-and-deferment/build-delivery-profiles).
 	 */
 	deliveryProfileCreate?: Maybe<DeliveryProfileCreatePayload>;
@@ -43024,6 +43296,10 @@ export type Mutation = {
 	 * Modify location groups to control which fulfillment [`Location`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Location) objects serve specific geographic areas. Add or remove shipping zones with custom countries and provinces. Create or update shipping methods with rate definitions and delivery conditions. Associate or dissociate [`ProductVariant`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant) objects and [`SellingPlanGroup`](https://shopify.dev/docs/api/admin-graphql/latest/objects/SellingPlanGroup) objects to determine which products use this profile's shipping rules.
 	 *
 	 * The mutation supports partial updates through dedicated input fields for creating, updating, and deleting specific components without affecting the entire profile structure.
+	 *
+	 * **Shops that use market-driven shipping:** If the shop uses market-driven shipping (check it with `shop { features { marketDrivenShipping } }`, see [`ShopFeatures.marketDrivenShipping`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopFeatures)), checkout combines the shipping rates and options from the shop's market configuration and app-owned delivery profiles. Zones and rates from merchant-managed delivery profiles are ignored. In practice, merchant-managed profiles are the profiles that the [`merchantOwnedOnly`](https://shopify.dev/docs/api/admin-graphql/latest/queries/deliveryProfiles#arguments-merchantOwnedOnly) filter returns. Changes to the zones, rates, method definitions and conditions of these profiles are still saved, but they have no effect on checkout while the merchant is using market-driven shipping. The changes apply again if the shop reverts to the legacy shipping profile system and stops using market-driven shipping. To modify shipping options for market-driven shipping shop, use [`marketUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/marketUpdate) and set the `delivery.shipping` input, or target an app-owned delivery profile. The `marketDrivenShipping` check and the `delivery` input on `marketUpdate` require API version 2026-07 or later.
+	 *
+	 * **Product and variant assignment still takes effect:** Associating a product, variant or selling plan group moves it out of its current profile, including a profile that an app manages. That can change the rates buyers see at checkout.
 	 *
 	 * Learn more about [building delivery profiles](https://shopify.dev/docs/apps/build/purchase-options/deferred/delivery-and-deferment/build-delivery-profiles).
 	 */
@@ -43412,6 +43688,8 @@ export type Mutation = {
 	 * > Note:
 	 * > When you create a draft order, you can't [reserve or hold inventory](https://shopify.dev/docs/apps/build/orders-fulfillment/inventory-management-apps#inventory-states) for the items in the order by default.
 	 * > However, you can reserve inventory using the [`reserveInventoryUntil`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/draftOrderCreate#arguments-input.fields.reserveInventoryUntil) input.
+	 *
+	 * A staff member needs the `apply_discounts_to_draft_orders` permission to add discounts.
 	 */
 	draftOrderCreate?: Maybe<DraftOrderCreatePayload>;
 	/** Creates a draft order from order. */
@@ -43433,6 +43711,8 @@ export type Mutation = {
 	 * and the draft is updated before the checkout completes. This will not interfere with the checkout and order
 	 * creation, but if the link from draft to checkout is broken the draft will remain open even after the order is
 	 * created.
+	 *
+	 * A staff member needs the `apply_discounts_to_draft_orders` permission to add discounts.
 	 */
 	draftOrderUpdate?: Maybe<DraftOrderUpdatePayload>;
 	/**
@@ -43866,7 +44146,7 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of version `2026-01`, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of version `2026-04`, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of version `2026-07`, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 *
 	 * Learn more about [managing inventory quantities and states](https://shopify.dev/docs/apps/build/orders-fulfillment/inventory-management-apps/manage-quantities-states).
@@ -43881,7 +44161,7 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of version `2026-01`, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of version `2026-04`, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of version `2026-07`, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 */
 	inventoryAdjustQuantities?: Maybe<InventoryAdjustQuantitiesPayload>;
@@ -43904,8 +44184,9 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of version `2026-01`, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of version `2026-04`, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of version `2026-07`, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
+	 * @deprecated Use `inventoryBinMoveCreate` instead.
 	 */
 	inventoryMoveQuantities?: Maybe<InventoryMoveQuantitiesPayload>;
 	/**
@@ -43915,21 +44196,21 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
-	 * @deprecated Use `inventorySetQuantities` to set on_hand or available quantites instead.
+	 * @deprecated Use inventory counts (`inventoryCountCreate`) to set on-hand quantities, and `inventorySetQuantities` to set available quantities.
 	 */
 	inventorySetOnHandQuantities?: Maybe<InventorySetOnHandQuantitiesPayload>;
 	/**
 	 * Set quantities of specified name using absolute values. This mutation supports compare-and-swap (CAS) functionality to handle
 	 * concurrent requests properly.
 	 *
-	 * As of 2026-04, each quantity in `quantities` must include a `changeFromQuantity` value. The mutation only updates the
+	 * As of 2026-07, each quantity in `quantities` must include a `changeFromQuantity` value. The mutation only updates the
 	 * quantity if the persisted quantity matches `changeFromQuantity`, and otherwise returns a `CHANGE_FROM_QUANTITY_STALE` error.
 	 * In order to opt out of the check for a quantity, explicitly pass `null` as its `changeFromQuantity`. Omitting
 	 * `changeFromQuantity` returns an error.
 	 *
-	 * Before 2026-04, if `ignoreCompareQuantity` is not set to true,
+	 * Before 2026-07, if `ignoreCompareQuantity` is not set to true,
 	 * the mutation will only update the quantity if the persisted quantity matches the `compareQuantity` value.
 	 * If the `compareQuantity` value does not match the persisted value, the mutation will return an error. In order to opt out
 	 * of the `compareQuantity` check, the `ignoreCompareQuantity` argument can be set to true.
@@ -43940,14 +44221,14 @@ export type Mutation = {
 	 * >
 	 * >
 	 * > Opting out of the compare-and-swap check can lead to inaccurate inventory quantities if multiple requests are made concurrently.
-	 * > It is recommended to always pass the expected current quantity as `changeFromQuantity` (or `compareQuantity` before 2026-04)
+	 * > It is recommended to always pass the expected current quantity as `changeFromQuantity` (or `compareQuantity` before 2026-07)
 	 * > to ensure the accuracy of the inventory quantities, and to opt out of the check (with a `null` `changeFromQuantity`, or
-	 * > `ignoreCompareQuantity` before 2026-04) only when necessary.
+	 * > `ignoreCompareQuantity` before 2026-07) only when necessary.
 	 * > For more information, refer to the [compare and swap documentation](https://shopify.dev/docs/apps/build/orders-fulfillment/inventory-management-apps/manage-quantities-states#compare-and-swap).
 	 *
 	 * > Caution:
 	 * > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 */
 	inventorySetQuantities?: Maybe<InventorySetQuantitiesPayload>;
@@ -43956,7 +44237,7 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 */
 	inventoryShipmentAddItems?: Maybe<InventoryShipmentAddItemsPayload>;
@@ -43965,7 +44246,7 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 */
 	inventoryShipmentCreate?: Maybe<InventoryShipmentCreatePayload>;
@@ -43974,7 +44255,7 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 */
 	inventoryShipmentCreateInTransit?: Maybe<InventoryShipmentCreateInTransitPayload>;
@@ -43987,7 +44268,7 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 */
 	inventoryShipmentReceive?: Maybe<InventoryShipmentReceivePayload>;
@@ -44008,7 +44289,7 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of version `2026-01`, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of version `2026-04`, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of version `2026-07`, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 */
 	inventoryTransferCreate?: Maybe<InventoryTransferCreatePayload>;
@@ -44017,7 +44298,7 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 */
 	inventoryTransferCreateAsReadyToShip?: Maybe<InventoryTransferCreateAsReadyToShipPayload>;
@@ -44029,7 +44310,7 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 */
 	inventoryTransferDuplicate?: Maybe<InventoryTransferDuplicatePayload>;
@@ -44079,7 +44360,7 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 */
 	inventoryTransferSetItems?: Maybe<InventoryTransferSetItemsPayload>;
@@ -44091,7 +44372,7 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 */
 	locationActivate?: Maybe<LocationActivatePayload>;
@@ -44106,7 +44387,7 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 */
 	locationDeactivate?: Maybe<LocationDeactivatePayload>;
@@ -44556,14 +44837,14 @@ export type Mutation = {
 	 * Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders).
 	 */
 	orderEditCommit?: Maybe<OrderEditCommitPayload>;
-	/** Removes a discount on the current order edit. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing). */
+	/** Removes a discount on the current order edit. Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders). */
 	orderEditRemoveDiscount?: Maybe<OrderEditRemoveDiscountPayload>;
 	/**
 	 * Removes a line item discount that was applied as part of an order edit.
 	 * @deprecated Use `orderEditRemoveDiscount` instead.
 	 */
 	orderEditRemoveLineItemDiscount?: Maybe<OrderEditRemoveLineItemDiscountPayload>;
-	/** Removes a shipping line from an existing order. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing). */
+	/** Removes a shipping line from an existing order. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders). */
 	orderEditRemoveShippingLine?: Maybe<OrderEditRemoveShippingLinePayload>;
 	/**
 	 * Sets the quantity of a line item on an order that's being edited. Use this mutation to increase, decrease, or remove items by adjusting their quantities.
@@ -44579,9 +44860,9 @@ export type Mutation = {
 	 * Learn more about [editing workflows for existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders).
 	 */
 	orderEditSetQuantity?: Maybe<OrderEditSetQuantityPayload>;
-	/** Updates a manual line level discount on the current order edit. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing). */
+	/** Updates a manual discount on the current order edit. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders). */
 	orderEditUpdateDiscount?: Maybe<OrderEditUpdateDiscountPayload>;
-	/** Updates a shipping line on the current order edit. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing). */
+	/** Updates a shipping line on the current order edit. Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders). */
 	orderEditUpdateShippingLine?: Maybe<OrderEditUpdateShippingLinePayload>;
 	/**
 	 * Sends an email invoice for an [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order).
@@ -44714,7 +44995,7 @@ export type Mutation = {
 	pointOfSaleDevicePaymentSessionClose?: Maybe<PointOfSaleDevicePaymentSessionClosePayload>;
 	/** Records a mid-session cash count for a point of sale device payment session. */
 	pointOfSaleDevicePaymentSessionCount?: Maybe<PointOfSaleDevicePaymentSessionCountPayload>;
-	/** Opens a point of sale device payment session. */
+	/** Opens a point of sale device payment session. Returns an access denied error, and doesn't open the session, if the device's location or its cash drawer's location doesn't have a POS Pro subscription. */
 	pointOfSaleDevicePaymentSessionOpen?: Maybe<PointOfSaleDevicePaymentSessionOpenPayload>;
 	/** Installs storefront generation preview for shop. */
 	previewInstall?: Maybe<PreviewInstallPayload>;
@@ -45032,7 +45313,7 @@ export type Mutation = {
 	 *
 	 * The `productOptionsReorder` mutation accepts a list of product options, each identified by `id` or `name`, and an
 	 * optional list of values (also by `id` or `name`) specifying the new order. The order of options in the
-	 * mutation's input determines their new positions (for example, the first option becomes `option1`).
+	 * mutation's input determines their new positions.
 	 * The order of values within each option determines their new positions. The mutation recalculates the order of
 	 * variants based on the new option and value order.
 	 *
@@ -45151,12 +45432,10 @@ export type Mutation = {
 	 */
 	productUnpublish?: Maybe<ProductUnpublishPayload>;
 	/**
-	 * Updates a [product](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product)
-	 * with attributes such as title, description, vendor, and media.
-	 *
-	 * The `productUpdate` mutation helps you modify many products at once, avoiding the tedious or time-consuming
-	 * process of updating them one by one in the Shopify admin. Common examples including updating
-	 * product details like status or tags.
+	 * Updates one [product](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product),
+	 * including attributes such as its title, description, vendor, status, tags, and media. To update many products,
+	 * run `productUpdate` in a
+	 * [bulk mutation operation](https://shopify.dev/docs/apps/build/apis/graphql-admin/bulk-operations/imports).
 	 *
 	 * The `productUpdate` mutation doesn't support updating
 	 * [product variants](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant).
@@ -45172,7 +45451,7 @@ export type Mutation = {
 	 * After updating a product, you can make additional changes using one of the following mutations:
 	 *
 	 * - [`productSet`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/productSet):
-	 * Used to perform multiple operations on products, such as creating or modifying product options and variants.
+	 * Creates or updates a product's options, variants, and other data in one call.
 	 * - [`publishablePublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishablePublish):
 	 * Used to publish the product and make it available to customers, if the product is currently unpublished.
 	 *
@@ -45432,7 +45711,7 @@ export type Mutation = {
 	 *
 	 * > Caution:
 	 * > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-	 * > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+	 * > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
 	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 */
 	refundCreate?: Maybe<RefundCreatePayload>;
@@ -45474,8 +45753,8 @@ export type Mutation = {
 	 */
 	returnCancel?: Maybe<ReturnCancelPayload>;
 	/**
-	 * Indicates a return is complete, either when a refund has been made and items restocked,
-	 * or simply when it has been marked as returned in the system.
+	 * Closes a return and sets its `status` to `CLOSED`.
+	 * Close a return when its work is complete, for example after you refund and restock its items.
 	 */
 	returnClose?: Maybe<ReturnClosePayload>;
 	/**
@@ -45483,6 +45762,10 @@ export type Mutation = {
 	 * [line item](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem)
 	 * that hasn't yet been refunded. If you create a return on an archived order, then the order is automatically
 	 * unarchived.
+	 *
+	 * > Caution:
+	 * > As of 2027-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
+	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 *
 	 * Use the `returnCreate` mutation when your workflow involves
 	 * [approving](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnApproveRequest) or
@@ -45511,8 +45794,10 @@ export type Mutation = {
 	returnCreate?: Maybe<ReturnCreatePayload>;
 	/**
 	 * Declines a return on an order.
-	 * When a return is declined, each `ReturnLineItem.fulfillmentLineItem` can be associated to a new return.
-	 * Use the `ReturnCreate` or `ReturnRequest` mutation to initiate a new return.
+	 * When a return is declined, you can add each `ReturnLineItem.fulfillmentLineItem` to a new return.
+	 * Use the [`returnCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnCreate)
+	 * or [`returnRequest`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnRequest)
+	 * mutation to start a new return.
 	 */
 	returnDeclineRequest?: Maybe<ReturnDeclineRequestPayload>;
 	/**
@@ -45528,6 +45813,10 @@ export type Mutation = {
 	returnLineItemRemoveFromReturn?: Maybe<ReturnLineItemRemoveFromReturnPayload>;
 	/**
 	 * Processes a return by confirming which items customers return and exchange, handling their disposition, and optionally issuing refunds. This mutation confirms the quantities for [`ReturnLineItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem) and [`ExchangeLineItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ExchangeLineItem) objects previously created on the [`Return`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Return).
+	 *
+	 * > Caution:
+	 * > As of 2027-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
+	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 *
 	 * For returned items, you specify how to handle them through dispositions such as restocking or disposal. The mutation creates [`FulfillmentOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder) objects for exchange items and records all transactions in the merchant's financial reports. You can optionally issue refunds through financial transfers, apply refund duties, and refund shipping costs.
 	 *
@@ -45553,6 +45842,10 @@ export type Mutation = {
 	returnReopen?: Maybe<ReturnReopenPayload>;
 	/**
 	 * Creates a return request that requires merchant approval before processing. The return has its status set to `REQUESTED` and the merchant must approve or decline it.
+	 *
+	 * > Caution:
+	 * > As of 2027-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
+	 * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
 	 *
 	 * Use this mutation when customers initiate returns that need review. After creating a requested return, use [`returnApproveRequest`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnApproveRequest) to approve it or [`returnDeclineRequest`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnDeclineRequest) to decline it.
 	 *
@@ -45647,6 +45940,7 @@ export type Mutation = {
 	 * A shipping label can be purchased only when the fulfillment order meets the following criteria:
 	 *
 	 * - The fulfillment order is fulfillable and requires shipping.
+	 * - The fulfillment order isn't assigned to a fulfillment service location that an app manages.
 	 * - The order has a destination shipping address.
 	 * - The fulfillment order has an assigned location that can be used as the origin address.
 	 * - The shipment has a valid shipping date, package, weight, and required customs information.
@@ -46020,6 +46314,8 @@ export type Mutation = {
 	 * Creates or updates translations for a resource's [translatable content](https://shopify.dev/docs/api/admin-graphql/latest/objects/TranslatableContent).
 	 *
 	 * Each translation requires a digest value from the resource's translatable content. Use the [`translatableResource`](https://shopify.dev/docs/api/admin-graphql/latest/queries/translatableResource) query to get a resource's translatable content and digest values before creating translations. You can optionally scope translations to specific markets using the `marketId` field in each translation input.
+	 *
+	 * To adapt content for a single market, include `marketId` in the translation input. An adaptation can use any enabled locale. With the shop's primary locale, it changes the original content for that market only. For each field, buyers get the adaptation of the highest-priority market that they match, then the translation, then the original content. A primary-locale adaptation can also reach buyers in that market who use another language: when the field has no translation in their language, the fallback uses the adaptation before the original content. Some fields, such as handles, can't be adapted for a market and return `RESOURCE_NOT_MARKET_CUSTOMIZABLE`. Image alt text can be adapted only when localized media is on for the shop. Primary-locale market adaptations of theme templates, section groups, and theme settings are saved on any shop, but buyers see them only on plans that include market-specific theme customization.
 	 *
 	 * Learn more about [managing translations](https://shopify.dev/docs/apps/build/markets/manage-translated-content).
 	 */
@@ -49664,7 +49960,7 @@ export type OptionUpdateInput = {
 export type OptionValueCreateInput = {
 	/** Metafield value associated with an option. */
 	linkedMetafieldValue?: InputMaybe<Scalars["String"]["input"]>;
-	/** Value associated with an option. */
+	/** Value associated with an option. Case-sensitive. */
 	name?: InputMaybe<Scalars["String"]["input"]>;
 };
 
@@ -49680,7 +49976,7 @@ export type OptionValueReorderInput = {
 export type OptionValueSetInput = {
 	/** Specifies the product option value. */
 	id?: InputMaybe<Scalars["ID"]["input"]>;
-	/** Value associated with an option. */
+	/** Value associated with an option. Case-sensitive. */
 	name?: InputMaybe<Scalars["String"]["input"]>;
 };
 
@@ -49690,7 +49986,7 @@ export type OptionValueUpdateInput = {
 	id: Scalars["ID"]["input"];
 	/** Metafield value associated with an option. */
 	linkedMetafieldValue?: InputMaybe<Scalars["String"]["input"]>;
-	/** Value associated with an option. */
+	/** Value associated with an option. Case-sensitive. */
 	name?: InputMaybe<Scalars["String"]["input"]>;
 };
 
@@ -49726,7 +50022,7 @@ export type Order = CommentEventSubject &
 	LegacyInteroperability &
 	Node & {
 		__typename?: "Order";
-		/** A list of additional fees applied to an order, such as duties, import fees, or [tax lines](https://shopify.dev/docs/api/admin-graphql/latest/objects/order#field-Order.fields.additionalFees.taxLines). */
+		/** A list of additional fees applied to an order, such as import fees. Each fee has its own [tax lines](https://shopify.dev/docs/api/admin-graphql/latest/objects/AdditionalFee#field-AdditionalFee.fields.taxLines). Duties aren't additional fees. Use [`LineItem.duties`](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem#field-LineItem.fields.duties) to get duties. */
 		additionalFees: Array<AdditionalFee>;
 		/** A list of sales agreements associated with the order, such as contracts defining payment terms, or delivery schedules between merchants and customers. */
 		agreements: SalesAgreementConnection;
@@ -49829,7 +50125,7 @@ export type Order = CommentEventSubject &
 		 * Tax line prices represent the total price for all tax lines with the same `rate` and `title`.
 		 */
 		currentTaxLines: Array<TaxLine>;
-		/** The current total of all additional fees for an order, after any returns or modifications. Modifications include returns, refunds, order edits, and cancellations. Additional fees can include charges such as duties, import fees, and special handling. */
+		/** The current total of all additional fees for an order, after any returns or modifications. Modifications include returns, refunds, order edits, and cancellations. Additional fees can include charges such as import fees and special handling. This total doesn't include duties. */
 		currentTotalAdditionalFeesSet?: Maybe<MoneyBag>;
 		/**
 		 * The total amount discounted on the order after returns and refunds, in shop and presentment currencies.
@@ -50124,7 +50420,7 @@ export type Order = CommentEventSubject &
 		 * Refunds represent money returned to customers for returned items, cancellations, or adjustments.
 		 */
 		refunds: Array<Refund>;
-		/** The URL of the source that the order originated from, if found in the domain registry. Returns `null` if the source URL isn't in the domain registry. */
+		/** The URL of the source that the order originated from, as set by the app that created the order. The URL isn't always secure: it can use `http`, and Shopify doesn't verify that the app owns the URL's domain. Check that the URL uses `https` before you link to it. A URL without a scheme is returned with `https`. Returns `null` if the order was created more than 30 days ago, if the URL isn't a valid `http` or `https` URL, or if the app that created the order isn't a sales channel. */
 		registeredSourceUrl?: Maybe<Scalars["URL"]["output"]>;
 		/** The buyer-initiated requested order edits on unfulfilled line items for this order. */
 		requestedOrderEdits: RequestedOrderEditConnection;
@@ -50183,6 +50479,8 @@ export type Order = CommentEventSubject &
 		 * The shipping methods applied to the order.
 		 * Each shipping line represents a shipping option chosen during checkout, including the carrier, service level, and cost.
 		 * Use this to understand shipping charges and delivery options for the order.
+		 * Line items of more than one fulfillment order can point to the same shipping line (`FulfillmentOrderLineItem.shippingLine`).
+		 * The GraphQL Admin API doesn't return each location's part of that shipping line's price.
 		 */
 		shippingLines: ShippingLineConnection;
 		/**
@@ -51022,6 +51320,8 @@ export type OrderAdjustment = Node & {
 	__typename?: "OrderAdjustment";
 	/** The amount of the order adjustment in shop and presentment currencies. */
 	amountSet: MoneyBag;
+	/** The date and time when the order adjustment was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** An optional reason that explains a discrepancy between calculated and actual refund amounts. */
@@ -51083,6 +51383,8 @@ export type OrderAgreement = SalesAgreement & {
 	__typename?: "OrderAgreement";
 	/** The application that created the agreement. */
 	app?: Maybe<App>;
+	/** The date and time when the sales agreement was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The date and time at which the agreement occurred. */
 	happenedAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the agreement. */
@@ -51140,6 +51442,8 @@ export type OrderAttribution = {
  */
 export type OrderAttributionDefinition = Node & {
 	__typename?: "OrderAttributionDefinition";
+	/** The date and time when the order attribution definition was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A human-readable name for the definition, displayed in Shopify Admin and on order details. */
 	displayName: Scalars["String"]["output"];
 	/** A unique identifier for the definition, scoped to the calling app on a single shop. Used as the `attribution_handle` value when an app attributes an order to this definition. */
@@ -51521,7 +51825,9 @@ export type OrderCreateFulfillmentInput = {
 	 * The same tracking company will be applied to all tracking numbers specified.
 	 *
 	 * For tracking companies whose `shipment_status` field is updated automatically, see
-	 * [Tracking companies with automatic tracking updates](https://shopify.dev/api/admin-graphql/latest/objects/FulfillmentTrackingInfo#tracking-companies-with-automatic-tracking-updates).
+	 * [Supported carriers for shipment tracking](https://help.shopify.com/manual/fulfillment/fulfilling-orders/single-fulfillment#supported-tracking-carriers) in the Shopify Help Center.
+	 * The Help Center shows carrier names as merchants see them, which can differ from the API values.
+	 * When you send a tracking company, use the name from [the list](https://shopify.dev/api/admin-graphql/latest/objects/FulfillmentTrackingInfo#supported-tracking-companies).
 	 *
 	 * > Note:
 	 * > Send the tracking company name exactly as written in
@@ -51619,7 +51925,12 @@ export type OrderCreateLineItemInput = {
 	properties?: InputMaybe<Array<OrderCreateLineItemPropertyInput>>;
 	/** The number of items that were purchased. */
 	quantity: Scalars["Int"]["input"];
-	/** Whether the item requires shipping. */
+	/**
+	 * Whether the item requires physical delivery or pickup. Set to `true` for physical items, including items
+	 * collected at a pickup location, and `false` for non-physical items such as digital products or services.
+	 *
+	 * If omitted, defaults to `false`. The value isn't inherited from the product variant.
+	 */
 	requiresShipping?: InputMaybe<Scalars["Boolean"]["input"]>;
 	/** The item's SKU (stock keeping unit). */
 	sku?: InputMaybe<Scalars["String"]["input"]>;
@@ -51703,7 +52014,7 @@ export enum OrderCreateMandatePaymentUserErrorCode {
 	OrderMandatePaymentErrorCode = "ORDER_MANDATE_PAYMENT_ERROR_CODE",
 }
 
-/** An error that occurs during the execution of a order create manual payment mutation. */
+/** An error that occurs during the execution of an order create manual payment mutation. */
 export type OrderCreateManualPaymentOrderCreateManualPaymentError = DisplayableError & {
 	__typename?: "OrderCreateManualPaymentOrderCreateManualPaymentError";
 	/** The error code. */
@@ -52256,6 +52567,8 @@ export type OrderEditAgreement = SalesAgreement & {
 	__typename?: "OrderEditAgreement";
 	/** The application that created the agreement. */
 	app?: Maybe<App>;
+	/** The date and time when the sales agreement was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The date and time at which the agreement occurred. */
 	happenedAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the agreement. */
@@ -52277,13 +52590,13 @@ export type OrderEditAgreementSalesArgs = {
 	reverse?: InputMaybe<Scalars["Boolean"]["input"]>;
 };
 
-/** The input fields used to add a discount during an order edit. */
+/** The input fields used to add a discount during an order edit. Provide either `fixedValue` or `percentValue`, not both. */
 export type OrderEditAppliedDiscountInput = {
 	/** The description of the discount. */
 	description?: InputMaybe<Scalars["String"]["input"]>;
-	/** The value of the discount as a fixed amount. */
+	/** The value of the discount as a fixed amount. Must be greater than 0 and in the order's presentment currency. */
 	fixedValue?: InputMaybe<MoneyInput>;
-	/** The value of the discount as a percentage. */
+	/** The value of the discount as a percentage, greater than 0 and at most 100. For example, `10` is 10%. */
 	percentValue?: InputMaybe<Scalars["Float"]["input"]>;
 };
 
@@ -52465,7 +52778,7 @@ export enum OrderEditUpdateShippingLineUserErrorCode {
 	Invalid = "INVALID",
 }
 
-/** The input fields for identifying a order. */
+/** The input fields for identifying an order. */
 export type OrderIdentifierInput = {
 	/** The [custom ID](https://shopify.dev/docs/apps/build/custom-data/metafields/working-with-custom-ids) of the order. */
 	customId?: InputMaybe<UniqueMetafieldValueInput>;
@@ -52792,7 +53105,7 @@ export enum OrderSortKeys {
 	UpdatedAt = "UPDATED_AT",
 }
 
-/** A change that has been applied to an order. */
+/** A change that an order edit stages. The change is applied to the order when you commit the edit with the [`orderEditCommit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderEditCommit) mutation. */
 export type OrderStagedChange =
 	| OrderStagedChangeAddCustomItem
 	| OrderStagedChangeAddLineItemDiscount
@@ -52810,6 +53123,8 @@ export type OrderStagedChange =
  */
 export type OrderStagedChangeAddCustomItem = {
 	__typename?: "OrderStagedChangeAddCustomItem";
+	/** The date and time when the staged change was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The price of an individual item without any discounts applied. This value can't be negative. */
 	originalUnitPrice: MoneyV2;
 	/** The quantity of the custom item to add to the order. This value must be greater than zero. */
@@ -52821,6 +53136,8 @@ export type OrderStagedChangeAddCustomItem = {
 /** The discount applied to an item that was added during the current order edit. */
 export type OrderStagedChangeAddLineItemDiscount = {
 	__typename?: "OrderStagedChangeAddLineItemDiscount";
+	/** The date and time when the staged change was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The description of the discount. */
 	description: Scalars["String"]["output"];
 	/** A globally-unique ID. */
@@ -52835,6 +53152,8 @@ export type OrderStagedChangeAddLineItemDiscount = {
  */
 export type OrderStagedChangeAddShippingLine = {
 	__typename?: "OrderStagedChangeAddShippingLine";
+	/** The date and time when the staged change was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The phone number at the shipping address. */
 	phone?: Maybe<Scalars["String"]["output"]>;
 	/** The shipping line's title that's shown to the buyer. */
@@ -52848,6 +53167,8 @@ export type OrderStagedChangeAddShippingLine = {
 /** A change to the order representing the addition of an existing product variant. */
 export type OrderStagedChangeAddVariant = {
 	__typename?: "OrderStagedChangeAddVariant";
+	/** The date and time when the staged change was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The quantity of the product variant that was added. */
 	quantity: Scalars["Int"]["output"];
 	/** The product variant that was added. */
@@ -52865,9 +53186,11 @@ export type OrderStagedChangeConnection = {
 	pageInfo: PageInfo;
 };
 
-/** An removal of items from an existing line item on the order. */
+/** A removal of items from an existing line item on the order. */
 export type OrderStagedChangeDecrementItem = {
 	__typename?: "OrderStagedChangeDecrementItem";
+	/** The date and time when the staged change was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The number of items removed. */
 	delta: Scalars["Int"]["output"];
 	/** The original line item. */
@@ -52888,6 +53211,8 @@ export type OrderStagedChangeEdge = {
 /** An addition of items to an existing line item on the order. */
 export type OrderStagedChangeIncrementItem = {
 	__typename?: "OrderStagedChangeIncrementItem";
+	/** The date and time when the staged change was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The number of items added. */
 	delta: Scalars["Int"]["output"];
 	/** The original line item. */
@@ -52897,6 +53222,8 @@ export type OrderStagedChangeIncrementItem = {
 /** A discount application removed during an order edit. */
 export type OrderStagedChangeRemoveDiscount = {
 	__typename?: "OrderStagedChangeRemoveDiscount";
+	/** The date and time when the staged change was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The removed discount application. */
 	discountApplication: DiscountApplication;
 };
@@ -52904,6 +53231,8 @@ export type OrderStagedChangeRemoveDiscount = {
 /** A shipping line removed during an order edit. */
 export type OrderStagedChangeRemoveShippingLine = {
 	__typename?: "OrderStagedChangeRemoveShippingLine";
+	/** The date and time when the staged change was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The removed shipping line. */
 	shippingLine: ShippingLine;
 };
@@ -53250,6 +53579,8 @@ export type PackageInfoInput = {
  * A standalone content page in the online store. Pages display HTML-formatted content for informational pages like "About Us", contact information, or shipping policies.
  *
  * Each page has a unique handle for URL routing and supports custom template suffixes for specialized layouts. Pages can be published or hidden, and include creation and update timestamps.
+ *
+ * A page's search engine title and meta description are stored in the `title_tag` and `description_tag` metafields in the `global` namespace (`single_line_text_field`). Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type Page = HasEvents &
 	HasMetafieldDefinitions &
@@ -53312,6 +53643,8 @@ export type Page = HasEvents &
  * A standalone content page in the online store. Pages display HTML-formatted content for informational pages like "About Us", contact information, or shipping policies.
  *
  * Each page has a unique handle for URL routing and supports custom template suffixes for specialized layouts. Pages can be published or hidden, and include creation and update timestamps.
+ *
+ * A page's search engine title and meta description are stored in the `title_tag` and `description_tag` metafields in the `global` namespace (`single_line_text_field`). Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type PageEventsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -53327,6 +53660,8 @@ export type PageEventsArgs = {
  * A standalone content page in the online store. Pages display HTML-formatted content for informational pages like "About Us", contact information, or shipping policies.
  *
  * Each page has a unique handle for URL routing and supports custom template suffixes for specialized layouts. Pages can be published or hidden, and include creation and update timestamps.
+ *
+ * A page's search engine title and meta description are stored in the `title_tag` and `description_tag` metafields in the `global` namespace (`single_line_text_field`). Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type PageMetafieldArgs = {
 	key: Scalars["String"]["input"];
@@ -53337,6 +53672,8 @@ export type PageMetafieldArgs = {
  * A standalone content page in the online store. Pages display HTML-formatted content for informational pages like "About Us", contact information, or shipping policies.
  *
  * Each page has a unique handle for URL routing and supports custom template suffixes for specialized layouts. Pages can be published or hidden, and include creation and update timestamps.
+ *
+ * A page's search engine title and meta description are stored in the `title_tag` and `description_tag` metafields in the `global` namespace (`single_line_text_field`). Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type PageMetafieldDefinitionsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -53354,6 +53691,8 @@ export type PageMetafieldDefinitionsArgs = {
  * A standalone content page in the online store. Pages display HTML-formatted content for informational pages like "About Us", contact information, or shipping policies.
  *
  * Each page has a unique handle for URL routing and supports custom template suffixes for specialized layouts. Pages can be published or hidden, and include creation and update timestamps.
+ *
+ * A page's search engine title and meta description are stored in the `title_tag` and `description_tag` metafields in the `global` namespace (`single_line_text_field`). Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type PageMetafieldsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -53369,6 +53708,8 @@ export type PageMetafieldsArgs = {
  * A standalone content page in the online store. Pages display HTML-formatted content for informational pages like "About Us", contact information, or shipping policies.
  *
  * Each page has a unique handle for URL routing and supports custom template suffixes for specialized layouts. Pages can be published or hidden, and include creation and update timestamps.
+ *
+ * A page's search engine title and meta description are stored in the `title_tag` and `description_tag` metafields in the `global` namespace (`single_line_text_field`). Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
  */
 export type PageTranslationsArgs = {
 	locale: Scalars["String"]["input"];
@@ -53594,6 +53935,8 @@ export type PaymentCustomization = HasMetafieldDefinitions &
 	HasMetafields &
 	Node & {
 		__typename?: "PaymentCustomization";
+		/** The date and time when the payment customization was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The enabled status of the payment customization. */
 		enabled: Scalars["Boolean"]["output"];
 		/** The error history on the most recent version of the payment customization. */
@@ -53821,6 +54164,8 @@ export type PaymentMandate = Node & {
  */
 export type PaymentMandateResource = {
 	__typename?: "PaymentMandateResource";
+	/** The date and time when the payment mandate was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The unique ID of the payment mandate. Matches the corresponding `CustomerPaymentMethod.id` token, so partners can identify which payment method to use for a given mandate scope (e.g., SUBSCRIPTIONS). */
 	id: Scalars["ID"]["output"];
 	/** The ID of the resource that this payment method was created for. */
@@ -53917,6 +54262,8 @@ export type PaymentSchedule = Node & {
 	balanceDue: MoneyV2;
 	/** Date and time when the payment schedule is paid or fulfilled. */
 	completedAt?: Maybe<Scalars["DateTime"]["output"]>;
+	/** The date and time when the payment schedule was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** Whether the payment schedule is due. */
 	due: Scalars["Boolean"]["output"];
 	/** Date and time when the payment schedule is due. */
@@ -54256,6 +54603,8 @@ export type PointOfSaleDevice = Node & {
 	activePaymentSession?: Maybe<PointOfSaleDevicePaymentSession>;
 	/** The cash drawer that this device is currently assigned to. Data is returned only if the device's location has a POS Pro subscription. */
 	cashDrawer?: Maybe<CashDrawer>;
+	/** The date and time when the point of sale device was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The Shopify-assigned fiscal register identifier for the device, such as Sweden's manufacturing number (tillverkningsnummer). Only present for devices at locations in countries whose fiscal regulations require registering the device with the tax authority. */
 	fiscalDeviceIdentifier?: Maybe<Scalars["String"]["output"]>;
 	/** A globally-unique ID. */
@@ -54314,7 +54663,7 @@ export type PointOfSaleDeviceEdge = {
 	node: PointOfSaleDevice;
 };
 
-/** Tracks the payment activity for a point of sale device. */
+/** Tracks the payment activity for a point of sale device. Data is returned only if the session's location has a POS Pro subscription. */
 export type PointOfSaleDevicePaymentSession = Node & {
 	__typename?: "PointOfSaleDevicePaymentSession";
 	/** The activities on the point of sale device payment session. */
@@ -54323,7 +54672,7 @@ export type PointOfSaleDevicePaymentSession = Node & {
 	cashCountedAtClose?: Maybe<MoneyV2>;
 	/** The cash that was physically counted when the point of sale device payment session was opened. */
 	cashCountedAtOpen: MoneyV2;
-	/** The cash drawer associated with the point of sale device payment session. The session's sales and cash tracking activity will affect the cash drawer's balance. */
+	/** The cash drawer associated with the point of sale device payment session. The session's sales and cash tracking activity will affect the cash drawer's balance. Returns an access denied error if the cash drawer's location doesn't have a POS Pro subscription. */
 	cashDrawer: CashDrawer;
 	/** The amount that the cash drawer balance was adjusted when the session was closed. */
 	closingAdjustment?: Maybe<MoneyV2>;
@@ -54335,6 +54684,8 @@ export type PointOfSaleDevicePaymentSession = Node & {
 	closingStaffMember?: Maybe<StaffMember>;
 	/** The time the point of sale device payment session was closed. */
 	closingTime?: Maybe<Scalars["DateTime"]["output"]>;
+	/** The date and time when the point of sale device payment session was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The currency of the point of sale device payment session. */
 	currency: Scalars["String"]["output"];
 	/** The expected cash when the point of sale device payment session was closed. */
@@ -54375,7 +54726,7 @@ export type PointOfSaleDevicePaymentSession = Node & {
 	totalsReady: Scalars["Boolean"]["output"];
 };
 
-/** Tracks the payment activity for a point of sale device. */
+/** Tracks the payment activity for a point of sale device. Data is returned only if the session's location has a POS Pro subscription. */
 export type PointOfSaleDevicePaymentSessionCashActivitiesArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
 	before?: InputMaybe<Scalars["String"]["input"]>;
@@ -54389,7 +54740,7 @@ export type PointOfSaleDevicePaymentSessionCashActivitiesArgs = {
 /** Return type for `pointOfSaleDevicePaymentSessionAdjust` mutation. */
 export type PointOfSaleDevicePaymentSessionAdjustPayload = {
 	__typename?: "PointOfSaleDevicePaymentSessionAdjustPayload";
-	/** The adjusted point of sale device payment session. */
+	/** The adjusted point of sale device payment session. Returns `null` if the session's location doesn't have a POS Pro subscription, even though the adjustment is added. */
 	pointOfSaleDevicePaymentSession?: Maybe<PointOfSaleDevicePaymentSession>;
 	/** The list of errors that occurred from executing the mutation. */
 	userErrors: Array<UserError>;
@@ -54398,7 +54749,7 @@ export type PointOfSaleDevicePaymentSessionAdjustPayload = {
 /** Return type for `pointOfSaleDevicePaymentSessionClose` mutation. */
 export type PointOfSaleDevicePaymentSessionClosePayload = {
 	__typename?: "PointOfSaleDevicePaymentSessionClosePayload";
-	/** The closed point of sale device payment session. */
+	/** The closed point of sale device payment session. Returns `null` if the session's location doesn't have a POS Pro subscription, even though the session is closed. */
 	pointOfSaleDevicePaymentSession?: Maybe<PointOfSaleDevicePaymentSession>;
 	/** The list of errors that occurred from executing the mutation. */
 	userErrors: Array<PointOfSaleDevicePaymentSessionCloseUserError>;
@@ -54449,7 +54800,7 @@ export type PointOfSaleDevicePaymentSessionConnection = {
 /** Return type for `pointOfSaleDevicePaymentSessionCount` mutation. */
 export type PointOfSaleDevicePaymentSessionCountPayload = {
 	__typename?: "PointOfSaleDevicePaymentSessionCountPayload";
-	/** The point of sale device payment session after recording the count. */
+	/** The point of sale device payment session after recording the count. Returns `null` if the session's location doesn't have a POS Pro subscription, even though the count is recorded. */
 	pointOfSaleDevicePaymentSession?: Maybe<PointOfSaleDevicePaymentSession>;
 	/** The list of errors that occurred from executing the mutation. */
 	userErrors: Array<PointOfSaleDevicePaymentSessionCountUserError>;
@@ -54714,7 +55065,7 @@ export type PriceListAdjustmentSettingsInput = {
 	compareAtMode?: PriceListCompareAtMode;
 };
 
-/** Represents a percentage price adjustment type. */
+/** Represents the type of a price list adjustment. */
 export enum PriceListAdjustmentType {
 	/** Percentage decrease type. Prices will have a lower value. */
 	PercentageDecrease = "PERCENTAGE_DECREASE",
@@ -54743,7 +55094,7 @@ export type PriceListConnection = {
 
 /** The input fields to create a price list. */
 export type PriceListCreateInput = {
-	/** The ID of the catalog to associate with this price list.If the catalog was already associated with another price list then it will be unlinked. */
+	/** The ID of the catalog to associate with this price list. If the catalog was already associated with another price list then it will be unlinked. */
 	catalogId?: InputMaybe<Scalars["ID"]["input"]>;
 	/** Three letter currency code for fixed prices associated with this price list. */
 	currency: CurrencyCode;
@@ -55001,6 +55352,8 @@ export type PriceListProductPriceInput = {
 
 /** The set of valid sort keys for the PriceList query. */
 export enum PriceListSortKeys {
+	/** Sort by the `created_at` value. */
+	CreatedAt = "CREATED_AT",
 	/** Sort by the `id` value. */
 	Id = "ID",
 	/** Sort by the `name` value. */
@@ -57123,7 +57476,11 @@ export type ProductCreateInput = {
 	 * for the purposes of adding and storing additional information.
 	 */
 	metafields?: InputMaybe<Array<MetafieldInput>>;
-	/** A list of product options and option values. Maximum product options: three. There's no limit on the number of option values. */
+	/**
+	 * A list of product options and option values. The limit on the number of options is defined by the
+	 * [shop's resource limits for product options](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop#field-resourcelimits) (`Shop.resourceLimits.maxProductOptions`).
+	 * There's no limit on the number of option values.
+	 */
 	productOptions?: InputMaybe<Array<OptionCreateInput>>;
 	/**
 	 * The [product type](https://help.shopify.com/manual/products/details/product-type)
@@ -57385,6 +57742,8 @@ export type ProductFeed = Node & {
 	channelId: Scalars["ID"]["output"];
 	/** The country of the product feed. */
 	country?: Maybe<CountryCode>;
+	/** The date and time when the product feed was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The language of the product feed. */
@@ -57587,7 +57946,9 @@ export type ProductInput = {
 	 */
 	metafields?: InputMaybe<Array<MetafieldInput>>;
 	/**
-	 * A list of product options and option values. Maximum product options: three. There's no limit on the number of option values.
+	 * A list of product options and option values. The limit on the number of options is defined by the
+	 * [shop's resource limits for product options](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop#field-resourcelimits) (`Shop.resourceLimits.maxProductOptions`).
+	 * There's no limit on the number of option values.
 	 * This input is supported only with the [`productCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/productCreate)
 	 * mutation.
 	 */
@@ -57865,7 +58226,7 @@ export type ProductOptionValue = HasPublishedTranslations &
 		id: Scalars["ID"]["output"];
 		/** The value of the linked metafield. */
 		linkedMetafieldValue?: Maybe<Scalars["String"]["output"]>;
-		/** The name of the product option value. */
+		/** The name of the product option value. Case-sensitive. */
 		name: Scalars["String"]["output"];
 		/** The swatch associated with the product option value. */
 		swatch?: Maybe<ProductOptionValueSwatch>;
@@ -58210,6 +58571,8 @@ export type ProductSale = Sale & {
 	__typename?: "ProductSale";
 	/** The type of order action that the sale represents. */
 	actionType: SaleActionType;
+	/** The date and time when the sale was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the sale. */
 	id: Scalars["ID"]["output"];
 	/** The line item for the associated sale. */
@@ -58287,7 +58650,10 @@ export type ProductSetInput = {
 	 * Complexity cost: 0.4 per metafield.
 	 */
 	metafields?: InputMaybe<Array<MetafieldInput>>;
-	/** List of custom product options and option values (maximum of 3 per product). */
+	/**
+	 * List of custom product options and option values. The limit on the number of options is defined by the
+	 * [shop's resource limits for product options](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop#field-resourcelimits) (`Shop.resourceLimits.maxProductOptions`).
+	 */
 	productOptions?: InputMaybe<Array<OptionSetInput>>;
 	/**
 	 * The [product type](https://help.shopify.com/manual/products/details/product-type)
@@ -58528,7 +58894,7 @@ export enum ProductStatus {
 	Archived = "ARCHIVED",
 	/** The product isn't ready to sell and is unavailable to customers on sales channels and apps. By default, duplicated and unarchived products are set to draft. */
 	Draft = "DRAFT",
-	/** The product is active but you need a direct link to view it. The product doesn't show up in search, collections, or product recommendations. It will be returned in Storefront API and Liquid only when referenced individually by handle, id, or metafield reference.This status is only visible from 2025-10 and up, is translated to active in older versions and can't be changed from unlisted in older versions. */
+	/** The product is active but you need a direct link to view it. The product doesn't show up in search, collections, or product recommendations. It will be returned in Storefront API and Liquid only when referenced individually by handle, id, or metafield reference. This status is only visible from 2025-10 and up, is translated to active in older versions and can't be changed from unlisted in older versions. */
 	Unlisted = "UNLISTED",
 }
 
@@ -58771,7 +59137,7 @@ export type ProductVariant = HasEvents &
 		 * @deprecated Use `media` instead.
 		 */
 		image?: Maybe<Image>;
-		/** The inventory item, which is used to query for inventory information. */
+		/** The inventory item, which is used to query for inventory information. Use it to query the variant's weight (`measurement.weight`), unit cost (`unitCost`), and whether it requires shipping (`requiresShipping`). */
 		inventoryItem: InventoryItem;
 		/** Whether customers are allowed to place an order for the product variant when it's out of stock. */
 		inventoryPolicy: ProductVariantInventoryPolicy;
@@ -59688,6 +60054,8 @@ export type ProductVariantAppendMediaPayload = {
  */
 export type ProductVariantBarcode = {
 	__typename?: "ProductVariantBarcode";
+	/** The date and time when the barcode record was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/**
 	 * The associated standard that the barcode conforms to. Barcode types are validated against their
 	 * respective format standards. A `null` format denotes no type provided on write and the value is
@@ -59726,6 +60094,8 @@ export type ProductVariantBarcodeEdge = {
  */
 export type ProductVariantComponent = Node & {
 	__typename?: "ProductVariantComponent";
+	/** The date and time when the product variant component was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The product variant associated with the component. */
@@ -60241,7 +60611,11 @@ export type ProductVariantsBulkInput = {
 	compareAtPrice?: InputMaybe<Scalars["Money"]["input"]>;
 	/** Specifies the product variant to update or delete. */
 	id?: InputMaybe<Scalars["ID"]["input"]>;
-	/** The inventory item associated with the variant, used for unit cost. */
+	/**
+	 * The inventory item associated with the variant. Use it to set the variant's SKU, unit cost, weight,
+	 * country of origin, and whether the item is tracked or requires shipping.
+	 * `ProductVariantsBulkInput` has no `sku` field of its own.
+	 */
 	inventoryItem?: InputMaybe<InventoryItemInput>;
 	/** Whether customers are allowed to place an order for the variant when it's out of stock. Defaults to `DENY`. */
 	inventoryPolicy?: InputMaybe<ProductVariantInventoryPolicy>;
@@ -60553,6 +60927,8 @@ export type Publication = Node & {
 	collectionPublicationsV3: ResourcePublicationConnection;
 	/** The list of collections published to the publication. */
 	collections: CollectionConnection;
+	/** The date and time when the publication was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** Whether the collection is available to the publication. */
 	hasCollection: Scalars["Boolean"]["output"];
 	/** A globally-unique ID. */
@@ -61110,6 +61486,8 @@ export type PurchasingEntityInput = {
  */
 export type QuantityPriceBreak = Node & {
 	__typename?: "QuantityPriceBreak";
+	/** The date and time when the quantity price break was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** Minimum quantity required to reach new quantity break price. */
@@ -61534,7 +61912,11 @@ export type QueryRoot = {
 	automaticDiscounts: DiscountAutomaticConnection;
 	/** The geographic regions that you can set as the [`Shop`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop)'s backup region. The backup region serves as a fallback when the system can't determine a buyer's actual location. */
 	availableBackupRegions: Array<MarketRegion>;
-	/** Returns a list of activated carrier services and associated shop locations that support them. */
+	/**
+	 * Returns the carrier services that are active at checkout, with the shop locations that support each one. The list includes carriers that Shopify provides, carrier accounts that the merchant connected, and carrier services that apps registered.
+	 *
+	 * To list app carrier services, including inactive ones, use the [`carrierServices`](https://shopify.dev/docs/api/admin-graphql/latest/queries/carrierServices) query.
+	 */
 	availableCarrierServices: Array<DeliveryCarrierServiceAndLocations>;
 	/** Returns all locales that Shopify supports. Each [`Locale`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Locale) includes an ISO code and human-readable name. Use this query to discover which locales you can enable on a shop with the [`shopLocaleEnable`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shopLocaleEnable) mutation. */
 	availableLocales: Array<Locale>;
@@ -61566,7 +61948,11 @@ export type QueryRoot = {
 	businessEntity?: Maybe<BusinessEntity>;
 	/** Returns a `DeliveryCarrierService` resource by ID. */
 	carrierService?: Maybe<DeliveryCarrierService>;
-	/** A paginated list of carrier services configured for the shop. Carrier services provide real-time shipping rates from external providers like FedEx, UPS, or custom shipping solutions. Use the `query` parameter to filter results by attributes such as active status. */
+	/**
+	 * A paginated list of the carrier services that apps registered on the shop with the [`carrierServiceCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/carrierServiceCreate) mutation, whether they're active or not. Use the `query` argument to filter results by attributes such as active status.
+	 *
+	 * To get the carrier services that are active at checkout and the locations that support each one, use the [`availableCarrierServices`](https://shopify.dev/docs/api/admin-graphql/latest/queries/availableCarrierServices) query. That query also includes carriers that Shopify provides and carrier accounts that the merchant connected.
+	 */
 	carrierServices: DeliveryCarrierServiceConnection;
 	/**
 	 * Retrieves all cart transform functions currently deployed by your app within the merchant's store. This query provides comprehensive access to your active cart modification logic, enabling management and monitoring of bundling and merchandising features.
@@ -61578,9 +61964,9 @@ export type QueryRoot = {
 	 * Learn more about [managing cart transforms](https://shopify.dev/docs/api/functions/latest/cart-transform).
 	 */
 	cartTransforms: CartTransformConnection;
-	/** Returns a `CashDrawer` resource by ID. */
+	/** Returns a `CashDrawer` resource by ID. Returns `null` if the cash drawer's location doesn't have a POS Pro subscription. */
 	cashDrawer?: Maybe<CashDrawer>;
-	/** A list of cash drawers in the shop. */
+	/** A list of cash drawers in the shop. Cash drawers are returned only for locations with a POS Pro subscription. */
 	cashDrawers: CashDrawerConnection;
 	/** Summary of cash management data for a location. Data is returned only if the location has a POS Pro subscription. */
 	cashManagementLocationSummary: CashManagementSummary;
@@ -61588,7 +61974,7 @@ export type QueryRoot = {
 	cashManagementReasonCodes: CashManagementReasonCodeConnection;
 	/** Summary of cash management data across all locations with a POS Pro subscription for a shop, filtered by currency. */
 	cashManagementShopSummary: CashManagementSummary;
-	/** Returns a `CashTrackingSession` resource by ID. */
+	/** Returns a `CashTrackingSession` resource by ID. Returns `null` if the session's location doesn't have a POS Pro subscription. */
 	cashTrackingSession?: Maybe<CashTrackingSession>;
 	/**
 	 * Returns a shop's cash tracking sessions for locations with a POS Pro subscription.
@@ -61634,7 +62020,7 @@ export type QueryRoot = {
 	channel?: Maybe<Channel>;
 	/** Returns a [`Channel`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Channel) by its unique string handle. The handle is either set explicitly during [`channelCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/channelCreate) or auto-generated from the specification handle and account ID. The channel must belong to the calling application. */
 	channelByHandle?: Maybe<Channel>;
-	/** The list of [`Channel`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Channel) objects on the shop. When the calling application supports multi-channel, only channels established by the calling application are returned. Each channel represents an authenticated connection to an external selling platform such as a marketplace, social media platform, online store, or point-of-sale system. */
+	/** The list of [`Channel`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Channel) objects on the shop. When the calling application supports multi-channel, only channels established by the calling application are returned, unless the application has the `read_all_channels` access scope. With that scope, channels that other applications established are returned too. Each channel represents an authenticated connection to an external selling platform such as a marketplace, social media platform, online store, or point-of-sale system. */
 	channels: ChannelConnection;
 	/** A checkout and accounts configuration for a shop. */
 	checkoutAndAccountsConfiguration?: Maybe<CheckoutAndAccountsConfiguration>;
@@ -61693,6 +62079,8 @@ export type QueryRoot = {
 	 * products that match, and through manual selections of individual products. Each collection has
 	 * associated metadata including title, description, handle, image, and
 	 * [metafields](https://shopify.dev/docs/apps/build/custom-data/metafields).
+	 *
+	 * To retrieve a collection by its handle instead of its ID, use the [`collectionByIdentifier`](https://shopify.dev/docs/api/admin-graphql/latest/queries/collectionByIdentifier) query.
 	 */
 	collection?: Maybe<Collection>;
 	/**
@@ -61773,7 +62161,11 @@ export type QueryRoot = {
 	company?: Maybe<Company>;
 	/** Returns a `CompanyContact` resource by ID. */
 	companyContact?: Maybe<CompanyContact>;
-	/** Returns a `CompanyContactRole` resource by ID. */
+	/**
+	 * Returns a `CompanyContactRole` resource by ID. Each company has its own set of roles, so the ID for a role such as
+	 * "Ordering only" is different in each company. To get the IDs and names of a company's roles, query the company's
+	 * [`contactRoles`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Company#field-Company.fields.contactRoles) field.
+	 */
 	companyContactRole?: Maybe<CompanyContactRole>;
 	/** Returns a `CompanyLocation` resource by ID. */
 	companyLocation?: Maybe<CompanyLocation>;
@@ -61864,6 +62256,8 @@ export type QueryRoot = {
 	/**
 	 * Retrieves a [`DeliveryProfile`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DeliveryProfile) by ID. Delivery profiles group shipping settings for specific [`Product`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product) objects that ship from selected [`Location`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Location) objects to [delivery zones](https://shopify.dev/docs/api/admin-graphql/latest/objects/DeliveryZone with defined rates.
 	 *
+	 * If the shop uses market-driven shipping, checkout ignores the zones and rates on merchant-managed profiles, so they can differ from what buyers pay. See [`DeliveryProfile`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DeliveryProfile) for details.
+	 *
 	 * Learn more about [delivery profiles](https://shopify.dev/docs/apps/build/purchase-options/deferred/delivery-and-deferment#whats-a-delivery-profile).
 	 */
 	deliveryProfile?: Maybe<DeliveryProfile>;
@@ -61871,6 +62265,8 @@ export type QueryRoot = {
 	 * Returns a paginated list of [`DeliveryProfile`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DeliveryProfile) objects for the shop. Delivery profiles group [`Product`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product) and [`ProductVariant`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant) objects that share shipping rates and zones.
 	 *
 	 * Each profile contains [`DeliveryLocationGroup`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DeliveryLocationGroup) objects that organize fulfillment [`Location`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Location) objects and their associated delivery zones. [`DeliveryZone`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DeliveryZone) objects define geographic regions with specific shipping methods and rates. Use the [`merchantOwnedOnly`](https://shopify.dev/docs/api/admin-graphql/latest/queries/deliveryProfiles#arguments-merchantOwnedOnly) filter to exclude profiles that third-party apps manage.
+	 *
+	 * If the shop uses market-driven shipping, checkout ignores the zones and rates on merchant-managed profiles, so they can differ from what buyers pay. See [`DeliveryProfile`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DeliveryProfile) for details.
 	 *
 	 * Learn more about [delivery profiles](https://shopify.dev/docs/apps/build/purchase-options/deferred/delivery-and-deferment#whats-a-delivery-profile).
 	 */
@@ -62268,7 +62664,7 @@ export type QueryRoot = {
 	pendingOrdersCount?: Maybe<Count>;
 	/** Returns a `PointOfSaleDevice` resource by ID. */
 	pointOfSaleDevice?: Maybe<PointOfSaleDevice>;
-	/** Lookup a point of sale device payment session by ID. */
+	/** Lookup a point of sale device payment session by ID. Returns `null` if the session's location doesn't have a POS Pro subscription. */
 	pointOfSaleDevicePaymentSession?: Maybe<PointOfSaleDevicePaymentSession>;
 	/** A list of point of sale device payment sessions in the shop. Cash management data is returned only for locations with a POS Pro subscription. */
 	pointOfSaleDevicePaymentSessions: PointOfSaleDevicePaymentSessionConnection;
@@ -62297,6 +62693,8 @@ export type QueryRoot = {
 	 * - Build product detail pages and manage inventory.
 	 * - Handle international sales with localized pricing and content.
 	 * - Manage product variants and product options.
+	 *
+	 * The `product` query accepts only `id`. To retrieve a product by its handle, use the [`productByIdentifier`](https://shopify.dev/docs/api/admin-graphql/latest/queries/productByIdentifier) query.
 	 *
 	 * Learn more about working with [Shopify's product model](https://shopify.dev/docs/apps/build/graphql/migrate/new-product-model/product-model-components).
 	 */
@@ -62512,7 +62910,7 @@ export type QueryRoot = {
 	 *
 	 * A return is associated with an
 	 * [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
-	 * and can include multiple return [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem).
+	 * and can include multiple [return line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem).
 	 * Each return has a [status](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps#return-statuses),
 	 * which indicates the state of the return.
 	 */
@@ -62544,9 +62942,9 @@ export type QueryRoot = {
 	returnableFulfillment?: Maybe<ReturnableFulfillment>;
 	/** List of returnable fulfillments. */
 	returnableFulfillments: ReturnableFulfillmentConnection;
-	/** Lookup a reverse delivery by ID. */
+	/** Returns a `ReverseDelivery` resource by ID. */
 	reverseDelivery?: Maybe<ReverseDelivery>;
-	/** Lookup a reverse fulfillment order by ID. */
+	/** Returns a `ReverseFulfillmentOrder` resource by ID. */
 	reverseFulfillmentOrder?: Maybe<ReverseFulfillmentOrder>;
 	/** A rollout on a shop. */
 	rollout?: Maybe<Rollout>;
@@ -62748,8 +63146,6 @@ export type QueryRoot = {
 	 * Returns a paginated list of [`TranslatableResource`](https://shopify.dev/docs/api/admin-graphql/latest/objects/TranslatableResource) objects for a specific resource type. Each resource provides translatable content and digest values needed for the [`translationsRegister`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/translationsRegister) mutation.
 	 *
 	 * Learn more about [managing translated content](https://shopify.dev/docs/apps/build/markets/manage-translated-content).
-	 *
-	 *         Learn more about [managing translated content](https://shopify.dev/docs/apps/build/markets/manage-translated-content).
 	 */
 	translatableResources: TranslatableResourceConnection;
 	/**
@@ -65065,6 +65461,8 @@ export type RefundAgreement = SalesAgreement & {
 	__typename?: "RefundAgreement";
 	/** The application that created the agreement. */
 	app?: Maybe<App>;
+	/** The date and time when the sales agreement was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The date and time at which the agreement occurred. */
 	happenedAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the agreement. */
@@ -65179,6 +65577,8 @@ export type RefundInput = {
  */
 export type RefundLineItem = {
 	__typename?: "RefundLineItem";
+	/** The date and time when the refund line item was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id?: Maybe<Scalars["ID"]["output"]>;
 	/** The `LineItem` resource associated to the refunded line item. */
@@ -65298,6 +65698,8 @@ export type RefundShippingInput = {
 /** A shipping line item that's included in a refund. */
 export type RefundShippingLine = Node & {
 	__typename?: "RefundShippingLine";
+	/** The date and time when the refund shipping line was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The `ShippingLine` resource associated to the refunded shipping line item. */
@@ -65521,6 +65923,8 @@ export type RequestedOrderEditFinancialSummary = {
 /** A line item included in a buyer-initiated requested order edit. */
 export type RequestedOrderEditLineItem = Node & {
 	__typename?: "RequestedOrderEditLineItem";
+	/** The date and time when the requested order edit line item was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The order line item associated with this requested order edit line item. */
@@ -65887,7 +66291,7 @@ export type RestrictedForResource = {
 /**
  * The `Return` object represents the intent of a buyer to ship one or more items from an order back to a merchant
  * or a third-party fulfillment location. A return is associated with an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
- * and can include multiple return [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem).
+ * and can include multiple [return line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem).
  * Each return has a [status](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps#return-statuses),
  * which indicates the state of the return.
  *
@@ -65948,7 +66352,7 @@ export type Return = Node & {
 /**
  * The `Return` object represents the intent of a buyer to ship one or more items from an order back to a merchant
  * or a third-party fulfillment location. A return is associated with an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
- * and can include multiple return [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem).
+ * and can include multiple [return line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem).
  * Each return has a [status](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps#return-statuses),
  * which indicates the state of the return.
  *
@@ -65976,7 +66380,7 @@ export type ReturnExchangeLineItemsArgs = {
 /**
  * The `Return` object represents the intent of a buyer to ship one or more items from an order back to a merchant
  * or a third-party fulfillment location. A return is associated with an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
- * and can include multiple return [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem).
+ * and can include multiple [return line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem).
  * Each return has a [status](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps#return-statuses),
  * which indicates the state of the return.
  *
@@ -66002,7 +66406,7 @@ export type ReturnRefundsArgs = {
 /**
  * The `Return` object represents the intent of a buyer to ship one or more items from an order back to a merchant
  * or a third-party fulfillment location. A return is associated with an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
- * and can include multiple return [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem).
+ * and can include multiple [return line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem).
  * Each return has a [status](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps#return-statuses),
  * which indicates the state of the return.
  *
@@ -66029,7 +66433,7 @@ export type ReturnReturnLineItemsArgs = {
 /**
  * The `Return` object represents the intent of a buyer to ship one or more items from an order back to a merchant
  * or a third-party fulfillment location. A return is associated with an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
- * and can include multiple return [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem).
+ * and can include multiple [return line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem).
  * Each return has a [status](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps#return-statuses),
  * which indicates the state of the return.
  *
@@ -66055,7 +66459,7 @@ export type ReturnReverseFulfillmentOrdersArgs = {
 /**
  * The `Return` object represents the intent of a buyer to ship one or more items from an order back to a merchant
  * or a third-party fulfillment location. A return is associated with an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
- * and can include multiple return [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem).
+ * and can include multiple [return line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem).
  * Each return has a [status](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps#return-statuses),
  * which indicates the state of the return.
  *
@@ -66082,7 +66486,7 @@ export type ReturnSuggestedFinancialOutcomeArgs = {
 /**
  * The `Return` object represents the intent of a buyer to ship one or more items from an order back to a merchant
  * or a third-party fulfillment location. A return is associated with an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
- * and can include multiple return [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem).
+ * and can include multiple [return line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem).
  * Each return has a [status](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps#return-statuses),
  * which indicates the state of the return.
  *
@@ -66106,7 +66510,7 @@ export type ReturnSuggestedRefundArgs = {
 /**
  * The `Return` object represents the intent of a buyer to ship one or more items from an order back to a merchant
  * or a third-party fulfillment location. A return is associated with an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
- * and can include multiple return [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem).
+ * and can include multiple [return line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem).
  * Each return has a [status](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps#return-statuses),
  * which indicates the state of the return.
  *
@@ -66134,6 +66538,8 @@ export type ReturnAgreement = SalesAgreement & {
 	__typename?: "ReturnAgreement";
 	/** The application that created the agreement. */
 	app?: Maybe<App>;
+	/** The date and time when the sales agreement was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The date and time at which the agreement occurred. */
 	happenedAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the agreement. */
@@ -66335,7 +66741,7 @@ export type ReturnInput = {
 	exchangeLineItems?: InputMaybe<Array<ExchangeLineItemInput>>;
 	/** The ID of the order to be returned. */
 	orderId: Scalars["ID"]["input"];
-	/** The UTC date and time when the return was first solicited by the customer. */
+	/** The date and time, in UTC, when the customer first requested the return. */
 	requestedAt?: InputMaybe<Scalars["DateTime"]["input"]>;
 	/** The return line items list to be handled. */
 	returnLineItems: Array<ReturnLineItemInput>;
@@ -66353,6 +66759,8 @@ export type ReturnInput = {
 export type ReturnLineItem = Node &
 	ReturnLineItemType & {
 		__typename?: "ReturnLineItem";
+		/** The date and time when the return line item was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A note from the customer that describes the item to be returned. Maximum length: 300 characters. */
 		customerNote?: Maybe<Scalars["String"]["output"]>;
 		/** The fulfillment line item from which items are returned. */
@@ -66380,11 +66788,11 @@ export type ReturnLineItem = Node &
 		returnReasonDefinition?: Maybe<ReturnReasonDefinition>;
 		/** Additional information about the reason for the return. Maximum length: 255 characters. */
 		returnReasonNote: Scalars["String"]["output"];
-		/** The total weight of the item. */
+		/** The total weight of the returned quantity of the item. */
 		totalWeight?: Maybe<Weight>;
 		/** The quantity that hasn't been processed. */
 		unprocessedQuantity: Scalars["Int"]["output"];
-		/** The total line price after all discounts on the line item, including both line item level discounts and code-based line item discounts, are applied. */
+		/** The total price of the returned quantity of the line item, after all discounts on the line item are applied, including line item discounts and code-based line item discounts. */
 		withCodeDiscountedTotalPriceSet: MoneyBag;
 	};
 
@@ -66408,7 +66816,7 @@ export type ReturnLineItemInput = {
 	returnReasonNote?: InputMaybe<Scalars["String"]["input"]>;
 };
 
-/** The input fields for a removing a return line item from a return. */
+/** The input fields for removing a return line item from a return. */
 export type ReturnLineItemRemoveFromReturnInput = {
 	/** The quantity of the associated return line item to be removed. */
 	quantity: Scalars["Int"]["input"];
@@ -66427,6 +66835,8 @@ export type ReturnLineItemRemoveFromReturnPayload = {
 
 /** A return line item of any type. */
 export type ReturnLineItemType = {
+	/** The date and time when the return line item was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A note from the customer that describes the item to be returned. Maximum length: 300 characters. */
 	customerNote?: Maybe<Scalars["String"]["output"]>;
 	/** A globally-unique ID. */
@@ -66510,6 +66920,8 @@ export enum ReturnPoliciesReturnWindowStartingFrom {
 /** A return policy profile. */
 export type ReturnPolicyProfile = Node & {
 	__typename?: "ReturnPolicyProfile";
+	/** The date and time when the return policy profile was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** Whether this return policy profile is the default profile for the shop. */
 	default: Scalars["Boolean"]["output"];
 	/** The rules that apply to buyer-initiated edit and cancellation requests under this policy. When null, edit rules are disabled and customers can request cancellations without restrictions. */
@@ -66653,11 +67065,10 @@ export enum ReturnReason {
 export type ReturnReasonDefinition = Node & {
 	__typename?: "ReturnReasonDefinition";
 	/**
-	 * Whether the return reason has been removed from taxonomy.
+	 * Whether the return reason was removed from the library of return reasons.
 	 *
-	 * Deleted reasons should not be presented to customers when creating new returns, but may still
-	 * appear on existing returns that were created before the reason was deleted. This field enables
-	 * graceful deprecation of return reasons without breaking historical data.
+	 * Don't show a deleted reason to customers when they create a return. A deleted reason can still
+	 * appear on a return that was created before the reason was deleted.
 	 */
 	deleted: Scalars["Boolean"]["output"];
 	/**
@@ -66735,7 +67146,7 @@ export type ReturnRefundLineItemInput = {
 
 /** The input fields to create order transactions when refunding a return. */
 export type ReturnRefundOrderTransactionInput = {
-	/** The ID of the parent order transaction. The transaction must be of kind `CAPTURE` or a `SALE`. */
+	/** The ID of the parent order transaction. The transaction must be of kind `CAPTURE` or `SALE`. */
 	parentId: Scalars["ID"]["input"];
 	/** The amount of money for the transaction in the presentment currency of the order. */
 	transactionAmount: MoneyInput;
@@ -66850,6 +67261,8 @@ export type ReturnUserError = DisplayableError & {
  */
 export type ReturnableFulfillment = Node & {
 	__typename?: "ReturnableFulfillment";
+	/** The date and time when the fulfillment that the returnable fulfillment refers to was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The fulfillment that the returnable fulfillment refers to. */
 	fulfillment: Fulfillment;
 	/** The unique ID of the Returnable Fulfillment. */
@@ -66923,13 +67336,15 @@ export type ReturnableFulfillmentLineItemEdge = {
 };
 
 /**
- * A reverse delivery is a post-fulfillment object that represents a buyer sending a package to a merchant.
- * For example, a buyer requests a return, and a merchant sends the buyer a shipping label.
- * The reverse delivery contains the context of the items sent back, how they're being sent back
- * (for example, a shipping label), and the current state of the delivery (tracking information).
+ * A package that a customer sends back to a merchant for a return.
+ * For example, a customer requests a return, and the merchant sends the customer a shipping label.
+ * A reverse delivery holds the items that the customer sends back, how they're sent
+ * (for example, with a shipping label), and the tracking information for the delivery.
  */
 export type ReverseDelivery = Node & {
 	__typename?: "ReverseDelivery";
+	/** The date and time when the reverse delivery was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The deliverable associated with the reverse delivery. */
 	deliverable?: Maybe<ReverseDeliveryDeliverable>;
 	/** The ID of the reverse delivery. */
@@ -66941,10 +67356,10 @@ export type ReverseDelivery = Node & {
 };
 
 /**
- * A reverse delivery is a post-fulfillment object that represents a buyer sending a package to a merchant.
- * For example, a buyer requests a return, and a merchant sends the buyer a shipping label.
- * The reverse delivery contains the context of the items sent back, how they're being sent back
- * (for example, a shipping label), and the current state of the delivery (tracking information).
+ * A package that a customer sends back to a merchant for a return.
+ * For example, a customer requests a return, and the merchant sends the customer a shipping label.
+ * A reverse delivery holds the items that the customer sends back, how they're sent
+ * (for example, with a shipping label), and the tracking information for the delivery.
  */
 export type ReverseDeliveryReverseDeliveryLineItemsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -66986,7 +67401,7 @@ export type ReverseDeliveryEdge = {
 	node: ReverseDelivery;
 };
 
-/** The input fields for a reverse label. */
+/** The input fields for the return label file of a reverse delivery. */
 export type ReverseDeliveryLabelInput = {
 	/** The URL of the label file. If a label file was uploaded to be attached to the delivery, then provide the temporary staged URL. */
 	fileUrl: Scalars["URL"]["input"];
@@ -66997,7 +67412,7 @@ export type ReverseDeliveryLabelV2 = {
 	__typename?: "ReverseDeliveryLabelV2";
 	/** The date and time when the reverse delivery label was created. */
 	createdAt: Scalars["DateTime"]["output"];
-	/** A public link that can be used to download the label image. */
+	/** A public link to download the label file. */
 	publicFileUrl?: Maybe<Scalars["URL"]["output"]>;
 	/** The date and time when the reverse delivery label was updated. */
 	updatedAt: Scalars["DateTime"]["output"];
@@ -67006,6 +67421,8 @@ export type ReverseDeliveryLabelV2 = {
 /** The details about a reverse delivery line item. */
 export type ReverseDeliveryLineItem = Node & {
 	__typename?: "ReverseDeliveryLineItem";
+	/** The date and time when the reverse delivery line item was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The dispositions of the item. */
 	dispositions: Array<ReverseFulfillmentOrderDisposition>;
 	/** A globally-unique ID. */
@@ -67062,7 +67479,7 @@ export type ReverseDeliveryShippingUpdatePayload = {
 	userErrors: Array<ReturnUserError>;
 };
 
-/** The input fields for tracking information about a return delivery. */
+/** The input fields for tracking information about a reverse delivery. */
 export type ReverseDeliveryTrackingInput = {
 	/** The tracking number for the label. */
 	number?: InputMaybe<Scalars["String"]["input"]>;
@@ -67075,18 +67492,20 @@ export type ReverseDeliveryTrackingV2 = {
 	__typename?: "ReverseDeliveryTrackingV2";
 	/** The provider of the tracking information, in a human-readable format for display purposes. */
 	carrierName?: Maybe<Scalars["String"]["output"]>;
-	/** The identifier used by the courier to identify the shipment. */
+	/** The tracking number that the carrier uses to identify the shipment. */
 	number?: Maybe<Scalars["String"]["output"]>;
 	/** The URL to track a shipment. */
 	url?: Maybe<Scalars["URL"]["output"]>;
 };
 
 /**
- * A group of one or more items in a return that will be processed at a fulfillment service.
- * There can be more than one reverse fulfillment order for a return at a given location.
+ * A group of one or more items in a return that a merchant or a fulfillment service processes.
+ * A return can have more than one reverse fulfillment order at the same location.
  */
 export type ReverseFulfillmentOrder = Node & {
 	__typename?: "ReverseFulfillmentOrder";
+	/** The date and time when the reverse fulfillment order was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The list of reverse fulfillment order line items for the reverse fulfillment order. */
@@ -67099,14 +67518,14 @@ export type ReverseFulfillmentOrder = Node & {
 	status: ReverseFulfillmentOrderStatus;
 	/**
 	 * The current confirmation for the reverse fulfillment order from a third-party logistics service.
-	 * If no third-party service is involved, then this value is `nil`.
+	 * If no third-party service is involved, then this value is `null`.
 	 */
 	thirdPartyConfirmation?: Maybe<ReverseFulfillmentOrderThirdPartyConfirmation>;
 };
 
 /**
- * A group of one or more items in a return that will be processed at a fulfillment service.
- * There can be more than one reverse fulfillment order for a return at a given location.
+ * A group of one or more items in a return that a merchant or a fulfillment service processes.
+ * A return can have more than one reverse fulfillment order at the same location.
  */
 export type ReverseFulfillmentOrderLineItemsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -67117,8 +67536,8 @@ export type ReverseFulfillmentOrderLineItemsArgs = {
 };
 
 /**
- * A group of one or more items in a return that will be processed at a fulfillment service.
- * There can be more than one reverse fulfillment order for a return at a given location.
+ * A group of one or more items in a return that a merchant or a fulfillment service processes.
+ * A return can have more than one reverse fulfillment order at the same location.
  */
 export type ReverseFulfillmentOrderReverseDeliveriesArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -67143,10 +67562,7 @@ export type ReverseFulfillmentOrderConnection = {
 export type ReverseFulfillmentOrderDisposeInput = {
 	/** The final arrangement for the reverse fulfillment order line item. */
 	dispositionType: ReverseFulfillmentOrderDispositionType;
-	/**
-	 * The ID of the location where the reverse fulfillment order line item is to be disposed.
-	 *         This is required when the disposition type is RESTOCKED.
-	 */
+	/** The ID of the location where the reverse fulfillment order line item is disposed. Required when the disposition type is `RESTOCKED`. */
 	locationId?: InputMaybe<Scalars["ID"]["input"]>;
 	/** The quantity of the reverse fulfillment order line item to dispose. */
 	quantity: Scalars["Int"]["input"];
@@ -67202,6 +67618,8 @@ export type ReverseFulfillmentOrderEdge = {
 /** The details about a reverse fulfillment order line item. */
 export type ReverseFulfillmentOrderLineItem = Node & {
 	__typename?: "ReverseFulfillmentOrderLineItem";
+	/** The date and time when the reverse fulfillment order line item was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The dispositions of the item. */
 	dispositions: Array<ReverseFulfillmentOrderDisposition>;
 	/** The corresponding fulfillment line item for a reverse fulfillment order line item. */
@@ -67333,6 +67751,8 @@ export type RolloutCatalogActivateChange = RolloutCatalogChange &
 		__typename?: "RolloutCatalogActivateChange";
 		/** The catalog that the change applies to. Returns `null` when the catalog has been deleted or the caller can't read it. */
 		catalog?: Maybe<Catalog>;
+		/** The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A globally unique ID for this change, not the resource it affects. */
 		id: Scalars["ID"]["output"];
 	};
@@ -67341,6 +67761,8 @@ export type RolloutCatalogActivateChange = RolloutCatalogChange &
 export type RolloutCatalogChange = {
 	/** The catalog that the change applies to. Returns `null` when the catalog has been deleted or the caller can't read it. */
 	catalog?: Maybe<Catalog>;
+	/** The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally unique ID for this change, not the resource it affects. */
 	id: Scalars["ID"]["output"];
 };
@@ -67351,12 +67773,16 @@ export type RolloutCatalogDraftChange = RolloutCatalogChange &
 		__typename?: "RolloutCatalogDraftChange";
 		/** The catalog that the change applies to. Returns `null` when the catalog has been deleted or the caller can't read it. */
 		catalog?: Maybe<Catalog>;
+		/** The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A globally unique ID for this change, not the resource it affects. */
 		id: Scalars["ID"]["output"];
 	};
 
 /** A change that a rollout treatment makes while it's served. Changes describe what the treatment does, not the current state of the affected resource. Use inline fragments on the concrete types to read type-specific fields. */
 export type RolloutChange = {
+	/** The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally unique ID for this change, not the resource it affects. */
 	id: Scalars["ID"]["output"];
 };
@@ -67385,6 +67811,8 @@ export type RolloutChangeEdge = {
 export type RolloutCheckoutAndAccountsConfigurationChange = {
 	/** The configuration that the change applies to. Returns `null` when the configuration has been deleted or the caller can't read it. */
 	checkoutAndAccountsConfiguration?: Maybe<CheckoutAndAccountsConfiguration>;
+	/** The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally unique ID for this change, not the resource it affects. */
 	id: Scalars["ID"]["output"];
 };
@@ -67395,6 +67823,8 @@ export type RolloutCheckoutAndAccountsConfigurationPublishChange = RolloutChange
 		__typename?: "RolloutCheckoutAndAccountsConfigurationPublishChange";
 		/** The configuration that the change applies to. Returns `null` when the configuration has been deleted or the caller can't read it. */
 		checkoutAndAccountsConfiguration?: Maybe<CheckoutAndAccountsConfiguration>;
+		/** The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A globally unique ID for this change, not the resource it affects. */
 		id: Scalars["ID"]["output"];
 	};
@@ -67414,6 +67844,8 @@ export type RolloutConnection = {
 export type RolloutDiscountActivateChange = RolloutChange &
 	RolloutDiscountChange & {
 		__typename?: "RolloutDiscountActivateChange";
+		/** The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The discount that the change applies to. Returns `null` when the discount has been deleted or the caller can't read it. */
 		discount?: Maybe<DiscountNode>;
 		/** A globally unique ID for this change, not the resource it affects. */
@@ -67422,6 +67854,8 @@ export type RolloutDiscountActivateChange = RolloutChange &
 
 /** A rollout treatment change that applies to a discount. The concrete type (`RolloutDiscountActivateChange` or `RolloutDiscountExpireChange`) tells you whether the treatment activates or expires the discount for the buyers it serves. */
 export type RolloutDiscountChange = {
+	/** The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The discount that the change applies to. Returns `null` when the discount has been deleted or the caller can't read it. */
 	discount?: Maybe<DiscountNode>;
 	/** A globally unique ID for this change, not the resource it affects. */
@@ -67432,6 +67866,8 @@ export type RolloutDiscountChange = {
 export type RolloutDiscountExpireChange = RolloutChange &
 	RolloutDiscountChange & {
 		__typename?: "RolloutDiscountExpireChange";
+		/** The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The discount that the change applies to. Returns `null` when the discount has been deleted or the caller can't read it. */
 		discount?: Maybe<DiscountNode>;
 		/** A globally unique ID for this change, not the resource it affects. */
@@ -67486,6 +67922,8 @@ export enum RolloutStatus {
 
 /** A rollout treatment change that applies to a theme. The concrete type identifies the operation applied to the buyers the treatment serves. */
 export type RolloutThemeChange = {
+	/** The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally unique ID for this change, not the resource it affects. */
 	id: Scalars["ID"]["output"];
 	/** The theme that the change applies to. Returns `null` when the theme has been deleted or the caller can't read it. */
@@ -67496,6 +67934,8 @@ export type RolloutThemeChange = {
 export type RolloutThemePublishChange = RolloutChange &
 	RolloutThemeChange & {
 		__typename?: "RolloutThemePublishChange";
+		/** The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A globally unique ID for this change, not the resource it affects. */
 		id: Scalars["ID"]["output"];
 		/** The theme that the change applies to. Returns `null` when the theme has been deleted or the caller can't read it. */
@@ -67505,7 +67945,7 @@ export type RolloutThemePublishChange = RolloutChange &
 /** A treatment in a rollout. Each treatment receives a share of the rollout's traffic and makes a set of changes to resources for the buyers it serves. */
 export type RolloutTreatment = Node & {
 	__typename?: "RolloutTreatment";
-	/** The changes this treatment makes to resources while it's served. Changes retain their `id` and `__typename` if the affected resource is deleted or inaccessible. Use `query` to filter by exact public `type`, `discount_id`, `catalog_id`, `theme_id`, or `checkout_and_accounts_configuration_id` (numeric ID or quoted GID). Theme IDs match the publish target; checkout and accounts configuration IDs match either swap source or publish target. Each resource-ID filter matches only readable, available resources. */
+	/** The changes this treatment makes to resources while it's served. Changes retain their `id` and `__typename` if the affected resource is deleted or inaccessible. Use `query` to filter by exact public `type`, `discount_id`, `catalog_id`, `theme_id`, or `checkout_and_accounts_configuration_id` (numeric ID or quoted GID). Theme IDs match the theme a change publishes or edits; checkout and accounts configuration IDs match either swap source or publish target. Each resource-ID filter matches only readable, available resources. */
 	changes: RolloutChangeConnection;
 	/** The ID of the rollout treatment. */
 	id: Scalars["ID"]["output"];
@@ -67555,6 +67995,8 @@ export type SeoInput = {
 export type Sale = {
 	/** The type of order action that the sale represents. */
 	actionType: SaleActionType;
+	/** The date and time when the sale was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the sale. */
 	id: Scalars["ID"]["output"];
 	/** The line type associated with the sale. */
@@ -67573,11 +68015,11 @@ export type Sale = {
 	totalTaxAmount: MoneyBag;
 };
 
-/** The possible order action types for a sale. */
+/** The action taken on a sale record. The action type describes the business action, not its accounting treatment. Use the sale's line type and details to determine how to account for the entry. For write-offs, the `WRITE_OFF` line type identifies the entry as a write-off, and its classification, such as `WAIVED`, describes the type of write-off. In API versions that don't have the `WRITE_OFF` line type, a write-off is returned as an `UnknownSale`. */
 export enum SaleActionType {
-	/** A purchase or charge. */
+	/** A purchase, charge, or write-off creation. Creating a write-off reduces the amount the buyer owes. */
 	Order = "ORDER",
-	/** A removal or return. */
+	/** A removal, return, or write-off reversal. Reversing a write-off restores the amount the buyer owes. */
 	Return = "RETURN",
 	/** An unknown order action. Represents new actions that may be added in future versions. */
 	Unknown = "UNKNOWN",
@@ -67655,6 +68097,8 @@ export type SaleTax = {
 export type SalesAgreement = {
 	/** The application that created the agreement. */
 	app?: Maybe<App>;
+	/** The date and time when the sales agreement was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The date and time at which the agreement occurred. */
 	happenedAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the agreement. */
@@ -67704,6 +68148,8 @@ export type SalesAgreementEdge = {
 export type SavedSearch = LegacyInteroperability &
 	Node & {
 		__typename?: "SavedSearch";
+		/** The date and time when the saved search was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The filters of a saved search. */
 		filters: Array<SearchFilter>;
 		/** A globally-unique ID. */
@@ -68035,6 +68481,8 @@ export enum SearchResultType {
  */
 export type Segment = Node & {
 	__typename?: "Segment";
+	/** The date and time when the segment was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The date and time when the segment was added to the store. */
 	creationDate: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
@@ -68267,6 +68715,8 @@ export type SegmentMembershipResponse = {
  */
 export type SegmentMigration = {
 	__typename?: "SegmentMigration";
+	/** The date and time when the segment migration was created. This isn't the creation time of the segment or the saved search. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The ID of the saved search. */
@@ -68385,7 +68835,7 @@ export type SelectedOption = {
 	name: Scalars["String"]["output"];
 	/** The product option’s value object. */
 	optionValue: ProductOptionValue;
-	/** The product option’s value. */
+	/** The product option’s value. Case-sensitive. */
 	value: Scalars["String"]["output"];
 };
 
@@ -68688,9 +69138,9 @@ export enum SellingPlanCheckoutChargeType {
 /** The portion of the price to be charged at checkout. */
 export type SellingPlanCheckoutChargeValue = MoneyV2 | SellingPlanCheckoutChargePercentageValue;
 
-/** The input fields required to create or update an checkout charge value. */
+/** The input fields required to create or update a checkout charge value. */
 export type SellingPlanCheckoutChargeValueInput = {
-	/** The fixed value for an checkout charge. */
+	/** The fixed value for a checkout charge. */
 	fixedValue?: InputMaybe<Scalars["Decimal"]["input"]>;
 	/** The percentage value. */
 	percentage?: InputMaybe<Scalars["Float"]["input"]>;
@@ -69393,7 +69843,7 @@ export type SellingPlanPricingPolicyPercentageValue = {
 
 /** The input fields required to create or update a pricing policy adjustment value. */
 export type SellingPlanPricingPolicyValueInput = {
-	/** The fixed value for an fixed amount off or a new policy price. */
+	/** The fixed value for a fixed amount off or a new policy price. */
 	fixedValue?: InputMaybe<Scalars["Decimal"]["input"]>;
 	/** The percentage value. */
 	percentage?: InputMaybe<Scalars["Float"]["input"]>;
@@ -69860,14 +70310,14 @@ export type ShippingLine = {
 	createdAt: Scalars["DateTime"]["output"];
 	/** The current shipping price after applying refunds, after applying discounts. If the parent `order.taxesIncluded`` field is true, then this price includes taxes. Otherwise, this field is the pre-tax price. */
 	currentDiscountedPriceSet: MoneyBag;
-	/** Whether the shipping line is custom or not. */
+	/** Whether the shipping line is custom. */
 	custom: Scalars["Boolean"]["output"];
 	/** The general classification of the delivery method. */
 	deliveryCategory?: Maybe<Scalars["String"]["output"]>;
 	/** The discounts that have been allocated to the shipping line. */
 	discountAllocations: Array<DiscountAllocation>;
 	/**
-	 * The pre-tax shipping price with discounts applied.
+	 * The shipping price after discounts, in shop currency. If the parent `order.taxesIncluded` field is true, then this price includes taxes. Otherwise, this field is the pre-tax price.
 	 * As of API version 2024-07, this will be calculated including cart level discounts, such as the free shipping discount.
 	 * @deprecated Use `discountedPriceSet` instead.
 	 */
@@ -69951,6 +70401,8 @@ export type ShippingLineSale = Sale & {
 	__typename?: "ShippingLineSale";
 	/** The type of order action that the sale represents. */
 	actionType: SaleActionType;
+	/** The date and time when the sale was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the sale. */
 	id: Scalars["ID"]["output"];
 	/** The line type associated with the sale. */
@@ -70070,6 +70522,10 @@ export type ShippingRefundInput = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type Shop = HasMetafieldDefinitions &
 	HasMetafields &
@@ -70100,8 +70556,8 @@ export type Shop = HasMetafieldDefinitions &
 		 */
 		analyticsAnnotations: AnalyticsAnnotationConnection;
 		/**
-		 * The token required to query the shop's reports or dashboards.
-		 * @deprecated Not supported anymore.
+		 * The legacy Reportify access token. This field always returns an empty string.
+		 * @deprecated Legacy Reportify is retired. This field always returns an empty string.
 		 */
 		analyticsToken: Scalars["String"]["output"];
 		/**
@@ -70130,7 +70586,7 @@ export type Shop = HasMetafieldDefinitions &
 		/** The list of sales channels not currently installed on the shop. */
 		availableChannelApps: AppConnection;
 		/**
-		 * The shop's billing address information.
+		 * The shop's store address. This field returns the same address as `shopAddress`. It doesn't return the billing address on the merchant's Shopify bills, and changes to that billing address don't update it. For the address of a business entity, use `BusinessEntity.address`.
 		 * @deprecated Use `shopAddress` instead.
 		 */
 		billingAddress: ShopAddress;
@@ -70314,11 +70770,11 @@ export type Shop = HasMetafieldDefinitions &
 		setupRequired: Scalars["Boolean"]["output"];
 		/** The list of countries that the shop ships to. */
 		shipsToCountries: Array<CountryCode>;
-		/** The shop's address information as it will appear to buyers. */
+		/** The shop's store address, as it will appear to buyers. It isn't the billing address on the merchant's Shopify bills. For the address of a business entity, use `BusinessEntity.address`. */
 		shopAddress: ShopAddress;
 		/** The name of the shop owner. */
 		shopOwnerName: Scalars["String"]["output"];
-		/** The list of all legal policies associated with a shop. */
+		/** The shop's legal policies, such as its refund policy, privacy policy, shipping policy, and terms of service. Each policy's `type` identifies the policy. To update a policy, use the [`shopPolicyUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shopPolicyUpdate) mutation. */
 		shopPolicies: Array<ShopPolicy>;
 		/**
 		 * The paginated list of the shop's staff members.
@@ -70360,6 +70816,10 @@ export type Shop = HasMetafieldDefinitions &
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopAnalyticsAnnotationsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70375,6 +70835,10 @@ export type ShopAnalyticsAnnotationsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopAssignedFulfillmentOrdersArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70391,6 +70855,10 @@ export type ShopAssignedFulfillmentOrdersArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopAvailableChannelAppsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70404,6 +70872,10 @@ export type ShopAvailableChannelAppsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopChannelsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70417,6 +70889,10 @@ export type ShopChannelsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopCollectionsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70433,6 +70909,10 @@ export type ShopCollectionsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopCurrencySettingsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70446,6 +70926,10 @@ export type ShopCurrencySettingsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopCustomerTagsArgs = {
 	first: Scalars["Int"]["input"];
@@ -70455,6 +70939,10 @@ export type ShopCustomerTagsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopCustomersArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70470,6 +70958,10 @@ export type ShopCustomersArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopDraftOrderTagsArgs = {
 	first: Scalars["Int"]["input"];
@@ -70479,6 +70971,10 @@ export type ShopDraftOrderTagsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopFulfillmentOrdersArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70495,6 +70991,10 @@ export type ShopFulfillmentOrdersArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopInventoryItemsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70509,6 +71009,10 @@ export type ShopInventoryItemsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopLocationsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70526,6 +71030,10 @@ export type ShopLocationsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopMetafieldArgs = {
 	key: Scalars["String"]["input"];
@@ -70536,6 +71044,10 @@ export type ShopMetafieldArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopMetafieldDefinitionsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70553,6 +71065,10 @@ export type ShopMetafieldDefinitionsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopMetafieldsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70568,6 +71084,10 @@ export type ShopMetafieldsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopOrderTagsArgs = {
 	first: Scalars["Int"]["input"];
@@ -70578,6 +71098,10 @@ export type ShopOrderTagsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopOrdersArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70593,6 +71117,10 @@ export type ShopOrdersArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopProductImagesArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70607,6 +71135,10 @@ export type ShopProductImagesArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopProductTagsArgs = {
 	first: Scalars["Int"]["input"];
@@ -70616,6 +71148,10 @@ export type ShopProductTagsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopProductTypesArgs = {
 	first: Scalars["Int"]["input"];
@@ -70625,6 +71161,10 @@ export type ShopProductTypesArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopProductVariantsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70640,6 +71180,10 @@ export type ShopProductVariantsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopProductVendorsArgs = {
 	first: Scalars["Int"]["input"];
@@ -70649,6 +71193,10 @@ export type ShopProductVendorsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopProductsArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70665,6 +71213,10 @@ export type ShopProductsArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopSearchArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70677,6 +71229,10 @@ export type ShopSearchArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopStaffMembersArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70690,6 +71246,10 @@ export type ShopStaffMembersArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopStorefrontAccessTokensArgs = {
 	after?: InputMaybe<Scalars["String"]["input"]>;
@@ -70703,6 +71263,10 @@ export type ShopStorefrontAccessTokensArgs = {
  * The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
  *
  * Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+ *
+ * The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+ *
+ * The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
  */
 export type ShopTranslationsArgs = {
 	locale: Scalars["String"]["input"];
@@ -71621,6 +72185,8 @@ export type ShopifyPaymentsBalanceTransaction = Node & {
 	associatedOrder?: Maybe<ShopifyPaymentsAssociatedOrder>;
 	/** Payout associated with the transaction. */
 	associatedPayout: ShopifyPaymentsBalanceTransactionAssociatedPayout;
+	/** The date and time when the balance transaction was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The fee amount contributing to the balance transaction. */
 	fee: MoneyV2;
 	/** A globally-unique ID. */
@@ -71843,6 +72409,8 @@ export type ShopifyPaymentsDispute = LegacyInteroperability &
 		__typename?: "ShopifyPaymentsDispute";
 		/** The total amount disputed by the cardholder. */
 		amount: MoneyV2;
+		/** The date and time when the dispute was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** The evidence associated with the dispute. */
 		disputeEvidence: ShopifyPaymentsDisputeEvidence;
 		/** The deadline for evidence submission. */
@@ -72125,13 +72693,12 @@ export type ShopifyPaymentsMerchantCategoryCode = {
 export type ShopifyPaymentsPayout = LegacyInteroperability &
 	Node & {
 		__typename?: "ShopifyPaymentsPayout";
-		/**
-		 * The bank account for the payout.
-		 * @deprecated Use `destinationAccount` instead.
-		 */
+		/** The bank account for the payout. */
 		bankAccount?: Maybe<ShopifyPaymentsBankAccount>;
 		/** The business entity associated with the payout. */
 		businessEntity: BusinessEntity;
+		/** The date and time when the payout was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A unique trace ID from the financial institution. Use this reference number to track the payout with your provider. */
 		externalTraceId?: Maybe<Scalars["String"]["output"]>;
 		/**
@@ -72782,7 +73349,7 @@ export type ShopifyqlTableDataColumn = {
 	name: Scalars["String"]["output"];
 	/** A shortened display name for the column, suitable for compact UI such as metric tiles. */
 	shortDisplayName?: Maybe<Scalars["String"]["output"]>;
-	/** The element type of an array column or DAY_DURATION for a range column. */
+	/** The element type of an array column, or the endpoint type of a range column. */
 	subType?: Maybe<ColumnDataType>;
 };
 
@@ -72909,7 +73476,7 @@ export enum StaffMemberPermission {
 	Locations = "LOCATIONS",
 	/** The staff member can view and create discount codes and automatic discounts, and export discounts to a CSV file. */
 	Marketing = "MARKETING",
-	/** The staff member can view, create, and automate marketing campaigns. */
+	/** The staff member can view and manage the Growth section and marketing activities. */
 	MarketingSection = "MARKETING_SECTION",
 	/** The staff member can merge customers. */
 	MergeCustomers = "MERGE_CUSTOMERS",
@@ -73008,7 +73575,7 @@ export type StagedMediaUploadTarget = {
 	 */
 	resourceUrl?: Maybe<Scalars["URL"]["output"]>;
 	/**
-	 * The URL to use when sending an request to upload the file. Should be used in conjunction with
+	 * The URL to use when sending a request to upload the file. Should be used in conjunction with
 	 * the parameters field.
 	 */
 	url?: Maybe<Scalars["URL"]["output"]>;
@@ -73402,6 +73969,8 @@ export type StoreCreditAccount = Node & {
 	__typename?: "StoreCreditAccount";
 	/** The current balance of the store credit account. */
 	balance: MoneyV2;
+	/** The date and time when the store credit account was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The owner of the store credit account. */
@@ -73830,6 +74399,8 @@ export enum SubscriptionActor {
 /** Represents an applied code discount. */
 export type SubscriptionAppliedCodeDiscount = {
 	__typename?: "SubscriptionAppliedCodeDiscount";
+	/** The date and time when the code discount was applied to the subscription. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The redeem code of the discount that applies on the subscription. */
@@ -75193,7 +75764,7 @@ export type SubscriptionContractAtomicCreateInput = {
 	discountCodes?: InputMaybe<Array<Scalars["String"]["input"]>>;
 	/** A list of new Subscription Lines. */
 	lines: Array<SubscriptionAtomicLineInput>;
-	/** The next billing date for the subscription contract.This field is independent of billing cycles.It stores metadata set by the apps, and thus not managed by Shopify.It can be queried from subscriptionContract.nextBillingDate. */
+	/** The next billing date for the subscription contract. This field is independent of billing cycles. It stores metadata set by the apps, and thus not managed by Shopify. It can be queried from subscriptionContract.nextBillingDate. */
 	nextBillingDate: Scalars["DateTime"]["input"];
 };
 
@@ -75770,7 +76341,7 @@ export type SubscriptionContractCalculationDiscountFixedAmountInput = {
 export type SubscriptionContractCalculationDiscountValueInput = {
 	/** Fixed amount discount value. */
 	fixedAmount?: InputMaybe<SubscriptionContractCalculationDiscountFixedAmountInput>;
-	/** Percentage discount value (0-100). */
+	/** Percentage discount value (0-100), as a whole number. Use `percentageValue` (API version 2027-04 and later) to send a value with decimals. The calculation keeps a stored percentage that has decimals when the discount's `id` names a percentage discount of the contract that the mutation edits (for a billing cycle concatenation, the anchor contract), that discount has the same target as this one (line items, or the shipping line), and this value is the stored percentage with its decimals cut off (for example, 12 for 12.5). To set such a discount to that whole number (for example, 12), use `percentageValue`. */
 	percentage?: InputMaybe<Scalars["Int"]["input"]>;
 };
 
@@ -76620,7 +77191,10 @@ export type SubscriptionDiscountFixedAmountValue = {
 /** The percentage value of the discount. */
 export type SubscriptionDiscountPercentageValue = {
 	__typename?: "SubscriptionDiscountPercentageValue";
-	/** The percentage value of the discount. */
+	/**
+	 * The percentage value of the discount, as a whole number. The decimals are cut off, not rounded: a 12.5% discount returns 12. Use `value` (API version 2027-04 and later) to read the exact value.
+	 * @deprecated Use `value` instead. This field cuts off the decimals: a 12.5% discount returns 12.
+	 */
 	percentage: Scalars["Int"]["output"];
 };
 
@@ -77459,6 +78033,8 @@ export type SubscriptionLine = {
 	__typename?: "SubscriptionLine";
 	/** The origin contract of the line if it was concatenated from another contract. */
 	concatenatedOriginContract?: Maybe<SubscriptionContract>;
+	/** The date and time when the subscription line was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The price per unit for the subscription line in the contract's currency. */
 	currentPrice: MoneyV2;
 	/** List of custom attributes associated to the line item. */
@@ -77595,6 +78171,8 @@ export type SubscriptionLocalDeliveryOption = {
 /** Custom subscription discount. */
 export type SubscriptionManualDiscount = {
 	__typename?: "SubscriptionManualDiscount";
+	/** The date and time when the subscription discount was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** Entitled line items used to apply the subscription discount on. */
 	entitledLines: SubscriptionDiscountEntitledLines;
 	/** The unique ID. */
@@ -77686,6 +78264,8 @@ export type SubscriptionParentLine = {
 	bundledBy?: Maybe<App>;
 	/** The direct component lines of the bundle parent line. */
 	components: Array<SubscriptionLine>;
+	/** The date and time when the subscription parent line was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** List of custom attributes associated to the parent line item. */
 	customAttributes: Array<Attribute>;
 	/** The unique ID. */
@@ -78450,6 +79030,8 @@ export type TenderTransaction = Node & {
 	__typename?: "TenderTransaction";
 	/** The amount and currency of the tender transaction. */
 	amount: MoneyV2;
+	/** The date and time when the tender transaction was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** A globally-unique ID. */
 	id: Scalars["ID"]["output"];
 	/** The order that's related to the tender transaction. This value is null if the order has been deleted. */
@@ -78712,6 +79294,8 @@ export type TipSale = Sale & {
 	__typename?: "TipSale";
 	/** The type of order action that the sale represents. */
 	actionType: SaleActionType;
+	/** The date and time when the sale was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the sale. */
 	id: Scalars["ID"]["output"];
 	/** The line item for the associated sale. */
@@ -79000,7 +79584,7 @@ export type Translation = {
 	key: Scalars["String"]["output"];
 	/** ISO code of the translation locale. */
 	locale: Scalars["String"]["output"];
-	/** The market that the translation is specific to. Null value means the translation is available in all markets. */
+	/** The market that the translation is specific to. A market-specific translation in the shop's primary locale is an adaptation of the original content. Null value means the translation is available in all markets. */
 	market?: Maybe<Market>;
 	/** Whether the original content has changed since this translation was updated. */
 	outdated: Scalars["Boolean"]["output"];
@@ -79030,7 +79614,7 @@ export enum TranslationErrorCode {
 	 *
 	 */
 	InvalidLocaleForMarket = "INVALID_LOCALE_FOR_MARKET",
-	/** Locale is invalid for the shop. */
+	/** Locale is invalid for the shop. This error also occurs when you use the shop's primary locale without `marketId`. */
 	InvalidLocaleForShop = "INVALID_LOCALE_FOR_SHOP",
 	/** Market localizable content is invalid. */
 	InvalidMarketLocalizableContent = "INVALID_MARKET_LOCALIZABLE_CONTENT",
@@ -79038,7 +79622,7 @@ export enum TranslationErrorCode {
 	InvalidTranslatableContent = "INVALID_TRANSLATABLE_CONTENT",
 	/** The handle is already taken for this resource. */
 	InvalidValueForHandleTranslation = "INVALID_VALUE_FOR_HANDLE_TRANSLATION",
-	/** The shop isn't allowed to operate on market custom content. */
+	/** The app can't change this market's content in the shop's primary language. For example, the app doesn't have access to the source content of a nested resource, such as a checkout and accounts custom field. */
 	MarketCustomContentNotAllowed = "MARKET_CUSTOM_CONTENT_NOT_ALLOWED",
 	/** The market corresponding to the `marketId` argument doesn't exist. */
 	MarketDoesNotExist = "MARKET_DOES_NOT_EXIST",
@@ -79058,9 +79642,9 @@ export enum TranslationErrorCode {
 export type TranslationInput = {
 	/** On the resource that this translation belongs to, the reference to the value being translated. */
 	key: Scalars["String"]["input"];
-	/** ISO code of the locale being translated into. Only locales returned in `shopLocales` are valid. */
+	/** ISO code of the locale for this content. Only locales returned in `shopLocales` are valid. If you use the shop's primary locale, then you must also specify `marketId`: this adapts the original content for that market. */
 	locale: Scalars["String"]["input"];
-	/** The ID of the market that the translation is specific to. Not specifying this field means that the translation will be available in all markets. */
+	/** The ID of the market that this content is specific to. Content for a market is an adaptation: buyers in the market get it instead of the translation or the original content in this locale. To give one market its own content in the shop's primary language (for example, a different English description for Canada), use the primary locale with this field. If the app can't change that market's content in the primary locale, then the mutation returns `MARKET_CUSTOM_CONTENT_NOT_ALLOWED`. If you don't specify a market, then the translation applies to all markets. */
 	marketId?: InputMaybe<Scalars["ID"]["input"]>;
 	/** Hash digest representation of the content being translated. */
 	translatableContentDigest: Scalars["String"]["input"];
@@ -79251,6 +79835,8 @@ export type UnknownSale = Sale & {
 	__typename?: "UnknownSale";
 	/** The type of order action that the sale represents. */
 	actionType: SaleActionType;
+	/** The date and time when the sale was created. */
+	createdAt: Scalars["DateTime"]["output"];
 	/** The unique ID for the sale. */
 	id: Scalars["ID"]["output"];
 	/** The line type associated with the sale. */
@@ -79273,6 +79859,8 @@ export type UnknownSale = Sale & {
 export type UnverifiedReturnLineItem = Node &
 	ReturnLineItemType & {
 		__typename?: "UnverifiedReturnLineItem";
+		/** The date and time when the return line item was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** A note from the customer that describes the item to be returned. Maximum length: 300 characters. */
 		customerNote?: Maybe<Scalars["String"]["output"]>;
 		/** A globally-unique ID. */
@@ -79610,6 +80198,8 @@ export type Validation = HasMetafieldDefinitions &
 		__typename?: "Validation";
 		/** Whether the validation should block on failures other than expected violations. */
 		blockOnFailure: Scalars["Boolean"]["output"];
+		/** The date and time when the validation was created. */
+		createdAt: Scalars["DateTime"]["output"];
 		/** Whether the validation is enabled on the merchant checkout. */
 		enabled: Scalars["Boolean"]["output"];
 		/** The error history on the most recent version of the validation function. */
@@ -79828,7 +80418,7 @@ export type VariantOptionValueInput = {
 	id?: InputMaybe<Scalars["ID"]["input"]>;
 	/** Metafield value associated with an option. */
 	linkedMetafieldValue?: InputMaybe<Scalars["String"]["input"]>;
-	/** Specifies the product option value by name. */
+	/** Specifies the product option value by name. Case-sensitive. */
 	name?: InputMaybe<Scalars["String"]["input"]>;
 	/** Specifies the product option by ID. */
 	optionId?: InputMaybe<Scalars["ID"]["input"]>;
@@ -80294,10 +80884,6 @@ export enum WebhookSubscriptionTopic {
 	AppSubscriptionsUpdate = "APP_SUBSCRIPTIONS_UPDATE",
 	/** The webhook topic for `app/uninstalled` events. Occurs whenever a shop has uninstalled the app. */
 	AppUninstalled = "APP_UNINSTALLED",
-	/** The webhook topic for `attributed_sessions/first` events. Occurs whenever an order with a "first" attributed session is attributed. Requires the `read_marketing_events` scope. */
-	AttributedSessionsFirst = "ATTRIBUTED_SESSIONS_FIRST",
-	/** The webhook topic for `attributed_sessions/last` events. Occurs whenever an order with a "last" attributed session is attributed. Requires the `read_marketing_events` scope. */
-	AttributedSessionsLast = "ATTRIBUTED_SESSIONS_LAST",
 	/** The webhook topic for `audit_events/admin_api_activity` events. Triggers for each auditable Admin API request. This topic is limited to one active subscription per Plus store and requires the use of Google Cloud Pub/Sub or AWS EventBridge. Requires the `read_audit_events` scope. */
 	AuditEventsAdminApiActivity = "AUDIT_EVENTS_ADMIN_API_ACTIVITY",
 	/** The webhook topic for `bulk_operations/finish` events. Notifies when a Bulk Operation finishes. */
@@ -80308,11 +80894,11 @@ export enum WebhookSubscriptionTopic {
 	CartsUpdate = "CARTS_UPDATE",
 	/** The webhook topic for `channels/delete` events. Occurs whenever a channel is deleted. Requires the `read_publications` scope. */
 	ChannelsDelete = "CHANNELS_DELETE",
-	/** The webhook topic for `checkouts/create` events. Occurs whenever a checkout is created. Requires the `read_orders` scope. */
+	/** The webhook topic for `checkouts/create` events. Occurs whenever a checkout is created. Starting December 1, 2026 for public apps, and January 1, 2027 for custom apps, `abandoned_checkout_url` is left out of the payload for apps without access to all four protected customer fields (name, email, phone, and address). The rest of the payload is unchanged. Requires the `read_orders` scope. */
 	CheckoutsCreate = "CHECKOUTS_CREATE",
 	/** The webhook topic for `checkouts/delete` events. Occurs whenever a checkout is deleted. Requires the `read_orders` scope. */
 	CheckoutsDelete = "CHECKOUTS_DELETE",
-	/** The webhook topic for `checkouts/update` events. Occurs whenever a checkout is updated. Requires the `read_orders` scope. */
+	/** The webhook topic for `checkouts/update` events. Occurs whenever a checkout is updated. Starting December 1, 2026 for public apps, and January 1, 2027 for custom apps, `abandoned_checkout_url` is left out of the payload for apps without access to all four protected customer fields (name, email, phone, and address). The rest of the payload is unchanged. Requires the `read_orders` scope. */
 	CheckoutsUpdate = "CHECKOUTS_UPDATE",
 	/** The webhook topic for `checkout_and_accounts_configurations/update` events. The event occurs whenever a published checkout and account configuration is updated. */
 	CheckoutAndAccountsConfigurationsUpdate = "CHECKOUT_AND_ACCOUNTS_CONFIGURATIONS_UPDATE",
@@ -80364,7 +80950,7 @@ export enum WebhookSubscriptionTopic {
 	CustomersDisable = "CUSTOMERS_DISABLE",
 	/** The webhook topic for `customers_email_marketing_consent/update` events. Occurs whenever a customer's email marketing consent is updated. Requires the `read_customers` scope. */
 	CustomersEmailMarketingConsentUpdate = "CUSTOMERS_EMAIL_MARKETING_CONSENT_UPDATE",
-	/** The webhook topic for `customers/enable` events. Occurs whenever a customer account is enabled. Requires the `read_customers` scope. */
+	/** The webhook topic for `customers/enable` events. Occurs whenever a customer account is enabled, including first sign-ins. Requires the `read_customers` scope. */
 	CustomersEnable = "CUSTOMERS_ENABLE",
 	/** The webhook topic for `customers_marketing_consent/update` events. Occurs whenever a customer's SMS marketing consent is updated. Requires the `read_customers` scope. */
 	CustomersMarketingConsentUpdate = "CUSTOMERS_MARKETING_CONSENT_UPDATE",
@@ -80453,7 +81039,7 @@ export enum WebhookSubscriptionTopic {
 	FulfillmentHoldsAdded = "FULFILLMENT_HOLDS_ADDED",
 	/**
 	 * The webhook topic for `fulfillment_holds/released` events. Occurs each time that a hold is released from a fulfillment order.
-	 * For cases where multiple holds are released from a fulfillment order a the same time, this webhook will trigger for each released hold.
+	 * For cases where multiple holds are released from a fulfillment order at the same time, this webhook will trigger for each released hold.
 	 *  Requires at least one of the following scopes: read_merchant_managed_fulfillment_orders, read_assigned_fulfillment_orders, read_third_party_fulfillment_orders, read_marketplace_fulfillment_orders.
 	 */
 	FulfillmentHoldsReleased = "FULFILLMENT_HOLDS_RELEASED",
@@ -80639,7 +81225,7 @@ export enum WebhookSubscriptionTopic {
 	OrdersShopifyProtectEligibilityChanged = "ORDERS_SHOPIFY_PROTECT_ELIGIBILITY_CHANGED",
 	/** The webhook topic for `orders/updated` events. Occurs whenever an order is updated. Requires at least one of the following scopes: read_orders, read_marketplace_orders, read_buyer_membership_orders. */
 	OrdersUpdated = "ORDERS_UPDATED",
-	/** The webhook topic for `order_transactions/create` events. Occurs when a order transaction is created or when it's status is updated. Only occurs for transactions with a status of success, failure or error. Requires at least one of the following scopes: read_orders, read_marketplace_orders, read_buyer_membership_orders. */
+	/** The webhook topic for `order_transactions/create` events. Occurs when an order transaction is created or when its status is updated. Only occurs for transactions with a status of success, failure or error. Requires at least one of the following scopes: read_orders, read_marketplace_orders, read_buyer_membership_orders. */
 	OrderTransactionsCreate = "ORDER_TRANSACTIONS_CREATE",
 	/** The webhook topic for `payment_schedules/due` events. Occurs whenever payment schedules are due. Requires the `read_payment_terms` scope. */
 	PaymentSchedulesDue = "PAYMENT_SCHEDULES_DUE",
@@ -80734,11 +81320,11 @@ export enum WebhookSubscriptionTopic {
 	RolloutsResourceChangeUpdated = "ROLLOUTS_RESOURCE_CHANGE_UPDATED",
 	/** The webhook topic for `rollouts/update` events. Occurs when a rollout changes lifecycle status or its configuration, treatments, or attached changes are updated. Also occurs when a change to another rollout alters this rollout's effective traffic allocation. That notification can arrive shortly after the other change, and this rollout's updated_at stays the same. Deliveries can be duplicated or arrive out of order, so query the rollout when you need its current state. Requires the `read_rollouts` scope. */
 	RolloutsUpdate = "ROLLOUTS_UPDATE",
-	/** The webhook topic for `scheduled_product_listings/add` events. Occurs whenever a product is scheduled to be published. Requires the `read_product_listings` scope. */
+	/** The webhook topic for `scheduled_product_listings/add` events. Occurs whenever a product is scheduled to be published. Shopify sends this webhook only to the app that owns the channel where the product is scheduled to be published. For example, a third-party app doesn't receive it for the Online Store channel. Requires the `read_product_listings` scope. */
 	ScheduledProductListingsAdd = "SCHEDULED_PRODUCT_LISTINGS_ADD",
-	/** The webhook topic for `scheduled_product_listings/remove` events. Occurs whenever a product is no longer scheduled to be published. Requires the `read_product_listings` scope. */
+	/** The webhook topic for `scheduled_product_listings/remove` events. Occurs whenever a product is no longer scheduled to be published. Shopify sends this webhook only to the app that owns the channel where the product is scheduled to be published. For example, a third-party app doesn't receive it for the Online Store channel. Requires the `read_product_listings` scope. */
 	ScheduledProductListingsRemove = "SCHEDULED_PRODUCT_LISTINGS_REMOVE",
-	/** The webhook topic for `scheduled_product_listings/update` events. Occurs whenever a product's scheduled availability date changes. Requires the `read_product_listings` scope. */
+	/** The webhook topic for `scheduled_product_listings/update` events. Occurs whenever a product's scheduled availability date changes. Shopify sends this webhook only to the app that owns the channel where the product is scheduled to be published. For example, a third-party app doesn't receive it for the Online Store channel. Requires the `read_product_listings` scope. */
 	ScheduledProductListingsUpdate = "SCHEDULED_PRODUCT_LISTINGS_UPDATE",
 	/** The webhook topic for `segments/create` events. Occurs whenever a segment is created. Requires the `read_customers` scope. */
 	SegmentsCreate = "SEGMENTS_CREATE",
